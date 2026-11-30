@@ -634,7 +634,10 @@
 
       <!-- Tapgol Park Grandpa NPC Layer (Gomoku) -->
       <div id="gomoku-npc-panel" class="hidden w-full max-w-4xl mb-2.5 px-4 py-2.5 rounded-2xl bg-amber-950/95 border border-amber-500/45 shadow-xl flex items-center gap-3.5 relative z-10">
-        <div id="gomoku-npc-avatar" class="w-12 h-12 rounded-xl bg-amber-900/90 border border-amber-400/50 shrink-0 flex items-center justify-center overflow-hidden shadow-inner"></div>
+        <div class="flex flex-col items-center gap-1 shrink-0">
+          <div id="gomoku-npc-avatar" class="w-12 h-12 rounded-xl bg-amber-900/90 border border-amber-400/50 flex items-center justify-center overflow-hidden shadow-inner"></div>
+          <span class="text-[9px] leading-none text-amber-200/75 whitespace-nowrap">AI로 만든 이미지</span>
+        </div>
         <div class="flex-1 min-w-0">
           <div class="flex flex-wrap items-center gap-2 mb-0.5">
             <span id="gomoku-npc-title" class="text-xs font-extrabold text-amber-300">경로당 고수 · 박 노인 [중]</span>
@@ -651,6 +654,7 @@
         <canvas id="gomoku-canvas" width="560" height="560" class="rounded-xl cursor-pointer max-w-[94vw] max-h-[66vh] aspect-square object-contain game-canvas-shadow block"></canvas>
         <div id="gomoku-3d-wrap" class="hidden relative w-[min(94vw,860px)] h-[54vh] sm:h-[60vh] min-h-[390px] rounded-xl overflow-hidden bg-stone-950 tapgol-table-shadow">
           <div id="gomoku-3d-container" class="w-full h-full cursor-pointer"></div>
+          <span class="pointer-events-none absolute top-2.5 right-2.5 z-10 px-2 py-0.5 rounded bg-stone-950/75 border border-amber-500/30 text-[10px] text-amber-200/80">AI로 만든 이미지</span>
           <div class="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1.5 rounded-xl flex flex-wrap items-center justify-center gap-1.5 z-10 bg-stone-950/90 border border-amber-500/45 shadow-xl">
             <button type="button" onclick="nudgeTapgolLook('gomoku', 0.58, 0.12)" class="px-2.5 py-1 rounded-lg bg-stone-800 hover:bg-amber-500/25 text-amber-100 text-[11px] font-semibold transition-colors cursor-pointer"><i class="fa-solid fa-chevron-left mr-1"></i>왼쪽</button>
             <button type="button" onclick="setTapgolCameraPreset('gomoku', 'front')" class="px-2.5 py-1 rounded-lg bg-amber-600/80 hover:bg-amber-500 text-white text-[11px] font-bold transition-colors cursor-pointer"><i class="fa-solid fa-chess-board mr-1"></i>바둑판 보기</button>
@@ -712,7 +716,10 @@
 
       <!-- Tapgol Park Grandpa NPC Layer (Baduk) -->
       <div id="baduk-npc-panel" class="hidden w-full max-w-4xl mb-2 px-4 py-2.5 rounded-2xl bg-amber-950/95 border border-amber-500/45 shadow-xl flex items-center gap-3.5 relative z-10">
-        <div id="baduk-npc-avatar" class="w-12 h-12 rounded-xl bg-amber-900/90 border border-amber-400/50 shrink-0 flex items-center justify-center overflow-hidden shadow-inner"></div>
+        <div class="flex flex-col items-center gap-1 shrink-0">
+          <div id="baduk-npc-avatar" class="w-12 h-12 rounded-xl bg-amber-900/90 border border-amber-400/50 flex items-center justify-center overflow-hidden shadow-inner"></div>
+          <span class="text-[9px] leading-none text-amber-200/75 whitespace-nowrap">AI로 만든 이미지</span>
+        </div>
         <div class="flex-1 min-w-0">
           <div class="flex flex-wrap items-center gap-2 mb-0.5">
             <span id="baduk-npc-title" class="text-xs font-extrabold text-amber-300">경로당 고수 · 박 노인 [중]</span>
@@ -738,6 +745,7 @@
         <canvas id="baduk-canvas" width="560" height="560" class="rounded-xl cursor-pointer max-w-[94vw] max-h-[65vh] aspect-square object-contain game-canvas-shadow block"></canvas>
         <div id="baduk-3d-wrap" class="hidden relative w-[min(94vw,860px)] h-[52vh] sm:h-[58vh] min-h-[380px] rounded-xl overflow-hidden bg-stone-950 tapgol-table-shadow">
           <div id="baduk-3d-container" class="w-full h-full cursor-pointer"></div>
+          <span class="pointer-events-none absolute top-2.5 right-2.5 z-10 px-2 py-0.5 rounded bg-stone-950/75 border border-amber-500/30 text-[10px] text-amber-200/80">AI로 만든 이미지</span>
           <div class="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1.5 rounded-xl flex flex-wrap items-center justify-center gap-1.5 z-10 bg-stone-950/90 border border-amber-500/45 shadow-xl">
             <button type="button" onclick="nudgeTapgolLook('baduk', 0.58, 0.12)" class="px-2.5 py-1 rounded-lg bg-stone-800 hover:bg-amber-500/25 text-amber-100 text-[11px] font-semibold transition-colors cursor-pointer"><i class="fa-solid fa-chevron-left mr-1"></i>왼쪽</button>
             <button type="button" onclick="setTapgolCameraPreset('baduk', 'front')" class="px-2.5 py-1 rounded-lg bg-amber-600/80 hover:bg-amber-500 text-white text-[11px] font-bold transition-colors cursor-pointer"><i class="fa-solid fa-chess-board mr-1"></i>바둑판 보기</button>
@@ -854,6 +862,7 @@
           <span>슬라이딩 · 급강하: <strong class="text-pink-400 font-mono">[↓ / S]</strong></span>
           <span>재시작: <strong class="text-amber-400 font-mono">[Space / Enter]</strong></span>
           <span class="guest-mode-notice inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded bg-amber-950/80 border border-amber-500/40 text-amber-300"><i class="fa-solid fa-circle-info"></i>게스트 모드: 기록 미저장</span>
+          <span class="text-[10px] text-slate-500">캐릭터: AI로 만든 이미지</span>
         </div>
         <div class="flex items-center gap-2 sm:hidden">
           <button id="btn-nd-jump" type="button" class="px-4 py-2 rounded-xl bg-cyan-600/80 text-white font-bold text-xs active:scale-95">점프</button>
@@ -863,6 +872,29 @@
     </section>
 
   </main>
+
+  <!-- =========================================================================
+       2.5. Site Footer: Credits
+       ========================================================================= -->
+  <footer class="w-full border-t border-slate-800/80 bg-slate-950/70 backdrop-blur-md px-4 sm:px-6 lg:px-12 py-6 mt-auto">
+    <div class="w-full max-w-5xl mx-auto glass-panel rounded-2xl p-4 sm:p-5 border border-slate-800/90 shadow-glass">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b border-slate-800/80">
+        <h2 class="text-xs sm:text-sm font-bold tracking-wider uppercase text-cyan-400 flex items-center gap-2">
+          <i class="fa-solid fa-award text-purple-400"></i>
+          <span>Credits</span>
+        </h2>
+        <span class="text-xs font-semibold text-slate-200">만든 사람: 김승현</span>
+      </div>
+      <ul class="space-y-1.5 text-[11px] sm:text-xs text-slate-400 leading-relaxed break-words">
+        <li>- 기획·테스트·배포: 만들 게임을 정하고, 직접 해보며 오류를 찾아 수정을 요청했고, 깃허브로 배포했음.</li>
+        <li>- 코드 제작: 구글 AI 스튜디오(제미나이)가 요청대로 코드를 만들고 오류를 고쳐줬음.</li>
+        <li>- 배포 도움: 깃허브 배포 방법은 Claude(AI)에게 안내받았음.</li>
+        <li>- AI 상대: 제미나이가 아니라, 코드에 들어 있는 규칙으로 움직임.</li>
+        <li>- 출처: 외부에서 가져온 이미지, 글, 소리는 없음.</li>
+        <li>- AI 이미지 표시: 사이트의 캐릭터 그림은 AI(구글 AI 스튜디오)가 만든 이미지임.</li>
+      </ul>
+    </div>
+  </footer>
 
   <!-- =========================================================================
        3. Modals: Auth & Help
@@ -1180,8 +1212,10 @@
     /* =========================================================================
        Section B: Authentication, Theme Preferences & LocalStorage State
        ========================================================================= */
-    const STORAGE_KEY_USERS = 'users';
-    const STORAGE_KEY_CURRENT = 'currentUser';
+    const STORAGE_KEY_USERS = 'portal_users';
+    const STORAGE_KEY_CURRENT = 'portal_current_user';
+    const LEGACY_KEY_USERS = 'users';
+    const LEGACY_KEY_CURRENT = 'currentUser';
     const STORAGE_KEY_THEMES = 'portal_themes';
     const STORAGE_KEY_BOMB_BEST = 'portal_bomb_best';
 
@@ -1220,30 +1254,60 @@
       return isGuest || !getCurrentUser();
     }
 
-    function initStorage() {
-      let existing = null;
+    function createDefaultUsers() {
+      return [
+        {
+          username: 'player1',
+          password: 'pass1234',
+          nickname: '네온마스터',
+          role: 'user',
+          equipped: { ...DEFAULT_THEMES },
+          wins: { chess: 2, gomoku: 3, baduk: 1 },
+          bestBombStage: 7,
+          bestNeonDashScore: 0,
+          createdAt: new Date().toISOString()
+        }
+      ];
+    }
+
+    function safeReadUsersFromKey(key) {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY_USERS);
-        existing = raw ? JSON.parse(raw) : null;
+        const raw = localStorage.getItem(key);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed.filter(u => u && typeof u.username === 'string') : null;
       } catch (e) {
-        existing = null;
+        return null;
       }
-      if (!Array.isArray(existing)) {
-        const defaultUsers = [
-          {
-            username: 'player1',
-            password: 'pass1234',
-            nickname: '네온마스터',
-            role: 'user',
-            equipped: { ...DEFAULT_THEMES },
-            wins: { chess: 2, gomoku: 3, baduk: 1 },
-            bestBombStage: 7,
-            bestNeonDashScore: 0,
-            createdAt: new Date().toISOString()
+    }
+
+    function initStorage() {
+      const storedPortalUsers = safeReadUsersFromKey(STORAGE_KEY_USERS);
+
+      if (Array.isArray(storedPortalUsers)) {
+        memoryUsersFallback = storedPortalUsers;
+      } else if (Array.isArray(memoryUsersFallback) && memoryUsersFallback.length > 0) {
+        // Never overwrite in-memory accounts if localStorage was temporarily empty/unavailable
+        saveAllUsers(memoryUsersFallback);
+      } else {
+        const legacyUsers = safeReadUsersFromKey(LEGACY_KEY_USERS);
+        const seed = createDefaultUsers();
+        const merged = Array.isArray(legacyUsers) ? [...legacyUsers] : [];
+        seed.forEach(defUser => {
+          const exists = merged.some(u => String(u.username || '').trim().toLowerCase() === defUser.username.toLowerCase());
+          if (!exists) merged.push(defUser);
+        });
+        saveAllUsers(merged);
+      }
+
+      try {
+        if (!localStorage.getItem(STORAGE_KEY_CURRENT)) {
+          const legacyCurrent = localStorage.getItem(LEGACY_KEY_CURRENT);
+          if (legacyCurrent) {
+            localStorage.setItem(STORAGE_KEY_CURRENT, legacyCurrent);
           }
-        ];
-        saveAllUsers(defaultUsers);
-      }
+        }
+      } catch (e) {}
 
       try {
         const rawThemes = localStorage.getItem(STORAGE_KEY_THEMES);
@@ -1256,42 +1320,50 @@
     }
 
     function getAllUsers() {
-      try {
-        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY_USERS));
-        if (Array.isArray(parsed)) {
-          memoryUsersFallback = parsed;
-          return parsed;
-        }
-      } catch (e) {}
-      if (Array.isArray(memoryUsersFallback)) return memoryUsersFallback;
+      const stored = safeReadUsersFromKey(STORAGE_KEY_USERS);
+      if (Array.isArray(stored)) {
+        memoryUsersFallback = stored;
+        return [...stored];
+      }
+      if (Array.isArray(memoryUsersFallback)) {
+        return [...memoryUsersFallback];
+      }
       return [];
     }
 
     function saveAllUsers(users) {
-      memoryUsersFallback = Array.isArray(users) ? users : [];
+      memoryUsersFallback = Array.isArray(users) ? users.map(u => ({ ...u })) : [];
       try {
         localStorage.setItem(STORAGE_KEY_USERS, JSON.stringify(memoryUsersFallback));
-      } catch (e) {}
+        return true;
+      } catch (e) {
+        return false;
+      }
     }
 
     function getCurrentUser() {
       let uname = memoryCurrentUserFallback;
       try {
-        uname = localStorage.getItem(STORAGE_KEY_CURRENT) || memoryCurrentUserFallback;
+        const fromStorage = localStorage.getItem(STORAGE_KEY_CURRENT);
+        uname = fromStorage !== null ? fromStorage : memoryCurrentUserFallback;
       } catch (e) {}
       if (!uname) return null;
+      const normalizedUname = String(uname).trim().toLowerCase();
+      if (!normalizedUname) return null;
       const users = getAllUsers();
-      return users.find(u => u.username === uname) || null;
+      return users.find(u => String(u.username || '').trim().toLowerCase() === normalizedUname) || null;
     }
 
     function setCurrentUser(user) {
       isGuest = !user;
-      memoryCurrentUserFallback = user ? user.username : null;
+      const uname = user ? String(user.username || '').trim() : null;
+      memoryCurrentUserFallback = uname || null;
       try {
-        if (user) {
-          localStorage.setItem(STORAGE_KEY_CURRENT, user.username);
+        if (uname) {
+          localStorage.setItem(STORAGE_KEY_CURRENT, uname);
         } else {
           localStorage.removeItem(STORAGE_KEY_CURRENT);
+          localStorage.removeItem(LEGACY_KEY_CURRENT);
         }
       } catch (e) {}
       refreshGlobalUI();
@@ -1301,8 +1373,9 @@
       if (isGuestMode()) return null;
       const current = getCurrentUser();
       if (!current) return null;
+      const targetName = String(current.username || '').trim().toLowerCase();
       const users = getAllUsers();
-      const idx = users.findIndex(u => u.username === current.username);
+      const idx = users.findIndex(u => String(u.username || '').trim().toLowerCase() === targetName);
       if (idx === -1) return null;
       updaterFn(users[idx]);
       saveAllUsers(users);
@@ -1413,36 +1486,38 @@
     }
 
     function resetSessionGameStates() {
-      if (typeof bombDodge !== 'undefined') {
-        bombDodge.stage = 1;
-        bombDodge.nearMissCount = 0;
-        bombDodge.isGameOver = false;
-        bombDodge.isVictory = false;
-        bombDodge.isPaused = false;
-        if (bombDodge.canvas && typeof resetBombGame === 'function') {
-          resetBombGame(true);
+      try {
+        if (typeof bombDodge !== 'undefined') {
+          bombDodge.stage = 1;
+          bombDodge.nearMissCount = 0;
+          bombDodge.isGameOver = false;
+          bombDodge.isVictory = false;
+          bombDodge.isPaused = false;
+          if (bombDodge.canvas && typeof resetBombGame === 'function') {
+            resetBombGame(true);
+          }
         }
-      }
-      if (typeof neonDash !== 'undefined') {
-        neonDash.bestScore = isGuestMode() ? 0 : getNeonDashBest();
-        neonDash.isNewRecord = false;
-        neonDash.score = 0;
-        neonDash.bonusScore = 0;
-        neonDash.coinsCollected = 0;
-        neonDash.distance = 0;
-        if (neonDash.canvas && typeof resetNeonDash === 'function') {
-          resetNeonDash();
+        if (typeof neonDash !== 'undefined') {
+          neonDash.bestScore = isGuestMode() ? 0 : getNeonDashBest();
+          neonDash.isNewRecord = false;
+          neonDash.score = 0;
+          neonDash.bonusScore = 0;
+          neonDash.coinsCollected = 0;
+          neonDash.distance = 0;
+          if (neonDash.canvas && typeof resetNeonDash === 'function') {
+            resetNeonDash();
+          }
         }
-      }
-      if (typeof chess3D !== 'undefined' && chess3D.renderer && typeof resetChessGame === 'function') {
-        resetChessGame(true);
-      }
-      if (typeof resetGomokuGame === 'function') {
-        resetGomokuGame(true);
-      }
-      if (typeof resetBadukGame === 'function') {
-        resetBadukGame(true);
-      }
+        if (typeof chess3D !== 'undefined' && chess3D.renderer && typeof resetChessGame === 'function') {
+          resetChessGame(true);
+        }
+        if (typeof resetGomokuGame === 'function') {
+          resetGomokuGame(true);
+        }
+        if (typeof resetBadukGame === 'function') {
+          resetBadukGame(true);
+        }
+      } catch (e) {}
     }
 
     /* =========================================================================
@@ -1676,24 +1751,36 @@
     let authTabMode = 'login'; // 'login' | 'signup'
 
     function openAuthModal() {
-      document.getElementById('auth-modal').classList.remove('hidden');
+      const modal = document.getElementById('auth-modal');
+      if (modal) modal.classList.remove('hidden');
+      const pwInput = document.getElementById('auth-password');
+      if (pwInput) pwInput.value = '';
       switchAuthTab('login');
     }
 
     function closeAuthModal() {
-      document.getElementById('auth-modal').classList.add('hidden');
+      const modal = document.getElementById('auth-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function clearAuthMessages() {
+      ['auth-msg-box', 'inline-auth-msg-box'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.textContent = '';
+          el.classList.add('hidden');
+        }
+      });
     }
 
     function switchAuthTab(mode) {
-      authTabMode = mode;
+      authTabMode = mode === 'signup' ? 'signup' : 'login';
       // 1. Modal tab elements
       const tabLoginBtn = document.getElementById('tab-login-btn');
       const tabSignupBtn = document.getElementById('tab-signup-btn');
       const nickField = document.getElementById('auth-nick-field');
       const title = document.getElementById('auth-modal-title');
       const submitBtn = document.getElementById('auth-submit-btn');
-      const msgBox = document.getElementById('auth-msg-box');
-      if (msgBox) msgBox.classList.add('hidden');
 
       // 2. Inline view-auth elements
       const tabLogin = document.getElementById('tab-login');
@@ -1701,10 +1788,10 @@
       const inlineNickField = document.getElementById('inline-auth-nick-field');
       const inlineSubmit = document.getElementById('inline-auth-submit-btn');
       const inlineHint = document.getElementById('inline-auth-pw-hint');
-      const inlineMsg = document.getElementById('inline-auth-msg-box');
-      if (inlineMsg) inlineMsg.classList.add('hidden');
 
-      if (mode === 'login') {
+      clearAuthMessages();
+
+      if (authTabMode === 'login') {
         if (tabLoginBtn) tabLoginBtn.className = 'py-2 text-xs font-bold rounded-lg transition-all bg-slate-800 text-cyan-300 border border-cyan-500/30';
         if (tabSignupBtn) tabSignupBtn.className = 'py-2 text-xs font-bold rounded-lg transition-all text-slate-400 hover:text-slate-200';
         if (nickField) nickField.classList.add('hidden');
@@ -1741,71 +1828,91 @@
 
     function handleAuthSubmit(e) {
       if (e) e.preventDefault();
-      const uname = (document.getElementById('auth-username')?.value || '').trim();
-      const pw = (document.getElementById('auth-password')?.value || '').trim();
-      const nick = (document.getElementById('auth-nickname-input')?.value || '').trim();
+      const uname = String(document.getElementById('auth-username')?.value || '').trim();
+      const pw = String(document.getElementById('auth-password')?.value || '').trim();
+      const nick = String(document.getElementById('auth-nickname-input')?.value || '').trim();
       processAuth(uname, pw, nick, false);
     }
 
     function handleInlineAuthSubmit(e) {
       if (e) e.preventDefault();
-      const uname = (document.getElementById('inline-auth-username')?.value || '').trim();
-      const pw = (document.getElementById('inline-auth-password')?.value || '').trim();
-      const nick = (document.getElementById('inline-auth-nickname')?.value || '').trim();
+      const uname = String(document.getElementById('inline-auth-username')?.value || '').trim();
+      const pw = String(document.getElementById('inline-auth-password')?.value || '').trim();
+      const nick = String(document.getElementById('inline-auth-nickname')?.value || '').trim();
       processAuth(uname, pw, nick, true);
     }
 
-    function processAuth(uname, pw, nick, isInline) {
+    function processAuth(rawUname, rawPw, rawNick, isInline) {
       initStorage();
+      clearAuthMessages();
+
+      const uname = String(rawUname || '').trim();
+      const pw = String(rawPw || '').trim();
+      const nick = String(rawNick || '').trim();
       const users = getAllUsers();
       const nickFieldEl = document.getElementById(isInline ? 'inline-auth-nick-field' : 'auth-nick-field');
       const isSignup = authTabMode === 'signup' || (nickFieldEl && !nickFieldEl.classList.contains('hidden'));
+      const reportError = (msg) => {
+        if (isInline) showInlineAuthError(msg);
+        else showAuthError(msg);
+      };
 
       if (!isSignup) {
-        const found = users.find(u => (u.username || '').toLowerCase() === uname.toLowerCase() && u.password === pw);
-        if (!found) {
-          if (isInline) showInlineAuthError('아이디 또는 비밀번호가 일치하지 않습니다.');
-          else showAuthError('아이디 또는 비밀번호가 일치하지 않습니다.');
+        if (!uname) {
+          reportError('아이디를 입력해 주세요.');
           return;
         }
+        if (!pw) {
+          reportError('비밀번호를 입력해 주세요.');
+          return;
+        }
+
+        const normalizedUname = uname.toLowerCase();
+        const found = users.find(u =>
+          String(u.username || '').trim().toLowerCase() === normalizedUname &&
+          String(u.password ?? '').trim() === pw
+        );
+        if (!found) {
+          const userExists = users.some(u => String(u.username || '').trim().toLowerCase() === normalizedUname);
+          reportError(
+            userExists
+              ? '비밀번호가 일치하지 않습니다.'
+              : '일치하는 계정이 없습니다. 아이디를 확인하거나 회원가입을 진행해 주세요.'
+          );
+          return;
+        }
+
         setCurrentUser(found);
         resetSessionGameStates();
         refreshGlobalUI();
-        AudioEngine.click();
+        ['auth-password', 'inline-auth-password'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.value = '';
+        });
+        try { AudioEngine.click(); } catch (e) {}
         closeAuthModal();
         returnToPortal();
-        showToast(`${found.nickname} 님, 로그인되었습니다!`, 'info');
+        showToast(`${found.nickname || found.username} 님, 로그인되었습니다!`, 'info');
       } else {
         if (!uname) {
-          const err = '아이디를 입력해 주세요.';
-          if (isInline) showInlineAuthError(err);
-          else showAuthError(err);
+          reportError('아이디를 입력해 주세요.');
           return;
         }
-
         if (!nick) {
-          const err = '닉네임을 입력해 주세요.';
-          if (isInline) showInlineAuthError(err);
-          else showAuthError(err);
+          reportError('닉네임을 입력해 주세요.');
           return;
         }
-
         if (!pw) {
-          const err = '비밀번호를 입력해 주세요.';
-          if (isInline) showInlineAuthError(err);
-          else showAuthError(err);
+          reportError('비밀번호를 입력해 주세요.');
           return;
         }
 
-        // Username unique check
-        if (users.some(u => (u.username || '').toLowerCase() === uname.toLowerCase())) {
-          const err = '이미 존재하는 아이디입니다.';
-          if (isInline) showInlineAuthError(err);
-          else showAuthError(err);
+        const normalizedUname = uname.toLowerCase();
+        if (users.some(u => String(u.username || '').trim().toLowerCase() === normalizedUname)) {
+          reportError('이미 존재하는 아이디입니다.');
           return;
         }
 
-        // Create new user with current portal themes
         const newUser = {
           username: uname,
           password: pw,
@@ -1818,11 +1925,15 @@
           createdAt: new Date().toISOString()
         };
 
-        users.push(newUser);
-        saveAllUsers(users);
+        const nextUsers = [...users, newUser];
+        saveAllUsers(nextUsers);
         setCurrentUser(newUser);
         resetSessionGameStates();
         refreshGlobalUI();
+        ['auth-password', 'inline-auth-password'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.value = '';
+        });
 
         closeAuthModal();
         returnToPortal();
@@ -1842,7 +1953,7 @@
       box.textContent = '⚠️ ' + msg;
       box.className = 'p-2.5 rounded-xl text-xs font-semibold bg-red-950/80 border border-red-500/50 text-red-300';
       box.classList.remove('hidden');
-      AudioEngine.gameover();
+      try { AudioEngine.gameover(); } catch (e) {}
     }
 
     function showInlineAuthError(msg) {
@@ -1851,20 +1962,24 @@
       box.textContent = '⚠️ ' + msg;
       box.className = 'p-2.5 rounded-xl text-xs font-semibold bg-red-950/80 border border-red-500/50 text-red-300';
       box.classList.remove('hidden');
-      AudioEngine.gameover();
+      try { AudioEngine.gameover(); } catch (e) {}
     }
 
     function quickDemoLogin(username, password) {
+      initStorage();
+      const target = String(username || '').trim().toLowerCase();
       const users = getAllUsers();
-      const user = users.find(u => u.username === username);
+      const user = users.find(u => String(u.username || '').trim().toLowerCase() === target);
       if (user) {
         setCurrentUser(user);
         resetSessionGameStates();
         refreshGlobalUI();
         closeAuthModal();
         returnToPortal();
-        AudioEngine.click();
+        try { AudioEngine.click(); } catch (e) {}
         showToast(`${user.nickname} 님으로 로그인되었습니다.`, 'info');
+      } else {
+        showToast('데모 계정을 찾을 수 없습니다.', 'info');
       }
     }
 
@@ -1973,7 +2088,7 @@
           <p>• <strong>🌳 탑골공원 대국 (오목 &amp; 바둑 기본)</strong>: 빛바랜 나무판, 김이 오르는 자판기 믹스커피 종이컵, 요구르트 병, 부채와 함께 박 노인 할아버지 NPC의 실시간 훈수 및 표정 연출을 즐길 수 있습니다.</p>
           <p>• <strong>💣 폭탄 피하기 (20단계)</strong>: WASD / 방향키로 기체를 조종하며 낙하 경고 라인과 폭탄을 피해 아슬아슬 회피와 쉴드 액션을 즐기세요.</p>
           <p>• <strong>⚡ NEON DASH</strong>: Space/↑/클릭으로 1·2단 점프, ↓/S로 슬라이딩 &amp; 급강하! 에너지 코인을 모아 5초 무적 피버 모드를 발동하세요.</p>
-          <p>• <strong>기록 저장</strong>: 로그인한 계정의 전적과 최고 기록은 계정별로 <code>users</code>에 저장되며, <strong>게스트 모드에서는 기록이 저장되지 않습니다</strong>.</p>
+          <p>• <strong>기록 저장</strong>: 로그인한 계정의 전적과 최고 기록은 계정별로 <code>portal_users</code>에 저장되며, <strong>게스트 모드에서는 기록이 저장되지 않습니다</strong>.</p>
         `
       }
     };
