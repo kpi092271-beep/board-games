@@ -1,0 +1,6 @@
+{
+  "name": "OmniGame Portal - 3D Chess, Gomoku, Baduk & Bomb Dodge",
+  "description": "네온 테마의 종합 웹 미니게임 포털: 3D 체스, 15x15 오목, 19x19 바둑(활로/사석 캡처), 20단계 폭탄 피하기(방향키/WASD/쉴드) 올인원 게임 모음",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
