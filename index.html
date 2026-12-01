@@ -3,32 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OmniGame Portal - 3D Chess, Gomoku, Baduk &amp; Bomb Dodge</title>
-  <meta name="description" content="네온 테마의 종합 웹 미니게임 포털: 3D 체스, 15x15 오목, 19x19 바둑(활로/사석 캡처), 20단계 폭탄 피하기(방향키/WASD/쉴드) 올인원 게임 모음">
-  <meta property="og:title" content="OmniGame Portal - 3D Chess, Gomoku, Baduk &amp; Bomb Dodge">
-  <meta property="og:description" content="네온 테마의 종합 웹 미니게임 포털: 3D 체스, 15x15 오목, 19x19 바둑(활로/사석 캡처), 20단계 폭탄 피하기(방향키/WASD/쉴드) 올인원 게임 모음">
+  <title>말랑 게임 놀이터 - 체스 · 오목 · 바둑 · 폭탄 피하기 · 별빛 대시</title>
+  <meta name="description" content="분홍, 하늘, 연보라 파스텔 감성의 귀여운 미니게임 놀이터! 입체 체스, 오목, 바둑, 폭탄 피하기, 신나는 달리기 게임을 바로 즐길 수 있어요.">
+  <meta property="og:title" content="말랑 게임 놀이터 - 체스 · 오목 · 바둑 · 폭탄 피하기 · 별빛 대시">
+  <meta property="og:description" content="분홍, 하늘, 연보라 파스텔 감성의 귀여운 미니게임 놀이터! 입체 체스, 오목, 바둑, 폭탄 피하기, 신나는 달리기 게임을 바로 즐길 수 있어요.">
+
+  <!-- Cute Rounded Korean Fonts (Jua & Gaegu) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Jua&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
           colors: {
-            deepNavy: '#070b14',
-            panelNavy: '#0f172a',
-            neonCyan: '#06b6d4',
-            neonPurple: '#8b5cf6',
-            neonPink: '#ec4899',
-            neonAmber: '#f59e0b',
-            neonEmerald: '#10b981'
+            pastelCream: '#FFFBF5',
+            pastelPink: '#FFE4F1',
+            pastelSky: '#E4F4FF',
+            pastelLavender: '#EFE6FF',
+            cocoaInk: '#3E3454'
           },
           boxShadow: {
-            'neon-cyan': '0 0 20px rgba(6, 182, 212, 0.4)',
-            'neon-purple': '0 0 20px rgba(139, 92, 246, 0.4)',
-            'neon-amber': '0 0 20px rgba(245, 158, 11, 0.4)',
-            'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.5)'
+            'pastel': '0 14px 34px -10px rgba(212, 152, 206, 0.28), 0 6px 16px -6px rgba(147, 197, 253, 0.22)',
+            'pastel-sm': '0 8px 20px -6px rgba(212, 152, 206, 0.24)',
+            'pastel-btn': '0 8px 18px -4px rgba(244, 114, 182, 0.35)'
           }
         }
       }
@@ -48,65 +49,117 @@
   <style>
     * { user-select: none; box-sizing: border-box; }
     body {
-      background-color: #070b14;
-      color: #f1f5f9;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      background-color: #FFFBF5;
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(255, 206, 232, 0.65), transparent 42%),
+        radial-gradient(circle at 88% 16%, rgba(196, 232, 255, 0.72), transparent 44%),
+        radial-gradient(circle at 78% 82%, rgba(226, 210, 255, 0.65), transparent 46%),
+        radial-gradient(circle at 16% 85%, rgba(255, 241, 208, 0.72), transparent 42%),
+        linear-gradient(155deg, #FFFDF8 0%, #FFF1F7 36%, #EEF8FF 70%, #F5EFFF 100%);
+      background-attachment: fixed;
+      color: #3E3454;
+      font-family: 'Jua', 'Gaegu', -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif;
       overflow-x: hidden;
       min-height: 100vh;
     }
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #070b14; }
-    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: #06b6d4; }
+    .font-cute-hand {
+      font-family: 'Gaegu', 'Jua', sans-serif;
+    }
+    .headline-balance {
+      text-wrap: balance;
+    }
 
-    /* Glassmorphism Panel & Game Themes */
+    /* Custom Pastel Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #FFF5FA; }
+    ::-webkit-scrollbar-thumb { background: #F5B8D8; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #E99AC6; }
+
+    /* Soft Pastel Frosted Panels & Cards */
     .glass {
-      background: rgba(30, 41, 59, 0.75);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 252, 248, 0.88);
+      backdrop-filter: blur(14px);
+      border: 2px solid rgba(249, 198, 224, 0.65);
     }
     .glass-panel {
-      background: rgba(15, 23, 42, 0.85);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(51, 65, 85, 0.6);
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(14px);
+      border: 2px solid rgba(228, 212, 252, 0.75);
+      box-shadow: 0 12px 30px -10px rgba(192, 152, 214, 0.22);
     }
     .glass-card {
-      background: rgba(11, 17, 32, 0.8);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(30, 41, 59, 0.8);
-      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(247, 206, 228, 0.8);
+      box-shadow: 0 16px 34px -12px rgba(206, 156, 204, 0.28), 0 6px 14px -6px rgba(160, 205, 248, 0.2);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, border-color 0.22s ease;
     }
-
-    /* Game Themes Styling */
-    .theme-default { background: rgba(15, 23, 42, 0.9); }
-    .theme-medieval { background: linear-gradient(135deg, #1c1917 0%, #292524 50%, #44403c 100%); border-color: #78350f !important; }
-    .theme-bamboo { background: linear-gradient(135deg, #064e3b 0%, #022c22 100%); border-color: #10b981 !important; }
-    .theme-skytemple { background: linear-gradient(135deg, #312e81 0%, #1e1b4b 100%); border-color: #818cf8 !important; }
-    .theme-cyberspace { background: linear-gradient(135deg, #4c0519 0%, #0f172a 100%); border-color: #f43f5e !important; }
     .glass-card:hover {
-      border-color: rgba(6, 182, 212, 0.6);
-      transform: translateY(-3px);
-      box-shadow: 0 12px 30px -10px rgba(6, 182, 212, 0.3);
+      border-color: rgba(244, 143, 192, 0.95);
+      transform: translateY(-6px) scale(1.015);
+      box-shadow: 0 22px 42px -12px rgba(232, 148, 198, 0.35), 0 10px 20px -8px rgba(147, 197, 253, 0.28);
     }
 
-    /* Pulse Glow */
-    @keyframes pulseGlow {
-      0%, 100% { opacity: 0.7; transform: scale(1); }
-      50% { opacity: 1; transform: scale(1.04); }
+    /* Bouncy Cute Button Animation */
+    @keyframes cutePop {
+      0% { transform: scale(1) translateY(0); }
+      45% { transform: scale(1.07) translateY(-3px); }
+      100% { transform: scale(1.04) translateY(-2px); }
     }
-    .animate-pulse-glow { animation: pulseGlow 2.5s infinite ease-in-out; }
+    button {
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+    button:not(:disabled):hover {
+      transform: translateY(-2px) scale(1.05);
+    }
+    button:not(:disabled):active {
+      transform: translateY(1px) scale(0.96);
+    }
+    .bouncy-cta:hover {
+      animation: cutePop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
 
-    /* Canvas styling & Tapgol Park Atmosphere */
+    @media (prefers-reduced-motion: reduce) {
+      button, .glass-card, .tapgol-leaf-overlay, .npc-speech-pop {
+        transition: none !important;
+        animation: none !important;
+      }
+      button:not(:disabled):hover, .glass-card:hover {
+        transform: none !important;
+      }
+    }
+
+    /* Soft Pastel In-Game Themes */
+    .theme-default {
+      background: linear-gradient(150deg, #FFF7FB 0%, #EEF7FF 52%, #F5EEFF 100%);
+    }
+    .theme-medieval {
+      background: linear-gradient(145deg, #FFF3E6 0%, #FCE8D5 55%, #F5DFD0 100%);
+      border-color: #F3C39A !important;
+    }
+    .theme-bamboo {
+      background: linear-gradient(145deg, #EEFCF3 0%, #DCF7E8 55%, #E7F9F0 100%);
+      border-color: #9EE2BD !important;
+    }
+    .theme-skytemple {
+      background: linear-gradient(145deg, #EFF5FF 0%, #E7E8FF 55%, #F4EDFF 100%);
+      border-color: #C4B5FD !important;
+    }
+    .theme-cyberspace {
+      background: linear-gradient(145deg, #FFEBF4 0%, #EFE8FF 55%, #E6F4FF 100%);
+      border-color: #F9A8D4 !important;
+    }
+
+    /* Canvas styling & Tapgol Park Warm Atmosphere */
     .game-canvas-shadow {
-      box-shadow: 0 0 35px rgba(6, 182, 212, 0.25);
+      box-shadow: 0 18px 36px -10px rgba(180, 148, 206, 0.35);
     }
     .theme-tapgol {
       background:
-        radial-gradient(circle at 20% 15%, rgba(251, 191, 36, 0.16), transparent 45%),
-        radial-gradient(circle at 82% 80%, rgba(180, 83, 9, 0.18), transparent 50%),
-        linear-gradient(155deg, #2b241c 0%, #1c1813 55%, #12100e 100%) !important;
-      border-color: rgba(217, 119, 6, 0.45) !important;
+        radial-gradient(circle at 20% 15%, rgba(254, 215, 170, 0.55), transparent 48%),
+        radial-gradient(circle at 82% 80%, rgba(253, 230, 138, 0.45), transparent 52%),
+        linear-gradient(155deg, #FFF9EB 0%, #FEF0D2 55%, #FDE7C4 100%) !important;
+      border-color: rgba(245, 158, 11, 0.35) !important;
     }
     @keyframes tapgolLeafSway {
       0%, 100% { transform: translate(0px, 0px) rotate(0deg) scale(1); }
@@ -114,11 +167,10 @@
     }
     .tapgol-leaf-overlay {
       background-image:
-        radial-gradient(ellipse 140px 60px at 14% 20%, rgba(10, 18, 8, 0.42), transparent 70%),
-        radial-gradient(ellipse 170px 75px at 84% 28%, rgba(10, 18, 8, 0.36), transparent 72%),
-        radial-gradient(ellipse 150px 65px at 22% 82%, rgba(10, 18, 8, 0.35), transparent 70%),
-        radial-gradient(ellipse 190px 80px at 78% 85%, rgba(10, 18, 8, 0.40), transparent 72%);
-      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.45));
+        radial-gradient(ellipse 140px 60px at 14% 20%, rgba(180, 150, 95, 0.16), transparent 70%),
+        radial-gradient(ellipse 170px 75px at 84% 28%, rgba(160, 140, 90, 0.14), transparent 72%),
+        radial-gradient(ellipse 150px 65px at 22% 82%, rgba(180, 150, 95, 0.14), transparent 70%),
+        radial-gradient(ellipse 190px 80px at 78% 85%, rgba(160, 140, 90, 0.16), transparent 72%);
       animation: tapgolLeafSway 7s ease-in-out infinite;
     }
     @keyframes tapgolBoardShake {
@@ -131,7 +183,7 @@
       animation: tapgolBoardShake 0.22s cubic-bezier(0.36, 0.07, 0.19, 0.97);
     }
     .tapgol-table-shadow {
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(217, 119, 6, 0.35);
+      box-shadow: 0 20px 44px -10px rgba(180, 120, 60, 0.28), 0 0 0 2px rgba(245, 158, 11, 0.28);
     }
     @keyframes npcSpeechPop {
       0% { opacity: 0.4; transform: translateY(4px) scale(0.98); }
@@ -141,7 +193,7 @@
       animation: npcSpeechPop 0.24s ease-out;
     }
     button:focus-visible, select:focus-visible {
-      outline: 2px solid #22d3ee;
+      outline: 3px solid #F472B6;
       outline-offset: 2px;
     }
   </style>
@@ -151,167 +203,78 @@
   <!-- =========================================================================
        1. Top Header Navigation Bar
        ========================================================================= -->
-  <header class="glass sticky top-0 z-50 px-4 sm:px-6 py-3 flex justify-between items-center shadow-lg border-b border-slate-800/80">
+  <header class="glass sticky top-0 z-50 px-4 sm:px-6 py-3 flex justify-between items-center shadow-pastel-sm">
     <!-- Brand Logo -->
-    <div class="flex items-center space-x-3 cursor-pointer group" onclick="returnToPortal()">
-      <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-500/20 to-purple-500/20 border border-cyan-500/40 flex items-center justify-center group-hover:scale-105 transition-transform">
-        <i class="fa-solid fa-gamepad text-cyan-400 text-lg"></i>
+    <div class="flex items-center gap-2.5 cursor-pointer group shrink-0" onclick="returnToPortal()">
+      <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-pink-300 via-rose-200 to-sky-200 border-2 border-white shadow-pastel-sm flex items-center justify-center group-hover:scale-110 transition-transform text-xl">
+        🎀
       </div>
-      <span class="text-lg sm:text-xl font-bold tracking-wider bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">NEON ARCADE</span>
+      <span class="text-xl sm:text-2xl tracking-wide text-[#4A3768] whitespace-nowrap">말랑 놀이터</span>
     </div>
 
     <!-- Center Navigation Tabs -->
     <nav class="hidden lg:flex items-center gap-1.5">
-      <button onclick="switchView('lobby')" id="nav-btn-lobby" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all text-cyan-300 bg-slate-800/90 border border-cyan-500/50 shadow-sm flex items-center gap-1.5 cursor-pointer">
-        <i class="fa-solid fa-house"></i> <span>로비</span>
+      <button onclick="switchView('lobby')" id="nav-btn-lobby" class="px-4 py-2 rounded-full text-sm transition-all text-white bg-gradient-to-r from-pink-400 to-purple-400 shadow-md shadow-pink-200 flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0">
+        <span aria-hidden="true">🏠</span> <span>놀이터 홈</span>
       </button>
-      <button onclick="switchView('chess')" id="nav-btn-chess" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-cyan-300 hover:bg-slate-900 transition-all flex items-center gap-1.5 cursor-pointer">
-        <i class="fa-solid fa-chess-knight text-cyan-400"></i> <span>3D 체스</span>
+      <button onclick="switchView('chess')" id="nav-btn-chess" class="px-4 py-2 rounded-full text-sm text-[#594A6E] hover:text-[#3E3454] hover:bg-sky-100/80 transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0">
+        <span aria-hidden="true">🤴🏻</span> <span>입체 체스</span>
       </button>
-      <button onclick="switchView('gomoku')" id="nav-btn-gomoku" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-emerald-300 hover:bg-slate-900 transition-all flex items-center gap-1.5 cursor-pointer">
-        <i class="fa-solid fa-circle-dot text-emerald-400"></i> <span>오목</span>
+      <button onclick="switchView('gomoku')" id="nav-btn-gomoku" class="px-4 py-2 rounded-full text-sm text-[#594A6E] hover:text-[#3E3454] hover:bg-emerald-100/80 transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0">
+        <span aria-hidden="true">👴🏻</span> <span>오목</span>
       </button>
-      <button onclick="switchView('baduk')" id="nav-btn-baduk" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-purple-300 hover:bg-slate-900 transition-all flex items-center gap-1.5 cursor-pointer">
-        <i class="fa-solid fa-border-all text-purple-400"></i> <span>바둑</span>
+      <button onclick="switchView('baduk')" id="nav-btn-baduk" class="px-4 py-2 rounded-full text-sm text-[#594A6E] hover:text-[#3E3454] hover:bg-violet-100/80 transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0">
+        <span aria-hidden="true">🦊</span> <span>바둑</span>
       </button>
-      <button onclick="switchView('bomb')" id="nav-btn-bomb" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-amber-300 hover:bg-slate-900 transition-all flex items-center gap-1.5 cursor-pointer">
-        <i class="fa-solid fa-bomb text-amber-400"></i> <span>폭탄 피하기</span>
+      <button onclick="switchView('bomb')" id="nav-btn-bomb" class="px-4 py-2 rounded-full text-sm text-[#594A6E] hover:text-[#3E3454] hover:bg-amber-100/80 transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0">
+        <span aria-hidden="true">🐣</span> <span>폭탄 피하기</span>
       </button>
-      <button onclick="switchView('neondash')" id="nav-btn-neondash" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-pink-300 hover:bg-slate-900 transition-all flex items-center gap-1.5 cursor-pointer">
-        <i class="fa-solid fa-bolt text-pink-400"></i> <span>NEON DASH</span>
+      <button onclick="switchView('neondash')" id="nav-btn-neondash" class="px-4 py-2 rounded-full text-sm text-[#594A6E] hover:text-[#3E3454] hover:bg-pink-100/80 transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0">
+        <span aria-hidden="true">🐰</span> <span>별빛 대시</span>
       </button>
     </nav>
 
-    <!-- Dynamic Auth State & Controls: id="user-nav" -->
-    <div id="user-nav" class="flex items-center space-x-2 sm:space-x-3">
-      <!-- User Profile Badge & Auth -->
-      <div id="nav-user-area" class="flex items-center gap-2">
-        <div id="nav-user-badge" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-medium text-slate-300">
-          <i class="fa-solid fa-circle-user text-cyan-400"></i>
-          <span id="nav-nickname" class="max-w-[85px] sm:max-w-[120px] truncate font-bold text-slate-100">게스트</span>
-          <span id="nav-guest-tag" class="hidden sm:inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-950/90 border border-amber-500/40 text-amber-300">기록 미저장</span>
-        </div>
-
-        <button id="nav-auth-btn" onclick="openAuthModal()" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white text-xs font-semibold transition-all cursor-pointer">
-          <i class="fa-solid fa-right-to-bracket mr-1"></i>로그인
-        </button>
-      </div>
-
-      <!-- Sound Mute Toggle -->
-      <button onclick="toggleAudioMute()" id="btn-sound-toggle" class="w-8 h-8 rounded-xl bg-slate-900 border border-slate-700 hover:border-cyan-500/50 text-cyan-400 flex items-center justify-center text-xs transition-colors cursor-pointer" title="음소거 토글">
+    <!-- Controls: Sound Mute Toggle -->
+    <div id="user-nav" class="flex items-center space-x-2 shrink-0">
+      <button onclick="toggleAudioMute()" id="btn-sound-toggle" class="w-10 h-10 rounded-full bg-white/95 border-2 border-pink-200 hover:border-pink-400 text-pink-500 flex items-center justify-center text-sm shadow-pastel-sm cursor-pointer" title="소리 켜기/끄기">
         <i class="fa-solid fa-volume-high"></i>
       </button>
     </div>
   </header>
 
   <!-- =========================================================================
-       2. Main Content Screens (Auth, Lobby, Chess, Gomoku, Baduk, Bomb Dodge)
+       2. Main Content Screens (Lobby, Chess, Gomoku, Baduk, Bomb Dodge, Star Dash)
        ========================================================================= -->
   <main class="flex-1 flex flex-col w-full relative">
 
-    <!-- VIEW: AUTH (Firebase Cloud Login) -->
-    <section id="view-auth" class="w-full flex-1 hidden flex-col items-center justify-center py-10 px-4 animate-fade-in">
-      <div class="glass p-8 rounded-2xl w-full max-w-md shadow-2xl border border-cyan-500/40">
-        <div class="text-center mb-6">
-          <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-cyan-500 to-purple-600 flex items-center justify-center text-white mx-auto mb-3 shadow-neon-cyan">
-            <i class="fa-solid fa-cloud-arrow-up text-xl"></i>
-          </div>
-          <h2 class="text-xl font-black text-white">Firebase 클라우드 로그인</h2>
-          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
-            Google 계정으로 로그인하면 계정 정보, 전적(승수), 최고 기록, 테마가 <strong class="text-cyan-300">Firebase DB</strong>에 영구 저장됩니다.
-          </p>
-        </div>
-
-        <div class="space-y-4">
-          <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1">
-              닉네임 <span class="text-[10px] text-cyan-400">(선택 · 첫 로그인 시 적용)</span>
-            </label>
-            <div class="relative">
-              <i class="fa-solid fa-signature text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 text-xs"></i>
-              <input type="text" id="inline-auth-nickname" maxlength="40" placeholder="미입력 시 Google 프로필 이름 사용" class="w-full bg-slate-950 border border-slate-700 rounded-xl pl-9 pr-3 py-2.5 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition-colors">
-            </div>
-          </div>
-
-          <div id="inline-auth-msg-box" class="hidden p-2.5 rounded-xl text-xs font-semibold"></div>
-
-          <button type="button" id="inline-auth-google-btn" onclick="handleGoogleLogin(true)" class="w-full py-2.5 px-4 rounded-xl text-white font-bold text-xs sm:text-sm bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 shadow-neon-cyan flex items-center justify-center gap-2 transition-all cursor-pointer">
-            <i class="fa-brands fa-google"></i>
-            <span>Google 계정으로 로그인 / 회원가입</span>
-          </button>
-        </div>
-
-        <div class="mt-5 pt-4 border-t border-slate-800 flex flex-col gap-2">
-          <button type="button" onclick="loginAsGuest()" class="w-full py-2 rounded-xl bg-slate-950/60 hover:bg-slate-900 text-slate-400 text-xs text-center cursor-pointer">
-            로그인 없이 게스트로 계속하기 (기록 미저장)
-          </button>
-        </div>
-      </div>
-    </section>
-
     <!-- VIEW 0: LOBBY -->
-    <section id="view-lobby" class="w-full flex-1 flex flex-col items-center py-6 px-4 sm:px-6 lg:px-12 animate-fade-in">
+    <section id="view-lobby" class="w-full flex-1 flex flex-col items-center py-7 px-4 sm:px-6 lg:px-12 animate-fade-in">
       <!-- Hero Banner -->
       <div class="max-w-4xl text-center mb-6">
-        <h1 class="text-3xl sm:text-5xl font-black tracking-tight mb-3">
-          <span class="bg-gradient-to-r from-cyan-400 via-sky-200 to-purple-400 bg-clip-text text-transparent">
-            5 CLASSIC &amp; NEON ARCADE GAMES
-          </span>
+        <h1 class="text-4xl sm:text-6xl tracking-tight mb-3 headline-balance text-[#443360] drop-shadow-sm">
+          오늘은 뭐 하고 놀까? 🎈
         </h1>
-        <p class="text-xs sm:text-sm text-slate-400 max-w-2xl mx-auto leading-relaxed">
-          Three.js 기반 3D 체스, 정통 15x15 오목과 19x19 바둑, 20단계 폭탄 피하기, 그리고 초고속 사이버 러너 NEON DASH를 하나의 포털에서 즐기세요.
+        <p class="text-sm sm:text-base text-[#6A5A82] max-w-2xl mx-auto leading-relaxed">
+          입체 체스, 오목, 바둑, 폭탄 피하기, 신나는 달리기 게임까지! 귀여운 5가지 게임을 골라 바로 놀아 보아요.
         </p>
       </div>
 
-      <!-- User Status & Equipped Themes Banner -->
-      <div class="w-full max-w-5xl mb-8 glass-panel rounded-2xl p-4 sm:p-5 shadow-glass">
-        <div class="flex flex-col md:flex-row items-center justify-between gap-4">
-          <div class="flex items-center gap-3.5 w-full md:w-auto">
-            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-cyan-500 to-purple-600 flex items-center justify-center text-white shadow-neon-cyan shrink-0">
-              <i class="fa-solid fa-user-astronaut text-xl"></i>
+      <!-- Simple Welcome Box -->
+      <div class="w-full max-w-5xl mb-8 bg-gradient-to-r from-[#FFF6FA]/95 via-white/95 to-[#F0F7FF]/95 rounded-[2rem] p-5 sm:p-6 border-2 border-pink-200/80 shadow-pastel">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-4 w-full sm:w-auto">
+            <div class="w-14 h-14 rounded-3xl bg-gradient-to-tr from-pink-200 via-amber-100 to-sky-200 border-2 border-white flex items-center justify-center text-3xl shadow-pastel-sm shrink-0">
+              🐣
             </div>
             <div>
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="text-base font-bold text-white">
-                  <strong id="lobby-greeting-nick" class="text-cyan-400">게스트</strong> 님, 환영합니다!
-                </span>
-                <span id="lobby-role-tag" class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">
-                  GUEST
-                </span>
-                <button type="button" id="lobby-edit-nick-btn" onclick="toggleLobbyNickEdit(true)" class="hidden text-[11px] px-2 py-0.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer transition-colors" title="닉네임 변경">
-                  <i class="fa-solid fa-pen-to-square mr-1 text-cyan-400"></i>닉네임 변경
-                </button>
-              </div>
-              <div id="lobby-nick-edit-box" class="hidden mt-2 flex flex-wrap items-center gap-1.5">
-                <input type="text" id="lobby-nick-input" maxlength="40" placeholder="새 닉네임 (최대 40자)" class="bg-slate-950 border border-cyan-500/50 rounded-lg px-2.5 py-1 text-xs text-slate-100 focus:outline-none focus:border-cyan-400">
-                <button type="button" onclick="saveLobbyNickname()" class="px-2.5 py-1 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold cursor-pointer">저장</button>
-                <button type="button" onclick="toggleLobbyNickEdit(false)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs cursor-pointer">취소</button>
-              </div>
-              <div class="flex flex-wrap items-center gap-2 sm:gap-3 mt-1.5 text-xs text-slate-300">
-                <span class="flex items-center gap-1 text-sky-400 font-semibold">
-                  <i class="fa-solid fa-bomb"></i> 폭탄 최고 생존: <span id="lobby-bomb-stage" class="tabular-nums">미저장</span>
-                </span>
-                <span class="text-slate-600">|</span>
-                <span class="flex items-center gap-1 text-purple-400">
-                  <i class="fa-solid fa-trophy"></i> 전적: 체스 <span id="lobby-wins-chess">0</span>승 • 오목 <span id="lobby-wins-gomoku">0</span>승 • 바둑 <span id="lobby-wins-baduk">0</span>승
-                </span>
-                <span class="text-slate-600">|</span>
-                <span class="flex items-center gap-1 text-pink-400 font-bold">
-                  <i class="fa-solid fa-bolt"></i> 네온 런 최고점: <span id="lobby-neondash-best" class="tabular-nums">미저장</span>
-                </span>
-              </div>
-              <div id="lobby-guest-notice" class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-950/70 border border-amber-500/40 text-[11px] font-semibold text-amber-300">
-                <i class="fa-solid fa-circle-info"></i>
-                <span>게스트 모드: 기록 미저장 — 로그인하면 전적과 최고 기록이 저장됩니다.</span>
-              </div>
+              <div class="text-xl sm:text-2xl text-[#443360]">어서 와요! 🎉</div>
+              <p class="text-sm text-[#6F6088] mt-0.5">마음에 드는 게임을 누르면 기다림 없이 바로 놀 수 있어요!</p>
             </div>
           </div>
 
-          <!-- Guide Launch -->
-          <div class="flex items-center gap-2.5">
-            <button onclick="openHelpModal('general')" class="px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 flex items-center gap-1.5 transition-colors cursor-pointer" title="포털 안내">
-              <i class="fa-solid fa-circle-question text-cyan-400"></i>
-              <span>포털 가이드</span>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <button onclick="openHelpModal('general')" class="px-5 py-2.5 rounded-full bg-white hover:bg-pink-50 text-[#594A6E] text-sm border-2 border-pink-200 shadow-pastel-sm flex items-center gap-1.5 cursor-pointer whitespace-nowrap" title="놀이 안내">
+              <span>📖 놀이 안내</span>
             </button>
           </div>
         </div>
@@ -320,170 +283,153 @@
       <!-- Games Showcase Grid -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-5xl mb-12">
         <!-- 1. 3D Chess Card -->
-        <div onclick="switchView('chess')" class="glass-card rounded-2xl p-6 flex flex-col justify-between cursor-pointer group">
+        <div onclick="switchView('chess')" class="glass-card rounded-[2rem] p-6 flex flex-col justify-between cursor-pointer group bg-gradient-to-br from-white via-[#F4FAFF] to-[#E9F5FF] border-sky-200/90 hover:border-sky-300">
           <div>
-            <div class="flex items-start justify-between mb-4">
-              <div class="flex items-center gap-3">
-                <div class="p-3 rounded-xl bg-slate-950 border border-cyan-500/40 text-cyan-400 group-hover:scale-110 transition-transform">
-                  <i class="fa-solid fa-chess-knight text-2xl"></i>
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div class="flex items-center gap-4">
+                <div class="w-20 h-20 rounded-[1.5rem] bg-gradient-to-br from-sky-100 to-indigo-100 border-2 border-white shadow-pastel-sm flex items-center justify-center text-5xl sm:text-6xl group-hover:scale-110 transition-transform shrink-0" aria-hidden="true">
+                  🤴🏻
                 </div>
                 <div>
-                  <h3 class="text-xl font-bold text-white group-hover:text-cyan-300 transition-colors">3D 체스</h3>
-                  <span class="text-xs text-slate-400 font-mono">Chess 3D (Three.js PBR)</span>
+                  <h3 class="text-2xl text-[#3E3454] group-hover:text-sky-600 transition-colors">입체 체스</h3>
+                  <span class="text-sm text-[#6E6384] font-cute-hand font-bold">친구랑, 컴퓨터랑 재미있게 체스 놀이! ♟️</span>
                 </div>
               </div>
-              <span id="card-theme-chess" class="text-[11px] font-semibold px-2.5 py-1 rounded-full border bg-cyan-950/70 border-cyan-500/40 text-cyan-300">
-                ⚔️ 검투사 투기장
+              <span id="card-theme-chess" class="text-xs text-sky-700 shrink-0 pt-1">
+                ⚔️ 멋쟁이 경기장
               </span>
             </div>
-            <p class="text-xs sm:text-sm text-slate-300 mb-4 leading-relaxed">
-              Three.js 3D 보드판과 중세 기물 렌더링. 360도 자유 카메라 회전, 레이캐스팅 기물 이동 및 1v1 플레이어(백) vs AI(흑) 대국.
+            <p class="text-sm text-[#574C6D] mb-5 leading-relaxed">
+              입체 체스판 위에서 말을 움직여 보아요! 화면을 빙글빙글 돌려 보고, 컴퓨터나 친구와 번갈아 가며 재미있게 놀 수 있어요.
             </p>
-            <div class="flex flex-wrap items-center gap-2 text-xs text-slate-400 mb-6">
-              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[11px]">⚔️ 검투사 투기장</span>
-              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[11px]">🏰 중세 고성 야간 횃불</span>
-            </div>
           </div>
-          <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between">
-            <span class="text-xs text-slate-500 font-mono">1v1 Turn AI · 테마 자유 전환</span>
-            <button class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white text-xs font-bold shadow-neon-cyan transition-all">
-              <i class="fa-solid fa-play text-[10px]"></i> 게임 시작
+          <div class="pt-4 border-t border-sky-200/70 flex items-center justify-between gap-3">
+            <span class="text-xs text-[#6E6384]">혼자서도, 둘이서도 놀 수 있어요!</span>
+            <button class="bouncy-cta flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-sky-400 to-indigo-400 hover:from-sky-500 hover:to-indigo-500 text-white text-sm shadow-md shadow-sky-200 cursor-pointer whitespace-nowrap shrink-0">
+              <span>놀러 가자! 🎮</span>
             </button>
           </div>
         </div>
 
         <!-- 2. Gomoku Card -->
-        <div onclick="switchView('gomoku')" class="glass-card rounded-2xl p-6 flex flex-col justify-between cursor-pointer group border-amber-500/25">
+        <div onclick="switchView('gomoku')" class="glass-card rounded-[2rem] p-6 flex flex-col justify-between cursor-pointer group bg-gradient-to-br from-white via-[#FFFDF2] to-[#FEF4D6] border-amber-200/90 hover:border-amber-300">
           <div>
-            <div class="flex items-start justify-between mb-4">
-              <div class="flex items-center gap-3">
-                <div class="p-3 rounded-xl bg-slate-950 border border-emerald-500/40 text-emerald-400 group-hover:scale-110 transition-transform">
-                  <i class="fa-solid fa-circle-dot text-2xl"></i>
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div class="flex items-center gap-4">
+                <div class="w-20 h-20 rounded-[1.5rem] bg-gradient-to-br from-amber-100 to-emerald-100 border-2 border-white shadow-pastel-sm flex items-center justify-center text-5xl sm:text-6xl group-hover:scale-110 transition-transform shrink-0" aria-hidden="true">
+                  👴🏻
                 </div>
                 <div>
-                  <h3 class="text-xl font-bold text-white group-hover:text-amber-300 transition-colors">오목</h3>
-                  <span class="text-xs text-slate-400 font-mono">Gomoku (15x15 Canvas)</span>
+                  <h3 class="text-2xl text-[#3E3454] group-hover:text-emerald-600 transition-colors">오목</h3>
+                  <span class="text-sm text-[#6E6384] font-cute-hand font-bold">동네 할아버지와 5줄 잇기! ⚫</span>
                 </div>
               </div>
-              <span id="card-theme-gomoku" class="text-[11px] font-semibold px-2.5 py-1 rounded-full border bg-amber-950/80 border-amber-400/60 text-amber-300">
+              <span id="card-theme-gomoku" class="text-xs text-amber-700 shrink-0 pt-1">
                 🌳 탑골공원 대국
               </span>
             </div>
-            <p class="text-xs sm:text-sm text-slate-300 mb-4 leading-relaxed">
-              빛바랜 나무평상과 믹스커피 김이 피어오르는 탑골공원 감성을 기본 배경으로 펼쳐지는 15x15 오목! 박 노인의 실시간 훈수와 AI 난이도 선택을 지원합니다.
+            <p class="text-sm text-[#574C6D] mb-5 leading-relaxed">
+              따뜻한 나무 평상과 달달한 커피 향기가 느껴지는 공원에서 즐기는 오목이에요! 박 노인 할아버지의 재미난 말동무도 듣고, 할아버지 실력도 골라 볼 수 있어요.
             </p>
-            <div class="flex flex-wrap items-center gap-2 text-xs text-slate-400 mb-6">
-              <span class="px-2 py-0.5 rounded bg-amber-950/60 border border-amber-500/40 text-amber-300 text-[11px]">🌳 탑골공원 대국 (기본)</span>
-              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[11px]">🎋 대나무 숲</span>
-            </div>
           </div>
-          <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between">
-            <span class="text-xs text-slate-500 font-mono">AI 난이도 &amp; 박 노인 NPC</span>
-            <button class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white text-xs font-bold shadow-lg shadow-emerald-950 transition-all">
-              <i class="fa-solid fa-play text-[10px]"></i> 게임 시작
+          <div class="pt-4 border-t border-amber-200/70 flex items-center justify-between gap-3">
+            <span class="text-xs text-[#6E6384]">할아버지 실력 선택 · 훈수 듣기</span>
+            <button class="bouncy-cta flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-500 hover:to-teal-500 text-white text-sm shadow-md shadow-emerald-200 cursor-pointer whitespace-nowrap shrink-0">
+              <span>놀러 가자! 🎮</span>
             </button>
           </div>
         </div>
 
         <!-- 3. Baduk Card -->
-        <div onclick="switchView('baduk')" class="glass-card rounded-2xl p-6 flex flex-col justify-between cursor-pointer group border-amber-500/25">
+        <div onclick="switchView('baduk')" class="glass-card rounded-[2rem] p-6 flex flex-col justify-between cursor-pointer group bg-gradient-to-br from-white via-[#F9F5FF] to-[#EFE7FF] border-violet-200/90 hover:border-violet-300">
           <div>
-            <div class="flex items-start justify-between mb-4">
-              <div class="flex items-center gap-3">
-                <div class="p-3 rounded-xl bg-slate-950 border border-purple-500/40 text-purple-400 group-hover:scale-110 transition-transform">
-                  <i class="fa-solid fa-border-all text-2xl"></i>
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div class="flex items-center gap-4">
+                <div class="w-20 h-20 rounded-[1.5rem] bg-gradient-to-br from-violet-100 to-pink-100 border-2 border-white shadow-pastel-sm flex items-center justify-center text-5xl sm:text-6xl group-hover:scale-110 transition-transform shrink-0" aria-hidden="true">
+                  🦊
                 </div>
                 <div>
-                  <h3 class="text-xl font-bold text-white group-hover:text-amber-300 transition-colors">바둑</h3>
-                  <span class="text-xs text-slate-400 font-mono">Go / Baduk (19x19 정규 바둑판)</span>
+                  <h3 class="text-2xl text-[#3E3454] group-hover:text-violet-600 transition-colors">바둑</h3>
+                  <span class="text-sm text-[#6E6384] font-cute-hand font-bold">돌을 놓아 내 집을 넓히자! ⚪</span>
                 </div>
               </div>
-              <span id="card-theme-baduk" class="text-[11px] font-semibold px-2.5 py-1 rounded-full border bg-amber-950/80 border-amber-400/60 text-amber-300">
+              <span id="card-theme-baduk" class="text-xs text-amber-700 shrink-0 pt-1">
                 🌳 탑골공원 대국
               </span>
             </div>
-            <p class="text-xs sm:text-sm text-slate-300 mb-4 leading-relaxed">
-              탑골공원 대국장 기본 배경 위에서 펼쳐지는 정통 19줄 바둑! 활로·사석 포위·패(Ko)·계가·형세 판단과 천공의 신전 테마 전환을 자유롭게 즐기세요.
+            <p class="text-sm text-[#574C6D] mb-5 leading-relaxed">
+              공원 나무판 위에서 돌을 놓아 내 집을 넓혀 가는 신나는 바둑 놀이예요! 상대 돌을 에워싸서 잡고, 구름 위 하늘 신전 배경으로도 바꿀 수 있어요.
             </p>
-            <div class="flex flex-wrap items-center gap-2 text-xs text-slate-400 mb-6">
-              <span class="px-2 py-0.5 rounded bg-amber-950/60 border border-amber-500/40 text-amber-300 text-[11px]">🌳 탑골공원 대국 (기본)</span>
-              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[11px]">☁️ 천공의 신전</span>
-            </div>
           </div>
-          <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between">
-            <span class="text-xs text-slate-500 font-mono">활로/사석 · 계가 · 박 노인 NPC</span>
-            <button class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-purple-500 to-indigo-600 hover:from-purple-400 hover:to-indigo-500 text-white text-xs font-bold shadow-neon-purple transition-all">
-              <i class="fa-solid fa-play text-[10px]"></i> 게임 시작
+          <div class="pt-4 border-t border-violet-200/70 flex items-center justify-between gap-3">
+            <span class="text-xs text-[#6E6384]">집 세기 · 박 노인 할아버지와 한 판!</span>
+            <button class="bouncy-cta flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-violet-400 to-purple-400 hover:from-violet-500 hover:to-purple-500 text-white text-sm shadow-md shadow-violet-200 cursor-pointer whitespace-nowrap shrink-0">
+              <span>놀러 가자! 🎮</span>
             </button>
           </div>
         </div>
 
         <!-- 4. Bomb Dodge Card -->
-        <div onclick="switchView('bomb')" class="glass-card rounded-2xl p-6 flex flex-col justify-between cursor-pointer group">
+        <div onclick="switchView('bomb')" class="glass-card rounded-[2rem] p-6 flex flex-col justify-between cursor-pointer group bg-gradient-to-br from-white via-[#FFF7F0] to-[#FFEAD8] border-orange-200/90 hover:border-orange-300">
           <div>
-            <div class="flex items-start justify-between mb-4">
-              <div class="flex items-center gap-3">
-                <div class="p-3 rounded-xl bg-slate-950 border border-amber-500/40 text-amber-400 group-hover:scale-110 transition-transform">
-                  <i class="fa-solid fa-bomb text-2xl"></i>
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div class="flex items-center gap-4">
+                <div class="w-20 h-20 rounded-[1.5rem] bg-gradient-to-br from-amber-100 to-rose-100 border-2 border-white shadow-pastel-sm flex items-center justify-center text-5xl sm:text-6xl group-hover:scale-110 transition-transform shrink-0" aria-hidden="true">
+                  🐣
                 </div>
                 <div>
-                  <h3 class="text-xl font-bold text-white group-hover:text-amber-300 transition-colors">폭탄 피하기</h3>
-                  <span class="text-xs text-slate-400 font-mono">Bomb Dodge (20 Stages Survival)</span>
+                  <h3 class="text-2xl text-[#3E3454] group-hover:text-orange-600 transition-colors">폭탄 피하기</h3>
+                  <span class="text-sm text-[#6E6384] font-cute-hand font-bold">콩닥콩닥 20단계 도전! 💣</span>
                 </div>
               </div>
-              <span id="card-theme-bomb" class="text-[11px] font-semibold px-2.5 py-1 rounded-full border bg-cyan-950/70 border-cyan-500/40 text-cyan-300">
-                🚀 사이버 스페이스
+              <span id="card-theme-bomb" class="text-xs text-sky-700 shrink-0 pt-1">
+                🚀 별나라 우주
               </span>
             </div>
-            <p class="text-xs sm:text-sm text-slate-300 mb-4 leading-relaxed">
-              기울기·잔상 비행 트레일, 낙하 경고 레이저 라인, 도화선 스파크 폭탄과 폭발 충격파! 20단계 서바이벌과 아슬아슬 회피 액션을 즐기세요.
+            <p class="text-sm text-[#574C6D] mb-5 leading-relaxed">
+              하늘에서 떨어지는 폭탄을 요리조리 피해 끝까지 버텨 보아요! 미리 떨어질 자리를 알려주는 선을 보고 피하고, 반짝이는 방패를 먹으면 한 번 막아줄 수 있어요.
             </p>
-            <div class="flex flex-wrap items-center gap-2 text-xs text-slate-400 mb-6">
-              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[11px]">🚀 사이버 스페이스 / 네온 아레나</span>
-              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[11px] text-amber-300 font-bold">⚡ 아슬아슬 회피 &amp; 쉴드</span>
-            </div>
           </div>
-          <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between">
-            <span class="text-xs text-slate-500 font-mono">WASD / 방향키 · 20 Stages</span>
-            <button class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white text-xs font-bold shadow-neon-amber transition-all">
-              <i class="fa-solid fa-play text-[10px]"></i> 게임 시작
+          <div class="pt-4 border-t border-orange-200/70 flex items-center justify-between gap-3">
+            <span class="text-xs text-[#6E6384]">방향키로 쏙쏙 피하기 · 방패 아이템</span>
+            <button class="bouncy-cta flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-400 to-rose-400 hover:from-amber-500 hover:to-rose-500 text-white text-sm shadow-md shadow-amber-200 cursor-pointer whitespace-nowrap shrink-0">
+              <span>놀러 가자! 🎮</span>
             </button>
           </div>
         </div>
 
-        <!-- 5. NEON DASH (High-Speed Runner) Card -->
-        <div onclick="switchView('neondash')" class="glass-card rounded-2xl p-6 md:col-span-2 flex flex-col md:flex-row md:items-center justify-between gap-6 cursor-pointer group border-pink-500/30 hover:border-pink-400/70">
+        <!-- 5. Star Dash (High-Speed Runner) Card -->
+        <div onclick="switchView('neondash')" class="glass-card rounded-[2rem] p-6 md:col-span-2 flex flex-col md:flex-row md:items-center justify-between gap-6 cursor-pointer group bg-gradient-to-br from-white via-[#FFF2F8] to-[#FCE4F1] border-pink-200/90 hover:border-pink-300">
           <div class="flex-1">
-            <div class="flex items-start justify-between mb-3">
-              <div class="flex items-center gap-3">
-                <div class="p-3 rounded-xl bg-slate-950 border border-pink-500/50 text-pink-400 group-hover:scale-110 transition-transform shadow-neon-purple">
-                  <i class="fa-solid fa-bolt text-2xl"></i>
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div class="flex items-center gap-4">
+                <div class="w-20 h-20 rounded-[1.5rem] bg-gradient-to-br from-pink-100 to-purple-100 border-2 border-white shadow-pastel-sm flex items-center justify-center text-5xl sm:text-6xl group-hover:scale-110 transition-transform shrink-0" aria-hidden="true">
+                  🐰
                 </div>
                 <div>
-                  <div class="flex items-center gap-2">
-                    <h3 class="text-xl font-bold text-white group-hover:text-pink-300 transition-colors">NEON DASH (네온 런)</h3>
-                    <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-pink-950/90 border border-pink-500/50 text-pink-300">NEW</span>
-                  </div>
-                  <span class="text-xs text-slate-400 font-mono">High-Speed Cyberpunk Arcade Runner (HTML5 Canvas)</span>
+                  <h3 class="text-2xl text-[#3E3454] group-hover:text-pink-600 transition-colors">별빛 대시 (달리기)</h3>
+                  <span class="text-sm text-[#6E6384] font-cute-hand font-bold">신나게 뛰고 구르는 달리기 게임! ⚡</span>
                 </div>
               </div>
-              <span class="text-[11px] font-mono font-bold px-2.5 py-1 rounded-full border bg-pink-950/70 border-pink-500/40 text-pink-300">
-                최고 기록: <span id="card-neondash-best">0</span>
+              <span class="text-xs text-pink-600 shrink-0 pt-1">
+                ✨ 5초 무적 피버 타임
               </span>
             </div>
-            <p class="text-xs sm:text-sm text-slate-300 mb-4 leading-relaxed">
-              사이버펑크 네온 트랙을 질주하는 초고속 횡스크롤 아케이드 러너! 2단 점프 충격파, 슬라이딩 &amp; 공중 급강하, 스파이크·레이저 드론·높은 장벽·낭떠러지를 돌파하고 에너지 코인으로 5초 무적 피버 모드를 발동하세요.
+            <p class="text-sm text-[#574C6D] mb-4 leading-relaxed">
+              반짝이는 트랙을 쌩쌩 달리며 장애물을 뛰어넘어요! 2단 점프하고 슝~ 미끄러지며 코인을 모으면, 5초 동안 무적이 되는 신나는 피버 타임이 열려요.
             </p>
-            <div class="flex flex-wrap items-center gap-2 text-xs text-slate-400">
-              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[11px]">⚡ Space / ↑ / 클릭: 1·2단 점프</span>
-              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[11px]">⬇️ ↓ / S: 슬라이딩 &amp; 급강하</span>
-              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[11px] text-pink-400 font-bold">🔥 피버 모드: 무적 장애물 파괴</span>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#6E6384]">
+              <span>⚡ Space·↑·클릭: 두 번 점프</span>
+              <span aria-hidden="true">·</span>
+              <span>⬇️ ↓·S: 미끄러지기 &amp; 쿵 내려오기</span>
+              <span aria-hidden="true">·</span>
+              <span class="text-pink-600">🔥 피버 타임: 무적으로 팡팡 부수기</span>
             </div>
           </div>
-          <div class="flex md:flex-col items-center md:items-end justify-between gap-3 pt-3 md:pt-0 border-t md:border-t-0 md:border-l border-slate-800/80 md:pl-6 shrink-0">
-            <span class="text-xs text-slate-500 font-mono">Fever &amp; Speed Scaling</span>
-            <button class="flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-500 via-purple-600 to-cyan-500 hover:from-pink-400 hover:to-cyan-400 text-white text-xs font-bold shadow-neon-purple transition-all">
-              <i class="fa-solid fa-play text-[10px]"></i> 네온 런 시작
+          <div class="flex md:flex-col items-center md:items-end justify-between gap-3 pt-4 md:pt-0 border-t md:border-t-0 md:border-l border-pink-200/70 md:pl-6 shrink-0">
+            <span class="text-xs text-[#6E6384]">점점 빨라지는 신나는 달리기!</span>
+            <button class="bouncy-cta flex items-center gap-1.5 px-6 py-3 rounded-full bg-gradient-to-r from-pink-400 via-fuchsia-400 to-purple-400 hover:from-pink-500 hover:to-purple-500 text-white text-sm shadow-pastel-btn cursor-pointer whitespace-nowrap shrink-0">
+              <span>놀러 가자! 🎮</span>
             </button>
           </div>
         </div>
@@ -493,88 +439,85 @@
     <!-- VIEW 1: 3D CHESS -->
     <section id="view-chess" class="w-full flex-1 hidden flex-col relative">
       <!-- Game Control Bar -->
-      <div class="glass-panel px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-800">
+      <div class="glass-panel px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 border-b border-pink-200/70">
         <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
           <!-- Mode Selector: 1P AI vs 2P Local -->
-          <div class="flex items-center bg-slate-950 border border-slate-700 rounded-xl p-0.5 text-[11px] font-bold">
-            <button type="button" id="btn-chess-mode-ai" onclick="setChessGameMode('ai')" class="px-2.5 py-1 rounded-lg bg-cyan-600 text-white shadow-sm transition-all cursor-pointer">
-              1인용 (AI 대전)
+          <div class="flex items-center bg-pink-50 border-2 border-pink-200 rounded-full p-0.5 text-xs">
+            <button type="button" id="btn-chess-mode-ai" onclick="setChessGameMode('ai')" class="px-3 py-1 rounded-full bg-sky-400 text-white shadow-sm transition-all cursor-pointer whitespace-nowrap">
+              혼자 놀기 (AI)
             </button>
-            <button type="button" id="btn-chess-mode-local" onclick="setChessGameMode('local')" class="px-2.5 py-1 rounded-lg text-slate-300 hover:text-white transition-all cursor-pointer">
-              2인용 (로컬 대전)
+            <button type="button" id="btn-chess-mode-local" onclick="setChessGameMode('local')" class="px-3 py-1 rounded-full text-[#594A6E] hover:text-[#3E3454] transition-all cursor-pointer whitespace-nowrap">
+              둘이 놀기 (한 화면)
             </button>
           </div>
 
           <!-- Current Turn Banner -->
-          <div id="chess-turn-banner" class="flex items-center gap-2 px-3 py-1 rounded-xl bg-slate-900 border border-cyan-500/50 text-xs font-extrabold shadow-sm">
-            <span id="chess-turn-dot" class="w-3 h-3 rounded-full bg-slate-100 border border-slate-400 inline-block shrink-0"></span>
-            <span id="chess-turn-indicator" class="text-cyan-200">1P 백(White) 차례</span>
+          <div id="chess-turn-banner" class="flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-50 border-2 border-sky-200 text-xs shadow-sm">
+            <span id="chess-turn-dot" class="w-3 h-3 rounded-full bg-white border-2 border-sky-400 inline-block shrink-0"></span>
+            <span id="chess-turn-indicator" class="text-sky-800">1P 하얀 말 차례예요!</span>
           </div>
 
-          <span id="chess-check-alert" class="hidden text-xs font-bold text-amber-400">
-            <i class="fa-solid fa-triangle-exclamation mr-1"></i>체크 상태!
+          <span id="chess-check-alert" class="hidden text-xs text-rose-600">
+            <i class="fa-solid fa-triangle-exclamation mr-1"></i>앗, 왕이 위험해요 (체크)!
           </span>
 
-          <label class="flex items-center gap-1.5 text-[11px] text-slate-300 bg-slate-900 border border-amber-500/40 rounded-lg px-2 py-1">
-            <span class="text-amber-300">테마:</span>
-            <select id="chess-theme-select" onchange="setGameTheme('chess', this.value)" class="bg-transparent text-amber-200 font-bold focus:outline-none cursor-pointer">
-              <option value="default" class="bg-slate-900">⚔️ 검투사 투기장</option>
-              <option value="medieval_castle" class="bg-slate-900">🏰 중세 고성 (야간 횃불)</option>
+          <label class="flex items-center gap-1.5 text-xs text-[#594A6E] bg-amber-50 border-2 border-amber-200 rounded-full px-3 py-1">
+            <span class="text-amber-700">배경:</span>
+            <select id="chess-theme-select" onchange="setGameTheme('chess', this.value)" class="bg-transparent text-amber-900 focus:outline-none cursor-pointer">
+              <option value="default" class="bg-white">⚔️ 멋쟁이 경기장</option>
+              <option value="medieval_castle" class="bg-white">🏰 아늑한 성 (밤 횃불)</option>
             </select>
           </label>
-          <span class="guest-mode-notice inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-lg bg-amber-950/80 border border-amber-500/40 text-amber-300">
-            <i class="fa-solid fa-circle-info"></i>게스트 모드: 기록 미저장
-          </span>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <button type="button" id="btn-chess-autorotate" onclick="toggleChessAutoRotate()" class="hidden px-2.5 py-1.5 rounded-xl bg-emerald-950/90 border border-emerald-500/50 hover:bg-emerald-900/80 text-emerald-300 text-xs font-bold transition-all cursor-pointer" title="2인용 대전 시 턴 전환마다 보드 시점 자동 180° 회전">
-            <i class="fa-solid fa-arrows-rotate mr-1"></i>보드 자동 회전 ON
+          <button type="button" id="btn-chess-autorotate" onclick="toggleChessAutoRotate()" class="hidden px-3.5 py-1.5 rounded-full bg-emerald-100 border-2 border-emerald-300 hover:bg-emerald-200 text-emerald-800 text-xs transition-all cursor-pointer whitespace-nowrap" title="둘이 놀 때 차례가 바뀔 때마다 화면을 빙그르르 돌려줘요">
+            <i class="fa-solid fa-arrows-rotate mr-1"></i>화면 자동 돌리기 켜짐
           </button>
-          <button type="button" id="btn-chess-undo" onclick="undoChessMove()" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-slate-500 text-slate-300 text-xs font-semibold transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
-            <i class="fa-solid fa-arrow-rotate-left mr-1"></i>무르기
+          <button type="button" id="btn-chess-undo" onclick="undoChessMove()" class="px-3.5 py-1.5 rounded-full bg-white border-2 border-purple-200 hover:border-purple-300 text-[#594A6E] text-xs transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap">
+            <i class="fa-solid fa-arrow-rotate-left mr-1 text-purple-400"></i>한 수 무르기
           </button>
-          <button onclick="resetChessGame()" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-amber-500/40 hover:bg-amber-500/20 text-amber-300 text-xs font-semibold transition-all cursor-pointer">
-            <i class="fa-solid fa-rotate-left mr-1"></i>초기화
+          <button onclick="resetChessGame()" class="px-3.5 py-1.5 rounded-full bg-amber-50 border-2 border-amber-200 hover:bg-amber-100 text-amber-800 text-xs transition-all cursor-pointer whitespace-nowrap">
+            <i class="fa-solid fa-rotate-left mr-1"></i>새 판 짜기
           </button>
-          <button onclick="switchView('lobby')" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-cyan-500/40 hover:bg-cyan-500/20 text-cyan-300 text-xs font-semibold transition-all cursor-pointer">
-            <i class="fa-solid fa-house mr-1"></i>메인으로
+          <button onclick="switchView('lobby')" class="px-3.5 py-1.5 rounded-full bg-pink-50 border-2 border-pink-200 hover:bg-pink-100 text-pink-700 text-xs transition-all cursor-pointer whitespace-nowrap">
+            <i class="fa-solid fa-house mr-1"></i>놀이터로
           </button>
         </div>
       </div>
 
       <!-- 3D Canvas Container -->
-      <div id="chess-container" class="w-full flex-1 min-h-[520px] relative bg-stone-950 overflow-hidden">
+      <div id="chess-container" class="w-full flex-1 min-h-[520px] relative bg-[#EAE4F2] overflow-hidden">
         <!-- Mode Selection Start Banner (shown cleanly at start before first move) -->
-        <div id="chess-start-mode-bar" class="absolute top-4 left-1/2 -translate-x-1/2 z-20 px-4 py-3 rounded-2xl bg-slate-950/95 border border-cyan-500/50 shadow-2xl flex flex-wrap items-center justify-center gap-3 max-w-xl w-[92vw]">
-          <span class="text-xs font-bold text-slate-200"><i class="fa-solid fa-chess-king text-amber-400 mr-1.5"></i>대전 모드 선택:</span>
+        <div id="chess-start-mode-bar" class="absolute top-4 left-1/2 -translate-x-1/2 z-20 px-5 py-3.5 rounded-3xl bg-white/95 border-2 border-pink-200 shadow-pastel flex flex-wrap items-center justify-center gap-3 max-w-xl w-[92vw]">
+          <span class="text-sm text-[#443360]"><i class="fa-solid fa-chess-king text-amber-400 mr-1.5"></i>어떻게 놀까요?</span>
           <div class="flex items-center gap-2">
-            <button type="button" onclick="setChessGameMode('ai', true)" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white text-xs font-bold shadow-md cursor-pointer transition-all">
-              🤖 1인용 (AI 대전)
+            <button type="button" onclick="setChessGameMode('ai', true)" class="px-4 py-2 rounded-full bg-gradient-to-r from-sky-400 to-indigo-400 hover:from-sky-500 hover:to-indigo-500 text-white text-xs shadow-md cursor-pointer transition-all whitespace-nowrap">
+              🤖 혼자 놀기 (컴퓨터와 대결)
             </button>
-            <button type="button" onclick="setChessGameMode('local', true)" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white text-xs font-bold shadow-md cursor-pointer transition-all">
-              👥 2인용 (로컬 대전)
+            <button type="button" onclick="setChessGameMode('local', true)" class="px-4 py-2 rounded-full bg-gradient-to-r from-pink-400 to-purple-400 hover:from-pink-500 hover:to-purple-500 text-white text-xs shadow-md cursor-pointer transition-all whitespace-nowrap">
+              👯 둘이 놀기 (한 화면 대결)
             </button>
           </div>
         </div>
 
         <!-- Checkmate / Stalemate Notification Banner (keeps current board intact without auto-restarting) -->
-        <div id="chess-checkmate-banner" class="hidden absolute top-5 left-1/2 -translate-x-1/2 z-20 px-6 py-4 rounded-2xl bg-slate-950/95 border-2 border-amber-400/80 shadow-2xl text-center max-w-md w-[90vw]">
-          <div id="chess-checkmate-title" class="text-lg sm:text-xl font-black text-amber-300 mb-1">♟️ 체크메이트!</div>
-          <p id="chess-checkmate-desc" class="text-xs sm:text-sm text-slate-200 mb-3">현재 체스판 상태를 그대로 확인할 수 있습니다.</p>
+        <div id="chess-checkmate-banner" class="hidden absolute top-5 left-1/2 -translate-x-1/2 z-20 px-6 py-5 rounded-3xl bg-white/95 border-2 border-amber-300 shadow-pastel text-center max-w-md w-[90vw]">
+          <div id="chess-checkmate-title" class="text-xl text-amber-700 mb-1">♟️ 승부가 났어요!</div>
+          <p id="chess-checkmate-desc" class="text-sm text-[#574C6D] mb-4">체스판 모습을 그대로 구경할 수 있어요.</p>
           <div class="flex items-center justify-center gap-2">
-            <button type="button" onclick="dismissChessCheckmateBanner()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold cursor-pointer">체스판 계속 보기</button>
-            <button type="button" onclick="resetChessGame()" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold cursor-pointer">초기화 (새 판)</button>
+            <button type="button" onclick="dismissChessCheckmateBanner()" class="px-4 py-2 rounded-full bg-pink-50 hover:bg-pink-100 text-[#594A6E] border border-pink-200 text-xs cursor-pointer">체스판 계속 보기</button>
+            <button type="button" onclick="resetChessGame()" class="px-4 py-2 rounded-full bg-amber-400 hover:bg-amber-500 text-white text-xs cursor-pointer shadow-sm">새 판 짜기</button>
           </div>
         </div>
 
         <!-- Floating Camera Presets Dock -->
-        <div class="absolute bottom-4 left-1/2 -translate-x-1/2 bg-slate-950/90 px-3 py-1.5 rounded-xl flex items-center gap-2 z-10 shadow-lg border border-slate-700">
-          <span class="text-[10px] text-slate-400 mr-1"><i class="fa-solid fa-camera mr-1"></i>시점:</span>
-          <button onclick="setChessCameraPreset('white')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-cyan-500/20 text-slate-300 hover:text-cyan-300 text-xs font-medium cursor-pointer">1P 백 시점</button>
-          <button onclick="setChessCameraPreset('top')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-cyan-500/20 text-slate-300 hover:text-cyan-300 text-xs font-medium cursor-pointer">탑뷰</button>
-          <button onclick="setChessCameraPreset('iso')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-cyan-500/20 text-slate-300 hover:text-cyan-300 text-xs font-medium cursor-pointer">아이소</button>
-          <button onclick="setChessCameraPreset('black')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-cyan-500/20 text-slate-300 hover:text-cyan-300 text-xs font-medium cursor-pointer">2P 흑 시점</button>
+        <div class="absolute bottom-4 left-1/2 -translate-x-1/2 bg-white/90 px-3.5 py-2 rounded-full flex items-center gap-2 z-10 shadow-pastel-sm border-2 border-pink-200">
+          <span class="text-xs text-[#6E6384] mr-1 whitespace-nowrap"><i class="fa-solid fa-camera mr-1 text-pink-400"></i>화면 보기:</span>
+          <button onclick="setChessCameraPreset('white')" class="px-3 py-1 rounded-full bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs cursor-pointer whitespace-nowrap">하얀 말 쪽</button>
+          <button onclick="setChessCameraPreset('top')" class="px-3 py-1 rounded-full bg-pink-50 hover:bg-pink-100 text-pink-800 text-xs cursor-pointer whitespace-nowrap">위에서 보기</button>
+          <button onclick="setChessCameraPreset('iso')" class="px-3 py-1 rounded-full bg-purple-50 hover:bg-purple-100 text-purple-800 text-xs cursor-pointer whitespace-nowrap">비스듬히</button>
+          <button onclick="setChessCameraPreset('black')" class="px-3 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs cursor-pointer whitespace-nowrap">검은 말 쪽</button>
         </div>
       </div>
     </section>
@@ -583,77 +526,74 @@
     <section id="view-gomoku" class="w-full flex-1 hidden flex-col items-center justify-center p-3 sm:p-4 relative overflow-hidden">
       <div id="gomoku-leaf-overlay" class="hidden pointer-events-none absolute inset-0 tapgol-leaf-overlay z-0"></div>
 
-      <div class="w-full max-w-3xl glass-panel px-4 py-2.5 rounded-2xl flex flex-wrap items-center justify-between gap-2 border border-slate-800 mb-2.5 shadow-lg relative z-10">
-        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-          <div class="flex items-center gap-2 px-3 py-1 rounded-xl bg-slate-900 border border-emerald-500/40 text-xs font-bold">
-            <span id="gomoku-stone-badge" class="w-3.5 h-3.5 rounded-full bg-black border border-slate-600 inline-block"></span>
-            <span id="gomoku-status-txt">흑돌 플레이어 턴</span>
+      <div class="w-full max-w-3xl glass-panel px-4 py-2.5 rounded-3xl flex flex-wrap items-center justify-between gap-2 mb-2.5 relative z-10">
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <div class="flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-50 border-2 border-emerald-200 text-xs">
+            <span id="gomoku-stone-badge" class="w-3.5 h-3.5 rounded-full bg-stone-800 border border-stone-400 inline-block"></span>
+            <span id="gomoku-status-txt" class="text-emerald-900">내 차례예요! (검은 돌)</span>
           </div>
-          <label class="flex items-center gap-1.5 text-[11px] text-slate-300 bg-slate-900 border border-amber-500/40 rounded-lg px-2 py-1">
-            <span class="text-amber-300">배경:</span>
-            <select id="gomoku-theme-select" onchange="setGameTheme('gomoku', this.value)" class="bg-transparent text-amber-200 font-bold focus:outline-none cursor-pointer">
-              <option value="tapgol_park" class="bg-slate-900">🌳 탑골공원 대국</option>
-              <option value="bamboo_forest" class="bg-slate-900">🎋 대나무 숲</option>
-              <option value="default" class="bg-slate-900">⚡ 사이버 네온</option>
+          <label class="flex items-center gap-1.5 text-xs text-[#594A6E] bg-amber-50 border-2 border-amber-200 rounded-full px-3 py-1">
+            <span class="text-amber-700">배경:</span>
+            <select id="gomoku-theme-select" onchange="setGameTheme('gomoku', this.value)" class="bg-transparent text-amber-900 focus:outline-none cursor-pointer">
+              <option value="tapgol_park" class="bg-white">🌳 탑골공원 대국</option>
+              <option value="bamboo_forest" class="bg-white">🎋 대나무 숲</option>
+              <option value="default" class="bg-white">🌸 파스텔 놀이터</option>
             </select>
           </label>
-          <div class="flex items-center gap-1.5 text-[11px] text-slate-300 bg-slate-900 border border-slate-700 rounded-xl px-2 py-1">
-            <span class="text-amber-300 font-semibold mr-0.5">할아버지 난이도:</span>
-            <button type="button" id="gomoku-diff-easy" onclick="setGomokuDifficulty('easy')" class="px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold cursor-pointer transition-all" title="동네 마실 나온 할아버지">하</button>
-            <button type="button" id="gomoku-diff-normal" onclick="setGomokuDifficulty('normal')" class="px-2 py-0.5 rounded-lg bg-amber-600 text-white font-bold cursor-pointer transition-all" title="경로당 고수 할아버지">중</button>
-            <button type="button" id="gomoku-diff-hard" onclick="setGomokuDifficulty('hard')" class="px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold cursor-pointer transition-all" title="탑골공원 전설의 기사">상</button>
+          <div class="flex items-center gap-1.5 text-xs text-[#594A6E] bg-pink-50 border-2 border-pink-200 rounded-full px-3 py-1">
+            <span class="text-pink-700 mr-0.5">할아버지 실력:</span>
+            <button type="button" id="gomoku-diff-easy" onclick="setGomokuDifficulty('easy')" class="px-2.5 py-0.5 rounded-full bg-white hover:bg-emerald-50 text-[#594A6E] cursor-pointer transition-all" title="동네 마실 나온 할아버지">하</button>
+            <button type="button" id="gomoku-diff-normal" onclick="setGomokuDifficulty('normal')" class="px-2.5 py-0.5 rounded-full bg-amber-400 text-white cursor-pointer transition-all" title="경로당 고수 할아버지">중</button>
+            <button type="button" id="gomoku-diff-hard" onclick="setGomokuDifficulty('hard')" class="px-2.5 py-0.5 rounded-full bg-white hover:bg-rose-50 text-[#594A6E] cursor-pointer transition-all" title="탑골공원 전설의 기사">상</button>
           </div>
-          <span class="guest-mode-notice inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-lg bg-amber-950/80 border border-amber-500/40 text-amber-300">
-            <i class="fa-solid fa-circle-info"></i>게스트 모드: 기록 미저장
-          </span>
         </div>
         <div class="flex items-center gap-2">
-          <button onclick="undoGomokuMove()" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-slate-500 text-slate-300 text-xs font-semibold transition-all cursor-pointer">
-            <i class="fa-solid fa-arrow-rotate-left mr-1"></i>무르기
+          <button onclick="undoGomokuMove()" class="px-3.5 py-1.5 rounded-full bg-white border-2 border-purple-200 hover:border-purple-300 text-[#594A6E] text-xs transition-all cursor-pointer whitespace-nowrap">
+            <i class="fa-solid fa-arrow-rotate-left mr-1 text-purple-400"></i>한 수 무르기
           </button>
-          <button onclick="resetGomokuGame()" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-amber-500/40 hover:bg-amber-500/20 text-amber-300 text-xs font-semibold transition-all cursor-pointer">
-            <i class="fa-solid fa-rotate-left mr-1"></i>초기화
+          <button onclick="resetGomokuGame()" class="px-3.5 py-1.5 rounded-full bg-amber-50 border-2 border-amber-200 hover:bg-amber-100 text-amber-800 text-xs transition-all cursor-pointer whitespace-nowrap">
+            <i class="fa-solid fa-rotate-left mr-1"></i>다시 시작
           </button>
-          <button onclick="switchView('lobby')" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-emerald-500/40 hover:bg-emerald-500/20 text-emerald-300 text-xs font-semibold transition-all cursor-pointer">
-            <i class="fa-solid fa-house mr-1"></i>메인으로
+          <button onclick="switchView('lobby')" class="px-3.5 py-1.5 rounded-full bg-pink-50 border-2 border-pink-200 hover:bg-pink-100 text-pink-700 text-xs transition-all cursor-pointer whitespace-nowrap">
+            <i class="fa-solid fa-house mr-1"></i>놀이터로
           </button>
         </div>
       </div>
 
       <!-- Tapgol Park Grandpa NPC Layer (Gomoku) -->
-      <div id="gomoku-npc-panel" class="hidden w-full max-w-4xl mb-2.5 px-4 py-2.5 rounded-2xl bg-amber-950/95 border border-amber-500/45 shadow-xl flex items-center gap-3.5 relative z-10">
+      <div id="gomoku-npc-panel" class="hidden w-full max-w-4xl mb-2.5 px-4 py-3 rounded-3xl bg-amber-50/95 border-2 border-amber-300 shadow-pastel flex items-center gap-3.5 relative z-10">
         <div class="flex flex-col items-center gap-1 shrink-0">
-          <div id="gomoku-npc-avatar" class="w-12 h-12 rounded-xl bg-amber-900/90 border border-amber-400/50 flex items-center justify-center overflow-hidden shadow-inner"></div>
-          <span class="text-[9px] leading-none text-amber-200/75 whitespace-nowrap">AI로 만든 이미지</span>
+          <div id="gomoku-npc-avatar" class="w-12 h-12 rounded-2xl bg-amber-100 border-2 border-amber-300 flex items-center justify-center overflow-hidden shadow-inner"></div>
+          <span class="text-[9px] leading-none text-amber-800/80 whitespace-nowrap">AI로 만든 이미지</span>
         </div>
         <div class="flex-1 min-w-0">
           <div class="flex flex-wrap items-center gap-2 mb-0.5">
-            <span id="gomoku-npc-title" class="text-xs font-extrabold text-amber-300">경로당 고수 · 박 노인 [중]</span>
-            <span id="gomoku-npc-mood-tag" class="text-[10px] font-semibold text-amber-200/80">여유</span>
+            <span id="gomoku-npc-title" class="text-xs text-amber-800">경로당 고수 · 박 노인 [중]</span>
+            <span id="gomoku-npc-mood-tag" class="text-[11px] text-amber-700/80">여유</span>
           </div>
-          <p id="gomoku-npc-speech" class="text-xs sm:text-sm font-medium text-amber-50 leading-snug">
+          <p id="gomoku-npc-speech" class="text-sm text-amber-950 font-cute-hand font-bold leading-snug">
             "허허, 젊은 친구가 오목 좀 둘 줄 아나?"
           </p>
         </div>
       </div>
 
       <!-- Canvas & 3D Tapgol Park Viewport -->
-      <div id="gomoku-canvas-wrapper" class="relative z-10 rounded-2xl p-1 bg-gradient-to-br from-emerald-500/30 via-slate-800/80 to-teal-500/30 shadow-2xl transition-all">
-        <canvas id="gomoku-canvas" width="560" height="560" class="rounded-xl cursor-pointer max-w-[94vw] max-h-[66vh] aspect-square object-contain game-canvas-shadow block"></canvas>
-        <div id="gomoku-3d-wrap" class="hidden relative w-[min(94vw,860px)] h-[54vh] sm:h-[60vh] min-h-[390px] rounded-xl overflow-hidden bg-stone-950 tapgol-table-shadow">
+      <div id="gomoku-canvas-wrapper" class="relative z-10 rounded-3xl p-1.5 bg-gradient-to-br from-emerald-200 via-pink-100 to-amber-200 shadow-pastel transition-all">
+        <canvas id="gomoku-canvas" width="560" height="560" class="rounded-2xl cursor-pointer max-w-[94vw] max-h-[66vh] aspect-square object-contain game-canvas-shadow block"></canvas>
+        <div id="gomoku-3d-wrap" class="hidden relative w-[min(94vw,860px)] h-[54vh] sm:h-[60vh] min-h-[390px] rounded-2xl overflow-hidden bg-stone-900 tapgol-table-shadow">
           <div id="gomoku-3d-container" class="w-full h-full cursor-pointer"></div>
-          <span class="pointer-events-none absolute top-2.5 right-2.5 z-10 px-2 py-0.5 rounded bg-stone-950/75 border border-amber-500/30 text-[10px] text-amber-200/80">AI로 만든 이미지</span>
-          <div class="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1.5 rounded-xl flex flex-wrap items-center justify-center gap-1.5 z-10 bg-stone-950/90 border border-amber-500/45 shadow-xl">
-            <button type="button" onclick="nudgeTapgolLook('gomoku', 0.58, 0.12)" class="px-2.5 py-1 rounded-lg bg-stone-800 hover:bg-amber-500/25 text-amber-100 text-[11px] font-semibold transition-colors cursor-pointer"><i class="fa-solid fa-chevron-left mr-1"></i>왼쪽</button>
-            <button type="button" onclick="setTapgolCameraPreset('gomoku', 'front')" class="px-2.5 py-1 rounded-lg bg-amber-600/80 hover:bg-amber-500 text-white text-[11px] font-bold transition-colors cursor-pointer"><i class="fa-solid fa-chess-board mr-1"></i>바둑판 보기</button>
-            <button type="button" onclick="setTapgolCameraPreset('gomoku', 'top')" class="px-2.5 py-1 rounded-lg bg-stone-800 hover:bg-amber-500/25 text-amber-100 text-[11px] font-semibold transition-colors cursor-pointer"><i class="fa-solid fa-eye mr-1"></i>착수 탑뷰</button>
-            <button type="button" onclick="nudgeTapgolLook('gomoku', -0.58, 0.12)" class="px-2.5 py-1 rounded-lg bg-stone-800 hover:bg-amber-500/25 text-amber-100 text-[11px] font-semibold transition-colors cursor-pointer">오른쪽<i class="fa-solid fa-chevron-right ml-1"></i></button>
+          <span class="pointer-events-none absolute top-2.5 right-2.5 z-10 px-2.5 py-0.5 rounded-full bg-white/90 border border-amber-300 text-[10px] text-amber-900">AI로 만든 이미지</span>
+          <div class="absolute bottom-3 left-1/2 -translate-x-1/2 px-3.5 py-2 rounded-full flex flex-wrap items-center justify-center gap-1.5 z-10 bg-white/95 border-2 border-amber-200 shadow-pastel">
+            <button type="button" onclick="nudgeTapgolLook('gomoku', 0.58, 0.12)" class="px-3 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs transition-colors cursor-pointer"><i class="fa-solid fa-chevron-left mr-1"></i>왼쪽</button>
+            <button type="button" onclick="setTapgolCameraPreset('gomoku', 'front')" class="px-3 py-1 rounded-full bg-amber-400 hover:bg-amber-500 text-white text-xs transition-colors cursor-pointer"><i class="fa-solid fa-chess-board mr-1"></i>오목판 보기</button>
+            <button type="button" onclick="setTapgolCameraPreset('gomoku', 'top')" class="px-3 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs transition-colors cursor-pointer"><i class="fa-solid fa-eye mr-1"></i>위에서 보기</button>
+            <button type="button" onclick="nudgeTapgolLook('gomoku', -0.58, 0.12)" class="px-3 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs transition-colors cursor-pointer">오른쪽<i class="fa-solid fa-chevron-right ml-1"></i></button>
           </div>
         </div>
       </div>
 
-      <div class="w-full max-w-4xl text-center text-xs text-slate-400 mt-2.5 relative z-10">
-        💡 흑/백 돌을 번갈아 놓아 <strong>5개의 돌을 연속</strong>으로 먼저 연결하면 승리합니다. <span class="hidden sm:inline text-amber-300/80">(1인칭 3D: 드래그 또는 ← → 키로 공원 둘러보기 · 클릭으로 착수)</span>
+      <div class="w-full max-w-4xl text-center text-xs text-[#6E6384] mt-2.5 relative z-10">
+        💡 돌을 번갈아 놓아 <strong>다섯 개를 나란히</strong> 먼저 이으면 이겨요! <span class="hidden sm:inline text-amber-700">(드래그하거나 ← → 키로 공원 주변도 구경해 보세요!)</span>
       </div>
     </section>
 
@@ -661,84 +601,82 @@
     <section id="view-baduk" class="w-full flex-1 hidden flex-col items-center justify-center p-3 sm:p-4 relative overflow-hidden">
       <div id="baduk-leaf-overlay" class="hidden pointer-events-none absolute inset-0 tapgol-leaf-overlay z-0"></div>
 
-      <div class="w-full max-w-3xl glass-panel px-4 py-2.5 rounded-2xl flex flex-wrap items-center justify-between gap-2 border border-slate-800 mb-2 shadow-lg relative z-10">
-        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-          <div class="flex items-center gap-2 px-3 py-1 rounded-xl bg-slate-900 border border-purple-500/40 text-xs font-bold">
-            <span id="baduk-stone-badge" class="w-3.5 h-3.5 rounded-full bg-black border border-slate-600 inline-block"></span>
-            <span id="baduk-status-txt">흑돌 플레이어 턴</span>
+      <div class="w-full max-w-3xl glass-panel px-4 py-2.5 rounded-3xl flex flex-wrap items-center justify-between gap-2 mb-2 relative z-10">
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <div class="flex items-center gap-2 px-3.5 py-1 rounded-full bg-violet-50 border-2 border-violet-200 text-xs">
+            <span id="baduk-stone-badge" class="w-3.5 h-3.5 rounded-full bg-stone-800 border border-stone-400 inline-block"></span>
+            <span id="baduk-status-txt" class="text-violet-900">내 차례예요! (검은 돌)</span>
           </div>
-          <label class="flex items-center gap-1.5 text-[11px] text-slate-300 bg-slate-900 border border-amber-500/40 rounded-lg px-2 py-1">
-            <span class="text-amber-300">배경:</span>
-            <select id="baduk-theme-select" onchange="setGameTheme('baduk', this.value)" class="bg-transparent text-amber-200 font-bold focus:outline-none cursor-pointer">
-              <option value="tapgol_park" class="bg-slate-900">🌳 탑골공원 대국</option>
-              <option value="sky_temple" class="bg-slate-900">☁️ 천공의 신전</option>
-              <option value="default" class="bg-slate-900">⚡ 사이버 네온</option>
+          <label class="flex items-center gap-1.5 text-xs text-[#594A6E] bg-amber-50 border-2 border-amber-200 rounded-full px-3 py-1">
+            <span class="text-amber-700">배경:</span>
+            <select id="baduk-theme-select" onchange="setGameTheme('baduk', this.value)" class="bg-transparent text-amber-900 focus:outline-none cursor-pointer">
+              <option value="tapgol_park" class="bg-white">🌳 탑골공원 대국</option>
+              <option value="sky_temple" class="bg-white">☁️ 하늘 구름 신전</option>
+              <option value="default" class="bg-white">🌸 파스텔 놀이터</option>
             </select>
           </label>
-          <div class="flex items-center gap-1.5 text-[11px] text-slate-300 bg-slate-900 border border-slate-700 rounded-xl px-2 py-1">
-            <span class="text-amber-300 font-semibold mr-0.5">할아버지 난이도:</span>
-            <button type="button" id="baduk-diff-easy" onclick="setBadukDifficulty('easy')" class="px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold cursor-pointer transition-all" title="동네 마실 나온 할아버지">하</button>
-            <button type="button" id="baduk-diff-normal" onclick="setBadukDifficulty('normal')" class="px-2 py-0.5 rounded-lg bg-amber-600 text-white font-bold cursor-pointer transition-all" title="경로당 고수 할아버지">중</button>
-            <button type="button" id="baduk-diff-hard" onclick="setBadukDifficulty('hard')" class="px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold cursor-pointer transition-all" title="탑골공원 전설의 기사">상</button>
+          <div class="flex items-center gap-1.5 text-xs text-[#594A6E] bg-pink-50 border-2 border-pink-200 rounded-full px-3 py-1">
+            <span class="text-pink-700 mr-0.5">할아버지 실력:</span>
+            <button type="button" id="baduk-diff-easy" onclick="setBadukDifficulty('easy')" class="px-2.5 py-0.5 rounded-full bg-white hover:bg-emerald-50 text-[#594A6E] cursor-pointer transition-all" title="동네 마실 나온 할아버지">하</button>
+            <button type="button" id="baduk-diff-normal" onclick="setBadukDifficulty('normal')" class="px-2.5 py-0.5 rounded-full bg-amber-400 text-white cursor-pointer transition-all" title="경로당 고수 할아버지">중</button>
+            <button type="button" id="baduk-diff-hard" onclick="setBadukDifficulty('hard')" class="px-2.5 py-0.5 rounded-full bg-white hover:bg-rose-50 text-[#594A6E] cursor-pointer transition-all" title="탑골공원 전설의 기사">상</button>
           </div>
-          <div class="text-xs text-slate-400 border-l border-slate-700 pl-3 flex items-center gap-2">
-            <span>흑 사석: <strong id="baduk-black-caps" class="text-cyan-400">0</strong></span>
-            <span>백 사석: <strong id="baduk-white-caps" class="text-pink-400">0</strong></span>
+          <div class="text-xs text-[#594A6E] pl-2 flex items-center gap-2">
+            <span>잡은 흑돌: <strong id="baduk-black-caps" class="text-sky-600 tabular-nums">0</strong></span>
+            <span aria-hidden="true">·</span>
+            <span>잡은 백돌: <strong id="baduk-white-caps" class="text-pink-600 tabular-nums">0</strong></span>
           </div>
-          <span class="guest-mode-notice inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-lg bg-amber-950/80 border border-amber-500/40 text-amber-300">
-            <i class="fa-solid fa-circle-info"></i>게스트 모드: 기록 미저장
-          </span>
         </div>
         <div class="flex items-center gap-2">
-          <button onclick="passBadukTurn()" class="px-2.5 py-1.5 rounded-xl bg-slate-900 border border-purple-500/40 hover:bg-purple-500/20 text-purple-300 text-xs font-semibold transition-all cursor-pointer">
-            <i class="fa-solid fa-forward-step mr-1"></i>패스
+          <button onclick="passBadukTurn()" class="px-3.5 py-1.5 rounded-full bg-violet-50 border-2 border-violet-200 hover:bg-violet-100 text-violet-700 text-xs transition-all cursor-pointer whitespace-nowrap">
+            <i class="fa-solid fa-forward-step mr-1"></i>한 번 쉬기
           </button>
-          <button onclick="resetBadukGame()" class="px-2.5 py-1.5 rounded-xl bg-slate-900 border border-amber-500/40 hover:bg-amber-500/20 text-amber-300 text-xs font-semibold transition-all cursor-pointer">
-            <i class="fa-solid fa-rotate-left mr-1"></i>초기화
+          <button onclick="resetBadukGame()" class="px-3.5 py-1.5 rounded-full bg-amber-50 border-2 border-amber-200 hover:bg-amber-100 text-amber-800 text-xs transition-all cursor-pointer whitespace-nowrap">
+            <i class="fa-solid fa-rotate-left mr-1"></i>다시 시작
           </button>
-          <button onclick="switchView('lobby')" class="px-2.5 py-1.5 rounded-xl bg-slate-900 border border-purple-500/40 hover:bg-purple-500/20 text-purple-300 text-xs font-semibold transition-all cursor-pointer">
-            <i class="fa-solid fa-house mr-1"></i>메인으로
+          <button onclick="switchView('lobby')" class="px-3.5 py-1.5 rounded-full bg-pink-50 border-2 border-pink-200 hover:bg-pink-100 text-pink-700 text-xs transition-all cursor-pointer whitespace-nowrap">
+            <i class="fa-solid fa-house mr-1"></i>놀이터로
           </button>
         </div>
       </div>
 
       <!-- Tapgol Park Grandpa NPC Layer (Baduk) -->
-      <div id="baduk-npc-panel" class="hidden w-full max-w-4xl mb-2 px-4 py-2.5 rounded-2xl bg-amber-950/95 border border-amber-500/45 shadow-xl flex items-center gap-3.5 relative z-10">
+      <div id="baduk-npc-panel" class="hidden w-full max-w-4xl mb-2 px-4 py-3 rounded-3xl bg-amber-50/95 border-2 border-amber-300 shadow-pastel flex items-center gap-3.5 relative z-10">
         <div class="flex flex-col items-center gap-1 shrink-0">
-          <div id="baduk-npc-avatar" class="w-12 h-12 rounded-xl bg-amber-900/90 border border-amber-400/50 flex items-center justify-center overflow-hidden shadow-inner"></div>
-          <span class="text-[9px] leading-none text-amber-200/75 whitespace-nowrap">AI로 만든 이미지</span>
+          <div id="baduk-npc-avatar" class="w-12 h-12 rounded-2xl bg-amber-100 border-2 border-amber-300 flex items-center justify-center overflow-hidden shadow-inner"></div>
+          <span class="text-[9px] leading-none text-amber-800/80 whitespace-nowrap">AI로 만든 이미지</span>
         </div>
         <div class="flex-1 min-w-0">
           <div class="flex flex-wrap items-center gap-2 mb-0.5">
-            <span id="baduk-npc-title" class="text-xs font-extrabold text-amber-300">경로당 고수 · 박 노인 [중]</span>
-            <span id="baduk-npc-mood-tag" class="text-[10px] font-semibold text-amber-200/80">여유</span>
+            <span id="baduk-npc-title" class="text-xs text-amber-800">경로당 고수 · 박 노인 [중]</span>
+            <span id="baduk-npc-mood-tag" class="text-[11px] text-amber-700/80">여유</span>
           </div>
-          <p id="baduk-npc-speech" class="text-xs sm:text-sm font-medium text-amber-50 leading-snug">
+          <p id="baduk-npc-speech" class="text-sm text-amber-950 font-cute-hand font-bold leading-snug">
             "허허, 젊은 친구가 바둑 좀 둘 줄 아나?"
           </p>
         </div>
       </div>
 
       <!-- Rule Banner -->
-      <div class="w-full max-w-4xl bg-slate-900/90 border border-purple-500/30 rounded-xl px-3.5 py-1.5 mb-2 text-[11px] text-slate-300 flex items-center justify-between gap-2 relative z-10">
+      <div class="w-full max-w-4xl bg-white/90 border-2 border-violet-200 rounded-2xl px-4 py-2 mb-2 text-xs text-[#574C6D] flex items-center justify-between gap-2 relative z-10 shadow-pastel-sm">
         <span class="flex items-center gap-1.5">
-          <span class="text-purple-400 font-bold shrink-0">💡 정통 바둑:</span>
-          <span>활로(숨구멍)가 0이 되면 사석으로 제거됩니다. 연속 2회 패스 시 계가하여 승패를 판정합니다.</span>
+          <span class="text-violet-600 shrink-0">💡 바둑 놀이 팁:</span>
+          <span>돌의 숨구멍이 모두 막히면 잡혀요! 둘 다 두 번 쉬면 집을 세어서 승부를 가려요.</span>
         </span>
-        <button onclick="toggleBadukTerritory()" id="btn-baduk-territory" class="px-2.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] text-slate-200 border border-slate-700 shrink-0 cursor-pointer">형세 판단</button>
+        <button onclick="toggleBadukTerritory()" id="btn-baduk-territory" class="px-3 py-1 rounded-full bg-violet-100 hover:bg-violet-200 text-xs text-violet-800 border border-violet-300 shrink-0 cursor-pointer whitespace-nowrap">누가 유리할까?</button>
       </div>
 
       <!-- Baduk Canvas & 3D Tapgol Park Viewport -->
-      <div id="baduk-canvas-wrapper" class="relative z-10 rounded-2xl p-1 bg-gradient-to-br from-purple-500/30 via-slate-800/80 to-indigo-500/30 shadow-2xl transition-all">
-        <canvas id="baduk-canvas" width="560" height="560" class="rounded-xl cursor-pointer max-w-[94vw] max-h-[65vh] aspect-square object-contain game-canvas-shadow block"></canvas>
-        <div id="baduk-3d-wrap" class="hidden relative w-[min(94vw,860px)] h-[52vh] sm:h-[58vh] min-h-[380px] rounded-xl overflow-hidden bg-stone-950 tapgol-table-shadow">
+      <div id="baduk-canvas-wrapper" class="relative z-10 rounded-3xl p-1.5 bg-gradient-to-br from-violet-200 via-pink-100 to-sky-200 shadow-pastel transition-all">
+        <canvas id="baduk-canvas" width="560" height="560" class="rounded-2xl cursor-pointer max-w-[94vw] max-h-[65vh] aspect-square object-contain game-canvas-shadow block"></canvas>
+        <div id="baduk-3d-wrap" class="hidden relative w-[min(94vw,860px)] h-[52vh] sm:h-[58vh] min-h-[380px] rounded-2xl overflow-hidden bg-stone-900 tapgol-table-shadow">
           <div id="baduk-3d-container" class="w-full h-full cursor-pointer"></div>
-          <span class="pointer-events-none absolute top-2.5 right-2.5 z-10 px-2 py-0.5 rounded bg-stone-950/75 border border-amber-500/30 text-[10px] text-amber-200/80">AI로 만든 이미지</span>
-          <div class="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1.5 rounded-xl flex flex-wrap items-center justify-center gap-1.5 z-10 bg-stone-950/90 border border-amber-500/45 shadow-xl">
-            <button type="button" onclick="nudgeTapgolLook('baduk', 0.58, 0.12)" class="px-2.5 py-1 rounded-lg bg-stone-800 hover:bg-amber-500/25 text-amber-100 text-[11px] font-semibold transition-colors cursor-pointer"><i class="fa-solid fa-chevron-left mr-1"></i>왼쪽</button>
-            <button type="button" onclick="setTapgolCameraPreset('baduk', 'front')" class="px-2.5 py-1 rounded-lg bg-amber-600/80 hover:bg-amber-500 text-white text-[11px] font-bold transition-colors cursor-pointer"><i class="fa-solid fa-chess-board mr-1"></i>바둑판 보기</button>
-            <button type="button" onclick="setTapgolCameraPreset('baduk', 'top')" class="px-2.5 py-1 rounded-lg bg-stone-800 hover:bg-amber-500/25 text-amber-100 text-[11px] font-semibold transition-colors cursor-pointer"><i class="fa-solid fa-eye mr-1"></i>착수 탑뷰</button>
-            <button type="button" onclick="nudgeTapgolLook('baduk', -0.58, 0.12)" class="px-2.5 py-1 rounded-lg bg-stone-800 hover:bg-amber-500/25 text-amber-100 text-[11px] font-semibold transition-colors cursor-pointer">오른쪽<i class="fa-solid fa-chevron-right ml-1"></i></button>
+          <span class="pointer-events-none absolute top-2.5 right-2.5 z-10 px-2.5 py-0.5 rounded-full bg-white/90 border border-amber-300 text-[10px] text-amber-900">AI로 만든 이미지</span>
+          <div class="absolute bottom-3 left-1/2 -translate-x-1/2 px-3.5 py-2 rounded-full flex flex-wrap items-center justify-center gap-1.5 z-10 bg-white/95 border-2 border-amber-200 shadow-pastel">
+            <button type="button" onclick="nudgeTapgolLook('baduk', 0.58, 0.12)" class="px-3 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs transition-colors cursor-pointer"><i class="fa-solid fa-chevron-left mr-1"></i>왼쪽</button>
+            <button type="button" onclick="setTapgolCameraPreset('baduk', 'front')" class="px-3 py-1 rounded-full bg-amber-400 hover:bg-amber-500 text-white text-xs transition-colors cursor-pointer"><i class="fa-solid fa-chess-board mr-1"></i>바둑판 보기</button>
+            <button type="button" onclick="setTapgolCameraPreset('baduk', 'top')" class="px-3 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs transition-colors cursor-pointer"><i class="fa-solid fa-eye mr-1"></i>위에서 보기</button>
+            <button type="button" onclick="nudgeTapgolLook('baduk', -0.58, 0.12)" class="px-3 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs transition-colors cursor-pointer">오른쪽<i class="fa-solid fa-chevron-right ml-1"></i></button>
           </div>
         </div>
       </div>
@@ -746,115 +684,109 @@
 
     <!-- VIEW 4: BOMB DODGE -->
     <section id="view-bomb" class="w-full flex-1 hidden flex-col items-center justify-center p-4 relative">
-      <div class="w-full max-w-2xl glass-panel px-4 py-2.5 rounded-2xl flex flex-wrap items-center justify-between border border-slate-800 mb-3 shadow-lg gap-2">
+      <div class="w-full max-w-2xl glass-panel px-4 py-2.5 rounded-3xl flex flex-wrap items-center justify-between mb-3 gap-2">
         <div class="flex flex-wrap items-center gap-2.5">
-          <div class="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-slate-900 border border-amber-500/40 text-xs font-bold">
-            <i class="fa-solid fa-bomb text-amber-400"></i>
-            <span>STAGE <strong id="bomb-stage-txt" class="text-cyan-400 tabular-nums">1</strong> / 20</span>
+          <div class="flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-50 border-2 border-amber-200 text-xs">
+            <i class="fa-solid fa-bomb text-amber-500"></i>
+            <span class="text-amber-900"><strong id="bomb-stage-txt" class="text-pink-600 tabular-nums">1</strong> / 20 단계</span>
           </div>
-          <div class="text-xs text-emerald-400 font-bold tabular-nums">
-            생존: <span id="bomb-timer-txt">12</span>초
+          <div class="text-xs text-emerald-700 tabular-nums">
+            버틴 시간: <span id="bomb-timer-txt">12</span>초
           </div>
-          <div class="text-xs">
-            HP: <span id="bomb-hp-txt">❤️❤️❤️</span>
+          <div class="text-xs text-[#594A6E]">
+            하트: <span id="bomb-hp-txt">❤️❤️❤️</span>
           </div>
-          <div id="bomb-shield-badge" class="text-xs px-2 py-0.5 rounded bg-sky-950/80 border border-sky-500/40 text-sky-300">
+          <div id="bomb-shield-badge" class="text-xs px-2.5 py-0.5 rounded-full bg-sky-50 border-2 border-sky-200 text-sky-700">
             🛡️ 없음
           </div>
-          <div class="text-[11px] px-2 py-0.5 rounded bg-amber-950/70 border border-amber-500/40 text-amber-300 font-bold tabular-nums">
-            회피: <span id="bomb-nearmiss-txt">0</span>
+          <div class="text-xs px-2.5 py-0.5 rounded-full bg-pink-50 border-2 border-pink-200 text-pink-700 tabular-nums">
+            아슬아슬: <span id="bomb-nearmiss-txt">0</span>
           </div>
-          <label class="flex items-center gap-1 text-[11px] text-slate-300 bg-slate-900 border border-cyan-500/40 rounded-lg px-2 py-0.5">
-            <select id="bomb-theme-select" onchange="setGameTheme('bomb', this.value)" class="bg-transparent text-cyan-300 font-bold focus:outline-none cursor-pointer">
-              <option value="cyber_space" class="bg-slate-900">🚀 사이버 스페이스</option>
-              <option value="default" class="bg-slate-900">⚡ 네온 아레나</option>
+          <label class="flex items-center gap-1 text-xs text-[#594A6E] bg-purple-50 border-2 border-purple-200 rounded-full px-2.5 py-0.5">
+            <select id="bomb-theme-select" onchange="setGameTheme('bomb', this.value)" class="bg-transparent text-purple-800 focus:outline-none cursor-pointer">
+              <option value="cyber_space" class="bg-white">🚀 별나라 우주</option>
+              <option value="default" class="bg-white">🌸 솜사탕 무대</option>
             </select>
           </label>
         </div>
         <div class="flex items-center gap-2">
-          <button onclick="toggleBombPause()" id="btn-bomb-pause" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-slate-500 text-slate-300 text-xs font-semibold transition-all cursor-pointer">
-            <i class="fa-solid fa-pause mr-1"></i>일시정지(P)
+          <button onclick="toggleBombPause()" id="btn-bomb-pause" class="px-3.5 py-1.5 rounded-full bg-white border-2 border-purple-200 hover:border-purple-300 text-[#594A6E] text-xs transition-all cursor-pointer whitespace-nowrap">
+            <i class="fa-solid fa-pause mr-1"></i>잠깐 멈춤(P)
           </button>
-          <button onclick="resetBombGame()" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-amber-500/40 hover:bg-amber-500/20 text-amber-300 text-xs font-semibold transition-all cursor-pointer">
-            <i class="fa-solid fa-rotate-left mr-1"></i>초기화
+          <button onclick="resetBombGame()" class="px-3.5 py-1.5 rounded-full bg-amber-50 border-2 border-amber-200 hover:bg-amber-100 text-amber-800 text-xs transition-all cursor-pointer whitespace-nowrap">
+            <i class="fa-solid fa-rotate-left mr-1"></i>다시 하기
           </button>
-          <button onclick="switchView('lobby')" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-amber-500/40 hover:bg-amber-500/20 text-amber-300 text-xs font-semibold transition-all cursor-pointer">
-            <i class="fa-solid fa-house mr-1"></i>메인으로
+          <button onclick="switchView('lobby')" class="px-3.5 py-1.5 rounded-full bg-pink-50 border-2 border-pink-200 hover:bg-pink-100 text-pink-700 text-xs transition-all cursor-pointer whitespace-nowrap">
+            <i class="fa-solid fa-house mr-1"></i>놀이터로
           </button>
         </div>
       </div>
 
       <!-- Canvas -->
-      <div id="bomb-canvas-wrapper" class="relative rounded-2xl p-1 bg-gradient-to-br from-amber-500/30 via-slate-800/80 to-cyan-500/30 shadow-2xl">
-        <canvas id="bomb-canvas" width="640" height="480" class="rounded-xl max-w-[92vw] max-h-[70vh] aspect-[4/3] object-contain game-canvas-shadow block cursor-pointer"></canvas>
+      <div id="bomb-canvas-wrapper" class="relative rounded-3xl p-1.5 bg-gradient-to-br from-amber-200 via-pink-200 to-sky-200 shadow-pastel">
+        <canvas id="bomb-canvas" width="640" height="480" class="rounded-2xl max-w-[92vw] max-h-[70vh] aspect-[4/3] object-contain game-canvas-shadow block cursor-pointer"></canvas>
       </div>
 
-      <div class="w-full max-w-2xl flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 mt-3 px-2">
-        <span>조작: <strong class="text-cyan-400 font-mono">[W, A, S, D / 방향키]</strong> 이동 · <strong class="text-amber-300">[Space/Enter]</strong> 재시작</span>
+      <div class="w-full max-w-2xl flex flex-wrap items-center justify-between gap-2 text-xs text-[#6E6384] mt-3 px-2">
+        <span>움직이기: <strong class="text-sky-600">[W, A, S, D 또는 방향키]</strong> · 다시 하기: <strong class="text-pink-600">[Space / Enter]</strong></span>
         <span class="flex flex-wrap items-center gap-1.5">
-          <span>🛡️ <strong>쉴드</strong> 최대 1개 · ⚡ <strong id="bomb-best-display">최고 기록: STAGE <span id="bomb-best-txt">1</span></strong></span>
-          <span class="guest-mode-notice inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded bg-amber-950/80 border border-amber-500/40 text-amber-300">게스트 모드: 기록 미저장</span>
+          <span>🛡️ <strong>방패</strong> 최대 1개 · 🌟 <strong>20단계</strong> 도전!</span>
         </span>
       </div>
     </section>
 
-    <!-- VIEW 5: NEON DASH (High-Speed Side-Scrolling Runner) -->
+    <!-- VIEW 5: STAR DASH (Side-Scrolling Runner) -->
     <section id="view-neondash" class="w-full flex-1 hidden flex-col items-center justify-center p-3 sm:p-4 relative">
       <!-- Top HUD Bar -->
-      <div class="w-full max-w-4xl glass-panel px-4 py-2.5 rounded-2xl flex flex-wrap items-center justify-between border border-pink-500/30 mb-3 shadow-lg gap-3">
+      <div class="w-full max-w-4xl glass-panel px-4 py-2.5 rounded-3xl flex flex-wrap items-center justify-between mb-3 gap-3">
         <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-          <div class="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-slate-900 border border-pink-500/40 text-xs font-bold">
-            <i class="fa-solid fa-bolt text-pink-400"></i>
-            <span class="text-slate-300">SCORE</span>
-            <strong id="neondash-score-txt" class="text-cyan-300 font-mono tabular-nums">0</strong>
+          <div class="flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-pink-50 border-2 border-pink-200 text-xs">
+            <i class="fa-solid fa-star text-pink-500"></i>
+            <span class="text-[#594A6E]">점수</span>
+            <strong id="neondash-score-txt" class="text-pink-600 tabular-nums">0</strong>
           </div>
-          <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-900 border border-amber-500/40 text-xs font-bold">
-            <i class="fa-solid fa-crown text-amber-400"></i>
-            <span class="text-slate-400">BEST</span>
-            <strong id="neondash-best-txt" class="text-amber-300 font-mono tabular-nums">0</strong>
-          </div>
-          <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-900 border border-purple-500/40 text-xs font-bold">
-            <i class="fa-solid fa-gauge-high text-purple-400"></i>
-            <strong id="neondash-speed-txt" class="text-purple-300 font-mono tabular-nums">1.0x</strong>
+          <div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-50 border-2 border-purple-200 text-xs">
+            <i class="fa-solid fa-gauge-high text-purple-500"></i>
+            <span class="text-[#594A6E]">빠르기</span>
+            <strong id="neondash-speed-txt" class="text-purple-600 tabular-nums">1.0x</strong>
           </div>
 
           <!-- Fever Gauge Bar -->
-          <div class="flex items-center gap-2 px-2.5 py-1 rounded-xl bg-slate-900 border border-slate-700 text-xs">
-            <span id="neondash-fever-label" class="font-extrabold text-[11px] text-amber-400 tracking-wide">FEVER</span>
-            <div class="w-24 sm:w-28 h-2.5 bg-slate-950 rounded-full overflow-hidden border border-slate-700">
-              <div id="neondash-fever-bar" class="h-full bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 transition-all duration-100" style="width: 0%"></div>
+          <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border-2 border-amber-200 text-xs">
+            <span id="neondash-fever-label" class="text-xs text-amber-600">피버 게이지</span>
+            <div class="w-24 sm:w-28 h-3 bg-white rounded-full overflow-hidden border border-amber-200">
+              <div id="neondash-fever-bar" class="h-full bg-gradient-to-r from-sky-400 via-purple-400 to-pink-400 transition-all duration-100 rounded-full" style="width: 0%"></div>
             </div>
-            <span id="neondash-fever-pct" class="text-[11px] font-mono tabular-nums text-cyan-300 w-9 text-right">0%</span>
+            <span id="neondash-fever-pct" class="text-xs tabular-nums text-pink-600 w-9 text-right">0%</span>
           </div>
         </div>
 
         <div class="flex items-center gap-2">
-          <button onclick="resetNeonDash()" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-amber-500/40 hover:bg-amber-500/20 text-amber-300 text-xs font-semibold transition-all cursor-pointer">
-            <i class="fa-solid fa-rotate-left mr-1"></i>초기화
+          <button onclick="resetNeonDash()" class="px-3.5 py-1.5 rounded-full bg-amber-50 border-2 border-amber-200 hover:bg-amber-100 text-amber-800 text-xs transition-all cursor-pointer whitespace-nowrap">
+            <i class="fa-solid fa-rotate-left mr-1"></i>다시 달리기
           </button>
-          <button onclick="switchView('lobby')" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-pink-500/40 hover:bg-pink-500/20 text-pink-300 text-xs font-semibold transition-all cursor-pointer">
-            <i class="fa-solid fa-house mr-1"></i>메인으로
+          <button onclick="switchView('lobby')" class="px-3.5 py-1.5 rounded-full bg-pink-50 border-2 border-pink-200 hover:bg-pink-100 text-pink-700 text-xs transition-all cursor-pointer whitespace-nowrap">
+            <i class="fa-solid fa-house mr-1"></i>놀이터로
           </button>
         </div>
       </div>
 
       <!-- Canvas Wrapper -->
-      <div id="neondash-canvas-wrapper" class="relative w-full max-w-4xl rounded-2xl p-1 bg-gradient-to-br from-pink-500/40 via-purple-600/30 to-cyan-500/40 shadow-2xl">
-        <canvas id="neondash-canvas" width="960" height="440" class="w-full rounded-xl cursor-pointer aspect-[960/440] block game-canvas-shadow bg-slate-950"></canvas>
+      <div id="neondash-canvas-wrapper" class="relative w-full max-w-4xl rounded-3xl p-1.5 bg-gradient-to-br from-pink-200 via-purple-200 to-sky-200 shadow-pastel">
+        <canvas id="neondash-canvas" width="960" height="440" class="w-full rounded-2xl cursor-pointer aspect-[960/440] block game-canvas-shadow bg-slate-900"></canvas>
       </div>
 
       <!-- Touch & Controls Bar -->
-      <div class="w-full max-w-4xl flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 mt-3 px-1">
+      <div class="w-full max-w-4xl flex flex-wrap items-center justify-between gap-2 text-xs text-[#6E6384] mt-3 px-1">
         <div class="flex flex-wrap items-center gap-3">
-          <span>점프(1·2단): <strong class="text-cyan-400 font-mono">[Space / ↑ / 화면 클릭]</strong></span>
-          <span>슬라이딩 · 급강하: <strong class="text-pink-400 font-mono">[↓ / S]</strong></span>
-          <span>재시작: <strong class="text-amber-400 font-mono">[Space / Enter]</strong></span>
-          <span class="guest-mode-notice inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded bg-amber-950/80 border border-amber-500/40 text-amber-300"><i class="fa-solid fa-circle-info"></i>게스트 모드: 기록 미저장</span>
-          <span class="text-[10px] text-slate-500">캐릭터: AI로 만든 이미지</span>
+          <span>점프(두 번까지!): <strong class="text-sky-600">[Space / ↑ / 화면 클릭]</strong></span>
+          <span>미끄러지기 · 쿵 내려오기: <strong class="text-pink-600">[↓ / S]</strong></span>
+          <span>다시 하기: <strong class="text-amber-600">[Space / Enter]</strong></span>
+          <span class="text-[11px] text-[#7D6E95]">캐릭터: AI로 만든 이미지</span>
         </div>
         <div class="flex items-center gap-2 sm:hidden">
-          <button id="btn-nd-jump" type="button" class="px-4 py-2 rounded-xl bg-cyan-600/80 text-white font-bold text-xs active:scale-95">점프</button>
-          <button id="btn-nd-slide" type="button" class="px-4 py-2 rounded-xl bg-pink-600/80 text-white font-bold text-xs active:scale-95">슬라이드</button>
+          <button id="btn-nd-jump" type="button" class="px-5 py-2 rounded-full bg-sky-400 text-white text-xs shadow-sm active:scale-95">점프!</button>
+          <button id="btn-nd-slide" type="button" class="px-5 py-2 rounded-full bg-pink-400 text-white text-xs shadow-sm active:scale-95">미끄러지기!</button>
         </div>
       </div>
     </section>
@@ -864,16 +796,16 @@
   <!-- =========================================================================
        2.5. Site Footer: Credits
        ========================================================================= -->
-  <footer class="w-full border-t border-slate-800/80 bg-slate-950/70 backdrop-blur-md px-4 sm:px-6 lg:px-12 py-6 mt-auto">
-    <div class="w-full max-w-5xl mx-auto glass-panel rounded-2xl p-4 sm:p-5 border border-slate-800/90 shadow-glass">
-      <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b border-slate-800/80">
-        <h2 class="text-xs sm:text-sm font-bold tracking-wider uppercase text-cyan-400 flex items-center gap-2">
-          <i class="fa-solid fa-award text-purple-400"></i>
+  <footer class="w-full border-t-2 border-pink-200/70 bg-white/75 backdrop-blur-md px-4 sm:px-6 lg:px-12 py-6 mt-auto">
+    <div class="w-full max-w-5xl mx-auto bg-gradient-to-r from-[#FFF7FB] via-white to-[#F4F9FF] rounded-[2rem] p-5 border-2 border-pink-200/80 shadow-pastel-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b border-pink-200/60">
+        <h2 class="text-sm sm:text-base text-pink-600 flex items-center gap-2">
+          <i class="fa-solid fa-heart text-pink-400"></i>
           <span>Credits</span>
         </h2>
-        <span class="text-xs font-semibold text-slate-200">만든 사람: 김승현</span>
+        <span class="text-xs sm:text-sm text-[#443360]">만든 사람: 김승현</span>
       </div>
-      <ul class="space-y-1.5 text-[11px] sm:text-xs text-slate-400 leading-relaxed break-words">
+      <ul class="space-y-1.5 text-xs text-[#6A5A82] leading-relaxed break-words">
         <li>- 기획·테스트·배포: 만들 게임을 정하고, 직접 해보며 오류를 찾아 수정을 요청했고, 깃허브로 배포했음.</li>
         <li>- 코드 제작: 구글 AI 스튜디오(제미나이)가 요청대로 코드를 만들고 오류를 고쳐줬음.</li>
         <li>- 배포 도움: 깃허브 배포 방법은 Claude(AI)에게 안내받았음.</li>
@@ -885,76 +817,30 @@
   </footer>
 
   <!-- =========================================================================
-       3. Modals: Auth & Help
+       3. Modal: Help
        ========================================================================= -->
 
-  <!-- AUTH MODAL (Firebase Cloud Login) -->
-  <div id="auth-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 z-50 hidden">
-    <div class="glass-panel w-full max-w-md rounded-2xl p-6 sm:p-7 shadow-2xl border border-cyan-500/40 relative animate-fade-in">
-      <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white p-1 rounded-lg cursor-pointer">
-        <i class="fa-solid fa-xmark text-lg"></i>
-      </button>
-
-      <div class="text-center mb-6">
-        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-cyan-500 to-purple-600 flex items-center justify-center text-white mx-auto mb-3 shadow-neon-cyan">
-          <i class="fa-solid fa-cloud-arrow-up text-xl"></i>
-        </div>
-        <h2 id="auth-modal-title" class="text-xl font-black text-white">Firebase 클라우드 로그인</h2>
-        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
-          Google 계정으로 로그인하면 계정과 승수·최고 기록·테마가 <strong class="text-cyan-300">Firebase 클라우드 DB</strong>에 영구 저장됩니다.
-        </p>
-      </div>
-
-      <div class="space-y-3.5">
-        <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1">
-            닉네임 <span class="text-[10px] text-cyan-400">(선택 · 첫 로그인 시 적용)</span>
-          </label>
-          <div class="relative">
-            <i class="fa-solid fa-signature text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 text-xs"></i>
-            <input type="text" id="auth-nickname-input" maxlength="40" placeholder="미입력 시 Google 프로필 이름 사용" class="w-full bg-slate-950 border border-slate-700 rounded-xl pl-9 pr-3 py-2.5 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition-colors">
-          </div>
-        </div>
-
-        <!-- Error / Success Alert -->
-        <div id="auth-msg-box" class="hidden p-2.5 rounded-xl text-xs font-semibold"></div>
-
-        <button type="button" id="auth-google-btn" onclick="handleGoogleLogin(false)" class="w-full py-2.5 px-4 rounded-xl text-white font-bold text-xs sm:text-sm bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 shadow-neon-cyan flex items-center justify-center gap-2 transition-all cursor-pointer">
-          <i class="fa-brands fa-google"></i>
-          <span>Google 계정으로 로그인 / 회원가입</span>
-        </button>
-      </div>
-
-      <!-- Guest Option -->
-      <div class="mt-4 pt-4 border-t border-slate-800 flex flex-col gap-2">
-        <button type="button" onclick="loginAsGuest()" class="w-full py-2 rounded-xl bg-slate-950/60 hover:bg-slate-900 text-slate-400 text-xs cursor-pointer">
-          로그인 없이 게스트로 계속하기 (기록 미저장)
-        </button>
-      </div>
-    </div>
-  </div>
-
   <!-- HELP MODAL -->
-  <div id="help-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 z-50 hidden">
-    <div class="glass-panel w-full max-w-lg rounded-2xl p-6 shadow-2xl border border-cyan-500/40 relative">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-800 mb-3">
-        <h3 id="help-modal-title" class="text-base font-bold text-cyan-400 flex items-center gap-2">
-          <i class="fa-solid fa-circle-info"></i> 게임 도움말
+  <div id="help-modal" class="fixed inset-0 bg-[#3E3454]/35 backdrop-blur-sm flex items-center justify-center p-4 z-50 hidden">
+    <div class="bg-white/95 w-full max-w-lg rounded-[2rem] p-6 shadow-pastel border-2 border-pink-200 relative">
+      <div class="flex items-center justify-between pb-3 border-b border-pink-100 mb-3">
+        <h3 id="help-modal-title" class="text-lg text-pink-600 flex items-center gap-2">
+          <i class="fa-solid fa-book-open"></i> 놀이 안내
         </h3>
-        <button onclick="closeHelpModal()" class="text-slate-400 hover:text-white p-1 cursor-pointer">
+        <button onclick="closeHelpModal()" class="text-[#7D6E95] hover:text-pink-600 p-1.5 rounded-full hover:bg-pink-50 cursor-pointer">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
-      <div id="help-modal-content" class="text-xs sm:text-sm text-slate-300 space-y-2.5 leading-relaxed"></div>
-      <button onclick="closeHelpModal()" class="mt-5 w-full py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs cursor-pointer">
-        확인
+      <div id="help-modal-content" class="text-sm text-[#574C6D] space-y-2.5 leading-relaxed"></div>
+      <button onclick="closeHelpModal()" class="mt-5 w-full py-3 rounded-full bg-gradient-to-r from-pink-400 to-purple-400 hover:from-pink-500 hover:to-purple-500 text-white text-sm shadow-pastel-btn cursor-pointer">
+        알겠어요! 😊
       </button>
     </div>
   </div>
 
   <!-- Toast Alert -->
   <div id="toast-banner" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 -translate-y-2">
-    <div class="glass-panel px-4 py-2.5 rounded-2xl shadow-2xl border border-cyan-500/60 flex items-center gap-2.5 text-xs font-bold text-white backdrop-blur-md">
+    <div class="bg-white/95 px-5 py-2.5 rounded-full shadow-pastel border-2 border-pink-300 flex items-center gap-2.5 text-sm text-[#443360] backdrop-blur-md">
       <span id="toast-icon">✨</span>
       <span id="toast-msg">알림 메시지</span>
     </div>
@@ -1160,7 +1046,7 @@
         this.muted = !this.muted;
         const btn = document.getElementById('btn-sound-toggle');
         if (btn) {
-          btn.innerHTML = this.muted ? '<i class="fa-solid fa-volume-xmark text-red-400"></i>' : '<i class="fa-solid fa-volume-high"></i>';
+          btn.innerHTML = this.muted ? '<i class="fa-solid fa-volume-xmark text-rose-400"></i>' : '<i class="fa-solid fa-volume-high"></i>';
         }
         return this.muted;
       }
@@ -1168,7 +1054,7 @@
     function toggleAudioMute() { AudioEngine.toggleMute(); }
 
     /* =========================================================================
-       Section B: Authentication, Theme Preferences & Firebase Firestore State
+       Section B: Theme Preferences & Session State
        ========================================================================= */
     const DEFAULT_THEMES = {
       chess: 'default',
@@ -1197,131 +1083,16 @@
     }
 
     let memoryThemesFallback = { ...DEFAULT_THEMES };
-    let activeFirebaseUser = null;
-    let isGuest = true;
-
-    function isGuestMode() {
-      return isGuest || !activeFirebaseUser;
-    }
-
-    function normalizeUserProfile(profile) {
-      if (!profile || !profile.uid) return null;
-      return {
-        uid: profile.uid,
-        nickname: String(profile.nickname || '네온플레이어').trim().slice(0, 40) || '네온플레이어',
-        role: 'user',
-        wins: {
-          chess: Number(profile.wins?.chess || 0),
-          gomoku: Number(profile.wins?.gomoku || 0),
-          baduk: Number(profile.wins?.baduk || 0)
-        },
-        bestBombStage: Math.max(1, Math.min(20, Number(profile.bestBombStage || 1))),
-        bestNeonDashScore: Math.max(0, Number(profile.bestNeonDashScore || 0)),
-        equipped: {
-          chess: normalizeThemeId('chess', profile.equipped?.chess || DEFAULT_THEMES.chess),
-          gomoku: normalizeThemeId('gomoku', profile.equipped?.gomoku || DEFAULT_THEMES.gomoku),
-          baduk: normalizeThemeId('baduk', profile.equipped?.baduk || DEFAULT_THEMES.baduk),
-          bomb: normalizeThemeId('bomb', profile.equipped?.bomb || DEFAULT_THEMES.bomb)
-        }
-      };
-    }
-
-    window.__onFirebaseUserChanged = function (profile) {
-      const prevUid = activeFirebaseUser ? activeFirebaseUser.uid : null;
-      const normalized = normalizeUserProfile(profile);
-      const nextUid = normalized ? normalized.uid : null;
-
-      activeFirebaseUser = normalized;
-      isGuest = !activeFirebaseUser;
-      if (activeFirebaseUser) {
-        memoryThemesFallback = { ...activeFirebaseUser.equipped };
-      }
-
-      if (prevUid !== nextUid) {
-        resetSessionGameStates();
-      }
-      refreshGlobalUI();
-      if (typeof applyThemeToActiveGame === 'function') {
-        applyThemeToActiveGame();
-      }
-    };
-
-    function initStorage() {
-      const cached = window.FirebasePortal?.getCachedProfile?.();
-      if (cached) {
-        activeFirebaseUser = normalizeUserProfile(cached);
-        isGuest = !activeFirebaseUser;
-        if (activeFirebaseUser) {
-          memoryThemesFallback = { ...activeFirebaseUser.equipped };
-        }
-      } else {
-        activeFirebaseUser = null;
-        isGuest = true;
-      }
-    }
-
-    function getCurrentUser() {
-      return isGuest ? null : activeFirebaseUser;
-    }
-
-    function updateUserProfile(updaterFn) {
-      if (isGuestMode() || !activeFirebaseUser) return null;
-
-      const prev = {
-        nickname: activeFirebaseUser.nickname,
-        bestBombStage: activeFirebaseUser.bestBombStage,
-        bestNeonDashScore: activeFirebaseUser.bestNeonDashScore,
-        wins: { ...(activeFirebaseUser.wins || { chess: 0, gomoku: 0, baduk: 0 }) },
-        equipped: { ...DEFAULT_THEMES, ...(activeFirebaseUser.equipped || {}) }
-      };
-
-      updaterFn(activeFirebaseUser);
-      refreshGlobalUI();
-
-      if (window.FirebasePortal) {
-        const uid = activeFirebaseUser.uid;
-        if (activeFirebaseUser.nickname !== prev.nickname) {
-          window.FirebasePortal.saveFieldPatch(uid, 'nickname', activeFirebaseUser.nickname).catch(() => {
-            console.error('Failed to save nickname to Firestore.');
-          });
-        }
-        if (JSON.stringify(activeFirebaseUser.equipped) !== JSON.stringify(prev.equipped)) {
-          window.FirebasePortal.saveFieldPatch(uid, 'equipped', activeFirebaseUser.equipped).catch(() => {
-            console.error('Failed to save equipped themes to Firestore.');
-          });
-        }
-        if (JSON.stringify(activeFirebaseUser.wins) !== JSON.stringify(prev.wins)) {
-          window.FirebasePortal.saveFieldPatch(uid, 'wins', activeFirebaseUser.wins).catch(() => {
-            console.error('Failed to save wins to Firestore.');
-          });
-        }
-        if (activeFirebaseUser.bestBombStage !== prev.bestBombStage) {
-          window.FirebasePortal.saveFieldPatch(uid, 'bestBombStage', activeFirebaseUser.bestBombStage).catch(() => {
-            console.error('Failed to save bestBombStage to Firestore.');
-          });
-        }
-        if (activeFirebaseUser.bestNeonDashScore !== prev.bestNeonDashScore) {
-          window.FirebasePortal.saveFieldPatch(uid, 'bestNeonDashScore', activeFirebaseUser.bestNeonDashScore).catch(() => {
-            console.error('Failed to save bestNeonDashScore to Firestore.');
-          });
-        }
-      }
-
-      return activeFirebaseUser;
-    }
 
     function getEquippedThemes() {
       const stored = memoryThemesFallback || {};
-      const user = getCurrentUser();
-      const userEq = user?.equipped || {};
       return {
-        chess: normalizeThemeId('chess', userEq.chess || stored.chess || DEFAULT_THEMES.chess),
-        gomoku: normalizeThemeId('gomoku', userEq.gomoku || stored.gomoku || DEFAULT_THEMES.gomoku),
-        baduk: normalizeThemeId('baduk', userEq.baduk || stored.baduk || DEFAULT_THEMES.baduk),
-        bomb: normalizeThemeId('bomb', userEq.bomb || stored.bomb || DEFAULT_THEMES.bomb)
+        chess: normalizeThemeId('chess', stored.chess || DEFAULT_THEMES.chess),
+        gomoku: normalizeThemeId('gomoku', stored.gomoku || DEFAULT_THEMES.gomoku),
+        baduk: normalizeThemeId('baduk', stored.baduk || DEFAULT_THEMES.baduk),
+        bomb: normalizeThemeId('bomb', stored.bomb || DEFAULT_THEMES.bomb)
       };
     }
-    window.getEquippedThemes = getEquippedThemes;
 
     function getEquippedTheme(game) {
       return getEquippedThemes()[game] || DEFAULT_THEMES[game] || 'default';
@@ -1329,16 +1100,8 @@
 
     function setGameTheme(game, themeId) {
       const normalized = normalizeThemeId(game, themeId);
-      const nextThemes = { ...getEquippedThemes(), [game]: normalized };
-      memoryThemesFallback = nextThemes;
-
-      if (getCurrentUser()) {
-        updateUserProfile(u => {
-          u.equipped = { ...DEFAULT_THEMES, ...(u.equipped || {}), [game]: normalized };
-        });
-      } else {
-        updateThemeBadges();
-      }
+      memoryThemesFallback = { ...getEquippedThemes(), [game]: normalized };
+      updateThemeBadges();
 
       AudioEngine.click();
       applyThemeToActiveGame();
@@ -1348,95 +1111,26 @@
       const labelMap = {
         tapgol_park: '🌳 탑골공원 대국',
         bamboo_forest: '🎋 대나무 숲',
-        sky_temple: '☁️ 천공의 신전',
-        medieval_castle: '🏰 중세 고성',
-        cyber_space: '🚀 사이버 스페이스',
-        default: game === 'chess' ? '⚔️ 검투사 투기장' : (game === 'bomb' ? '⚡ 네온 아레나' : '⚡ 사이버 네온')
+        sky_temple: '☁️ 하늘 구름 신전',
+        medieval_castle: '🏰 아늑한 성',
+        cyber_space: '🚀 별나라 우주',
+        default: game === 'chess' ? '⚔️ 멋쟁이 경기장' : (game === 'bomb' ? '🌸 솜사탕 무대' : '🌸 파스텔 놀이터')
       };
-      showToast(`테마 변경: ${labelMap[normalized] || normalized}`, 'info');
+      showToast(`배경이 바뀌었어요! (${labelMap[normalized] || normalized})`, 'info');
     }
     window.setGameTheme = setGameTheme;
 
-    function getBombBestStage() {
-      if (isGuestMode()) return 1;
-      const userVal = getCurrentUser()?.bestBombStage || 1;
-      return Math.max(1, Number.isFinite(userVal) ? userVal : 1);
-    }
-
-    function saveBombBestStage(stage) {
-      if (isGuestMode()) return false;
-      const prev = getBombBestStage();
-      if (stage > prev) {
-        updateUserProfile(u => {
-          if (stage > (u.bestBombStage || 1)) {
-            u.bestBombStage = stage;
-          }
-        });
-        refreshGlobalUI();
-        return true;
-      }
-      return false;
-    }
-
-    function recordGameWin(gameType) {
-      if (isGuestMode()) {
-        AudioEngine.fanfare();
-        if (typeof confetti === 'function') {
-          confetti({ particleCount: 130, spread: 80, origin: { y: 0.6 } });
-        }
-        showToast('🏆 승리! (게스트 모드: 기록 미저장)', 'win');
-        return;
-      }
-      updateUserProfile(u => {
-        if (!u.wins) u.wins = { chess: 0, gomoku: 0, baduk: 0 };
-        u.wins[gameType] = (u.wins[gameType] || 0) + 1;
-      });
+    function recordGameWin() {
       AudioEngine.fanfare();
       if (typeof confetti === 'function') {
         confetti({ particleCount: 130, spread: 80, origin: { y: 0.6 } });
       }
-      showToast('🏆 승리! 멋진 대국이었습니다!', 'win');
+      showToast('🏆 와~ 이겼어요! 정말 잘했어요!', 'win');
     }
 
     function recordBombClear(stage) {
-      saveBombBestStage(stage);
       AudioEngine.shieldPickup();
-      showToast(`💣 STAGE ${stage} 돌파!`, 'info');
-    }
-
-    function resetSessionGameStates() {
-      try {
-        if (typeof bombDodge !== 'undefined') {
-          bombDodge.stage = 1;
-          bombDodge.nearMissCount = 0;
-          bombDodge.isGameOver = false;
-          bombDodge.isVictory = false;
-          bombDodge.isPaused = false;
-          if (bombDodge.canvas && typeof resetBombGame === 'function') {
-            resetBombGame(true);
-          }
-        }
-        if (typeof neonDash !== 'undefined') {
-          neonDash.bestScore = isGuestMode() ? 0 : getNeonDashBest();
-          neonDash.isNewRecord = false;
-          neonDash.score = 0;
-          neonDash.bonusScore = 0;
-          neonDash.coinsCollected = 0;
-          neonDash.distance = 0;
-          if (neonDash.canvas && typeof resetNeonDash === 'function') {
-            resetNeonDash();
-          }
-        }
-        if (typeof chess3D !== 'undefined' && chess3D.renderer && typeof resetChessGame === 'function') {
-          resetChessGame(true);
-        }
-        if (typeof resetGomokuGame === 'function') {
-          resetGomokuGame(true);
-        }
-        if (typeof resetBadukGame === 'function') {
-          resetBadukGame(true);
-        }
-      } catch (e) {}
+      showToast(`🌟 ${stage}단계를 통과했어요!`, 'info');
     }
 
     /* =========================================================================
@@ -1482,7 +1176,7 @@
 
       currentView = viewName;
 
-      ['auth', 'lobby', 'chess', 'gomoku', 'baduk', 'bomb', 'neondash'].forEach(name => {
+      ['lobby', 'chess', 'gomoku', 'baduk', 'bomb', 'neondash'].forEach(name => {
         const sec = document.getElementById(`view-${name}`);
         const btn = document.getElementById(`nav-btn-${name}`);
         if (sec) {
@@ -1496,9 +1190,9 @@
         }
         if (btn) {
           if (name === viewName) {
-            btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold transition-all text-cyan-300 bg-slate-800/90 border border-cyan-500/50 shadow-sm flex items-center gap-1.5';
+            btn.className = 'px-4 py-2 rounded-full text-sm transition-all text-white bg-gradient-to-r from-pink-400 to-purple-400 shadow-md shadow-pink-200 flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0';
           } else {
-            btn.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-cyan-300 hover:bg-slate-900 transition-all flex items-center gap-1.5';
+            btn.className = 'px-4 py-2 rounded-full text-sm text-[#594A6E] hover:text-[#3E3454] hover:bg-pink-100/70 transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0';
           }
         }
       });
@@ -1520,83 +1214,6 @@
     window.switchView = switchView;
 
     function refreshGlobalUI() {
-      const user = getCurrentUser();
-      const guest = isGuestMode();
-
-      // Header UI
-      const navNick = document.getElementById('nav-nickname');
-      const navGuestTag = document.getElementById('nav-guest-tag');
-      const navAuthBtn = document.getElementById('nav-auth-btn');
-
-      // Lobby UI
-      const lobbyNick = document.getElementById('lobby-greeting-nick');
-      const lobbyRole = document.getElementById('lobby-role-tag');
-      const lobbyGuestNotice = document.getElementById('lobby-guest-notice');
-      const lobbyBomb = document.getElementById('lobby-bomb-stage');
-      const bombBestDisplay = document.getElementById('bomb-best-display');
-      const lobbyWChess = document.getElementById('lobby-wins-chess');
-      const lobbyWGomoku = document.getElementById('lobby-wins-gomoku');
-      const lobbyWBaduk = document.getElementById('lobby-wins-baduk');
-      const lobbyNd = document.getElementById('lobby-neondash-best');
-      const cardNd = document.getElementById('card-neondash-best');
-
-      const lobbyEditNickBtn = document.getElementById('lobby-edit-nick-btn');
-      const lobbyNickEditBox = document.getElementById('lobby-nick-edit-box');
-
-      if (navGuestTag) navGuestTag.classList.toggle('hidden', !guest);
-      if (lobbyGuestNotice) lobbyGuestNotice.classList.toggle('hidden', !guest);
-      if (lobbyEditNickBtn) lobbyEditNickBtn.classList.toggle('hidden', guest);
-      if (guest && lobbyNickEditBox) lobbyNickEditBox.classList.add('hidden');
-      document.querySelectorAll('.guest-mode-notice').forEach(el => {
-        el.classList.toggle('hidden', !guest);
-      });
-
-      if (!guest && user) {
-        const bestBombStage = getBombBestStage();
-        if (lobbyBomb) lobbyBomb.textContent = `${bestBombStage}단계`;
-        if (bombBestDisplay) bombBestDisplay.innerHTML = `최고 기록: STAGE <span id="bomb-best-txt">${bestBombStage}</span>`;
-
-        if (navNick) navNick.textContent = user.nickname || '플레이어';
-        if (navAuthBtn) {
-          navAuthBtn.innerHTML = '<i class="fa-solid fa-right-from-bracket mr-1 text-red-400"></i>로그아웃';
-          navAuthBtn.onclick = handleLogout;
-        }
-
-        if (lobbyNick) lobbyNick.textContent = user.nickname;
-        if (lobbyRole) {
-          lobbyRole.textContent = 'FIREBASE';
-          lobbyRole.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded bg-cyan-950 border border-cyan-500/40 text-cyan-300';
-        }
-        if (lobbyWChess) lobbyWChess.textContent = user.wins?.chess || 0;
-        if (lobbyWGomoku) lobbyWGomoku.textContent = user.wins?.gomoku || 0;
-        if (lobbyWBaduk) lobbyWBaduk.textContent = user.wins?.baduk || 0;
-
-        const ndBest = getNeonDashBest().toLocaleString();
-        if (lobbyNd) lobbyNd.textContent = ndBest;
-        if (cardNd) cardNd.textContent = ndBest;
-      } else {
-        if (lobbyBomb) lobbyBomb.textContent = '미저장';
-        if (bombBestDisplay) bombBestDisplay.innerHTML = `최고 기록: <span id="bomb-best-txt" class="text-amber-300">미저장</span>`;
-
-        if (navNick) navNick.textContent = '게스트';
-        if (navAuthBtn) {
-          navAuthBtn.innerHTML = '<i class="fa-solid fa-right-to-bracket mr-1"></i>로그인';
-          navAuthBtn.onclick = openAuthModal;
-        }
-
-        if (lobbyNick) lobbyNick.textContent = '게스트';
-        if (lobbyRole) {
-          lobbyRole.textContent = 'GUEST';
-          lobbyRole.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700';
-        }
-        if (lobbyWChess) lobbyWChess.textContent = '0';
-        if (lobbyWGomoku) lobbyWGomoku.textContent = '0';
-        if (lobbyWBaduk) lobbyWBaduk.textContent = '0';
-
-        if (lobbyNd) lobbyNd.textContent = '미저장';
-        if (cardNd) cardNd.textContent = '미저장 (게스트)';
-      }
-
       updateThemeBadges();
       if (typeof updateBombHUD === 'function') updateBombHUD();
       if (typeof updateNeonDashHUD === 'function') updateNeonDashHUD();
@@ -1610,35 +1227,35 @@
       const cBaduk = document.getElementById('card-theme-baduk');
       const cBomb = document.getElementById('card-theme-bomb');
 
-      if (cChess) cChess.textContent = equipped.chess === 'medieval_castle' ? '🏰 중세 고성' : '⚔️ 검투사 투기장';
+      if (cChess) cChess.textContent = equipped.chess === 'medieval_castle' ? '🏰 아늑한 성' : '⚔️ 멋쟁이 경기장';
 
       if (cGomoku) {
         if (equipped.gomoku === 'tapgol_park') {
           cGomoku.textContent = '🌳 탑골공원 대국';
-          cGomoku.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full border bg-amber-950/80 border-amber-400/60 text-amber-300';
+          cGomoku.className = 'text-xs text-amber-700 shrink-0 pt-1';
         } else if (equipped.gomoku === 'bamboo_forest') {
           cGomoku.textContent = '🎋 대나무 숲';
-          cGomoku.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full border bg-emerald-950/70 border-emerald-500/40 text-emerald-300';
+          cGomoku.className = 'text-xs text-emerald-700 shrink-0 pt-1';
         } else {
-          cGomoku.textContent = '⚡ 사이버 네온';
-          cGomoku.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full border bg-slate-900 border-cyan-500/40 text-cyan-300';
+          cGomoku.textContent = '🌸 파스텔 놀이터';
+          cGomoku.className = 'text-xs text-pink-600 shrink-0 pt-1';
         }
       }
 
       if (cBaduk) {
         if (equipped.baduk === 'tapgol_park') {
           cBaduk.textContent = '🌳 탑골공원 대국';
-          cBaduk.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full border bg-amber-950/80 border-amber-400/60 text-amber-300';
+          cBaduk.className = 'text-xs text-amber-700 shrink-0 pt-1';
         } else if (equipped.baduk === 'sky_temple') {
-          cBaduk.textContent = '☁️ 천공의 신전';
-          cBaduk.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full border bg-purple-950/70 border-purple-500/40 text-purple-300';
+          cBaduk.textContent = '☁️ 하늘 구름 신전';
+          cBaduk.className = 'text-xs text-violet-700 shrink-0 pt-1';
         } else {
-          cBaduk.textContent = '⚡ 사이버 네온';
-          cBaduk.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full border bg-slate-900 border-cyan-500/40 text-cyan-300';
+          cBaduk.textContent = '🌸 파스텔 놀이터';
+          cBaduk.className = 'text-xs text-pink-600 shrink-0 pt-1';
         }
       }
 
-      if (cBomb) cBomb.textContent = equipped.bomb === 'cyber_space' ? '🚀 사이버 스페이스' : '⚡ 네온 아레나';
+      if (cBomb) cBomb.textContent = equipped.bomb === 'cyber_space' ? '🚀 별나라 우주' : '🌸 솜사탕 무대';
 
       // Sync in-game theme selectors
       const selChess = document.getElementById('chess-theme-select');
@@ -1670,166 +1287,8 @@
     }
 
     /* =========================================================================
-       Section D: Firebase Authentication Modal & Profile Nickname Editor
+       Section D: (Reserved)
        ========================================================================= */
-    function openAuthModal() {
-      clearAuthMessages();
-      const modal = document.getElementById('auth-modal');
-      if (modal) modal.classList.remove('hidden');
-    }
-
-    function closeAuthModal() {
-      const modal = document.getElementById('auth-modal');
-      if (modal) modal.classList.add('hidden');
-    }
-
-    function clearAuthMessages() {
-      ['auth-msg-box', 'inline-auth-msg-box'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) {
-          el.textContent = '';
-          el.classList.add('hidden');
-        }
-      });
-    }
-
-    function showAuthError(msg) {
-      const box = document.getElementById('auth-msg-box');
-      if (!box) return;
-      box.textContent = '⚠️ ' + msg;
-      box.className = 'p-2.5 rounded-xl text-xs font-semibold bg-red-950/80 border border-red-500/50 text-red-300';
-      box.classList.remove('hidden');
-      try { AudioEngine.gameover(); } catch (e) {}
-    }
-
-    function showInlineAuthError(msg) {
-      const box = document.getElementById('inline-auth-msg-box');
-      if (!box) return;
-      box.textContent = '⚠️ ' + msg;
-      box.className = 'p-2.5 rounded-xl text-xs font-semibold bg-red-950/80 border border-red-500/50 text-red-300';
-      box.classList.remove('hidden');
-      try { AudioEngine.gameover(); } catch (e) {}
-    }
-
-    async function handleGoogleLogin(isInline) {
-      clearAuthMessages();
-      const reportError = (msg) => {
-        if (isInline) showInlineAuthError(msg);
-        else showAuthError(msg);
-      };
-
-      if (!window.FirebasePortal) {
-        reportError('Firebase 연결 모듈을 불러오는 중입니다. 잠시 후 다시 시도해 주세요.');
-        return;
-      }
-
-      const nickEl = document.getElementById(isInline ? 'inline-auth-nickname' : 'auth-nickname-input');
-      const btnEl = document.getElementById(isInline ? 'inline-auth-google-btn' : 'auth-google-btn');
-      const preferredNick = String(nickEl?.value || '').trim();
-      const origHtml = btnEl ? btnEl.innerHTML : '';
-
-      if (btnEl) {
-        btnEl.disabled = true;
-        btnEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Google 로그인 진행 중...</span>';
-      }
-
-      try {
-        const res = await window.FirebasePortal.loginWithGoogle(preferredNick);
-        if (!res || !res.ok || !res.profile) {
-          reportError(res?.message || 'Google 로그인에 실패했습니다.');
-          return;
-        }
-        activeFirebaseUser = normalizeUserProfile(res.profile);
-        isGuest = !activeFirebaseUser;
-        if (activeFirebaseUser) {
-          memoryThemesFallback = { ...activeFirebaseUser.equipped };
-        }
-        resetSessionGameStates();
-        refreshGlobalUI();
-        applyThemeToActiveGame();
-        closeAuthModal();
-        returnToPortal();
-        try {
-          AudioEngine.fanfare();
-        } catch (e) {}
-        showToast(`${activeFirebaseUser?.nickname || '플레이어'} 님, Firebase 클라우드 계정으로 로그인되었습니다!`, 'win');
-      } finally {
-        if (btnEl) {
-          btnEl.disabled = false;
-          btnEl.innerHTML = origHtml;
-        }
-      }
-    }
-
-    function toggleLobbyNickEdit(show) {
-      if (isGuestMode()) return;
-      const box = document.getElementById('lobby-nick-edit-box');
-      const input = document.getElementById('lobby-nick-input');
-      if (!box) return;
-      if (show) {
-        if (input) {
-          input.value = getCurrentUser()?.nickname || '';
-          setTimeout(() => input.focus(), 20);
-        }
-        box.classList.remove('hidden');
-      } else {
-        box.classList.add('hidden');
-      }
-    }
-
-    function saveLobbyNickname() {
-      if (isGuestMode()) return;
-      const input = document.getElementById('lobby-nick-input');
-      const nextNick = String(input?.value || '').trim().slice(0, 40);
-      if (!nextNick) {
-        showToast('닉네임을 1자 이상 입력해 주세요.', 'info');
-        return;
-      }
-      updateUserProfile(u => {
-        u.nickname = nextNick;
-      });
-      toggleLobbyNickEdit(false);
-      AudioEngine.click();
-      showToast(`닉네임이 "${nextNick}"(으)로 저장되었습니다!`, 'info');
-    }
-
-    async function loginAsGuest() {
-      if (window.FirebasePortal && activeFirebaseUser) {
-        try {
-          await window.FirebasePortal.logout();
-        } catch (e) {}
-      }
-      isGuest = true;
-      activeFirebaseUser = null;
-      resetSessionGameStates();
-      refreshGlobalUI();
-      closeAuthModal();
-      returnToPortal();
-      showToast('게스트 모드로 진행합니다. (기록 미저장)', 'info');
-    }
-
-    async function handleLogout() {
-      if (window.FirebasePortal) {
-        try {
-          await window.FirebasePortal.logout();
-        } catch (e) {}
-      }
-      isGuest = true;
-      activeFirebaseUser = null;
-      resetSessionGameStates();
-      refreshGlobalUI();
-      AudioEngine.click();
-      returnToPortal();
-      showToast('로그아웃되었습니다. 게스트 모드(기록 미저장)로 전환됩니다.', 'info');
-    }
-
-    window.openAuthModal = openAuthModal;
-    window.closeAuthModal = closeAuthModal;
-    window.handleGoogleLogin = handleGoogleLogin;
-    window.toggleLobbyNickEdit = toggleLobbyNickEdit;
-    window.saveLobbyNickname = saveLobbyNickname;
-    window.loginAsGuest = loginAsGuest;
-    window.handleLogout = handleLogout;
 
     /* =========================================================================
        Section E: Direct Theme Sync & Active Game Presentation
@@ -1902,19 +1361,19 @@
        ========================================================================= */
     const GAME_HELPS = {
       general: {
-        title: '포털 및 게임 가이드',
+        title: '말랑 놀이터 놀이 안내',
         desc: `
-          <p>• <strong>자유 테마 전환</strong>: 별도 해금 없이 각 게임 상단의 테마 선택 메뉴에서 <strong>🌳 탑골공원 대국</strong>, <strong>🏰 중세 고성</strong>, <strong>🎋 대나무 숲</strong>, <strong>☁️ 천공의 신전</strong>, <strong>🚀 사이버 스페이스</strong>를 자유롭게 전환할 수 있습니다.</p>
-          <p>• <strong>🌳 탑골공원 대국 (오목 &amp; 바둑 기본)</strong>: 빛바랜 나무판, 김이 오르는 자판기 믹스커피 종이컵, 요구르트 병, 부채와 함께 박 노인 할아버지 NPC의 실시간 훈수 및 표정 연출을 즐길 수 있습니다.</p>
-          <p>• <strong>💣 폭탄 피하기 (20단계)</strong>: WASD / 방향키로 기체를 조종하며 낙하 경고 라인과 폭탄을 피해 아슬아슬 회피와 쉴드 액션을 즐기세요.</p>
-          <p>• <strong>⚡ NEON DASH</strong>: Space/↑/클릭으로 1·2단 점프, ↓/S로 슬라이딩 &amp; 급강하! 에너지 코인을 모아 5초 무적 피버 모드를 발동하세요.</p>
-          <p>• <strong>기록 저장</strong>: Google 계정으로 로그인하면 계정 정보·전적·최고 기록·테마가 <strong>Firebase 클라우드 DB(Firestore)</strong>에 영구 저장되며, <strong>게스트 모드에서는 기록이 저장되지 않습니다</strong>.</p>
+          <p>• <strong>배경 바꾸기</strong>: 각 게임 위쪽의 배경 고르기 메뉴에서 <strong>🌳 탑골공원 대국</strong>, <strong>🏰 아늑한 성</strong>, <strong>🎋 대나무 숲</strong>, <strong>☁️ 하늘 구름 신전</strong>, <strong>🚀 별나라 우주</strong>를 마음대로 바꿀 수 있어요!</p>
+          <p>• <strong>🌳 탑골공원 대국 (오목 &amp; 바둑)</strong>: 따뜻한 나무 평상과 믹스커피 종이컵, 요구르트 병이 놓인 공원에서 박 노인 할아버지와 재미있게 둘 수 있어요.</p>
+          <p>• <strong>💣 폭탄 피하기 (20단계)</strong>: WASD나 방향키로 이리저리 움직이며 떨어지는 폭탄을 피해 보아요! 반짝이는 방패 아이템도 챙겨 보세요.</p>
+          <p>• <strong>🐰 별빛 대시 (달리기)</strong>: Space/↑/클릭으로 두 번 점프, ↓/S로 미끄러지기 &amp; 쿵 내려오기! 코인을 모아 5초 무적 피버 타임을 열어 보아요.</p>
+          <p>• <strong>바로 놀기</strong>: 복잡한 준비 없이 놀이터에서 원하는 게임을 고르면 곧바로 즐길 수 있어요!</p>
         `
       }
     };
     function openHelpModal(key) {
       const data = GAME_HELPS[key] || GAME_HELPS.general;
-      document.getElementById('help-modal-title').innerHTML = '<i class="fa-solid fa-circle-info mr-1"></i> ' + data.title;
+      document.getElementById('help-modal-title').innerHTML = '<i class="fa-solid fa-book-open mr-1"></i> ' + data.title;
       document.getElementById('help-modal-content').innerHTML = data.desc;
       document.getElementById('help-modal').classList.remove('hidden');
     }
@@ -2518,11 +1977,11 @@
 
       if (aiBtn && localBtn) {
         if (chess3D.gameMode === 'ai') {
-          aiBtn.className = 'px-2.5 py-1 rounded-lg bg-cyan-600 text-white shadow-sm transition-all cursor-pointer';
-          localBtn.className = 'px-2.5 py-1 rounded-lg text-slate-300 hover:text-white transition-all cursor-pointer';
+          aiBtn.className = 'px-3 py-1 rounded-full bg-sky-400 text-white shadow-sm transition-all cursor-pointer whitespace-nowrap';
+          localBtn.className = 'px-3 py-1 rounded-full text-[#594A6E] hover:text-[#3E3454] transition-all cursor-pointer whitespace-nowrap';
         } else {
-          aiBtn.className = 'px-2.5 py-1 rounded-lg text-slate-300 hover:text-white transition-all cursor-pointer';
-          localBtn.className = 'px-2.5 py-1 rounded-lg bg-purple-600 text-white shadow-sm transition-all cursor-pointer';
+          aiBtn.className = 'px-3 py-1 rounded-full text-[#594A6E] hover:text-[#3E3454] transition-all cursor-pointer whitespace-nowrap';
+          localBtn.className = 'px-3 py-1 rounded-full bg-pink-400 text-white shadow-sm transition-all cursor-pointer whitespace-nowrap';
         }
       }
 
@@ -2530,11 +1989,11 @@
         if (chess3D.gameMode === 'local') {
           autoRotBtn.classList.remove('hidden');
           if (chess3D.autoRotate) {
-            autoRotBtn.innerHTML = '<i class="fa-solid fa-arrows-rotate mr-1"></i>보드 자동 회전 ON';
-            autoRotBtn.className = 'px-2.5 py-1.5 rounded-xl bg-emerald-950/90 border border-emerald-500/60 hover:bg-emerald-900/80 text-emerald-300 text-xs font-bold transition-all cursor-pointer';
+            autoRotBtn.innerHTML = '<i class="fa-solid fa-arrows-rotate mr-1"></i>화면 자동 돌리기 켜짐';
+            autoRotBtn.className = 'px-3.5 py-1.5 rounded-full bg-emerald-100 border-2 border-emerald-300 hover:bg-emerald-200 text-emerald-800 text-xs transition-all cursor-pointer whitespace-nowrap';
           } else {
-            autoRotBtn.innerHTML = '<i class="fa-solid fa-arrows-rotate mr-1"></i>보드 자동 회전 OFF';
-            autoRotBtn.className = 'px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-slate-500 text-slate-400 text-xs font-semibold transition-all cursor-pointer';
+            autoRotBtn.innerHTML = '<i class="fa-solid fa-arrows-rotate mr-1"></i>화면 자동 돌리기 꺼짐';
+            autoRotBtn.className = 'px-3.5 py-1.5 rounded-full bg-white border-2 border-slate-200 hover:border-slate-300 text-[#6E6384] text-xs transition-all cursor-pointer whitespace-nowrap';
           }
         } else {
           autoRotBtn.classList.add('hidden');
@@ -2555,20 +2014,20 @@
       if (chess3D.gameOver) return;
 
       if (chess3D.turn === 'w') {
-        if (dot) dot.className = 'w-3 h-3 rounded-full bg-slate-100 border border-slate-400 inline-block shrink-0';
-        if (banner) banner.className = 'flex items-center gap-2 px-3 py-1 rounded-xl bg-slate-900 border border-cyan-500/50 text-xs font-extrabold shadow-sm';
-        ind.className = 'text-cyan-200';
+        if (dot) dot.className = 'w-3 h-3 rounded-full bg-white border-2 border-sky-400 inline-block shrink-0';
+        if (banner) banner.className = 'flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-50 border-2 border-sky-200 text-xs shadow-sm';
+        ind.className = 'text-sky-800';
         ind.textContent = inCheck
-          ? '1P 백(White) 차례 (체크 방어!)'
-          : (chess3D.gameMode === 'local' ? '1P 백(White) 차례' : '1P 백(White) 차례 (AI 대전)');
+          ? '1P 하얀 말 차례! (왕을 지켜주세요!)'
+          : (chess3D.gameMode === 'local' ? '1P 하얀 말 차례예요!' : '내 차례예요! (하얀 말)');
       } else {
-        if (dot) dot.className = 'w-3 h-3 rounded-full bg-stone-900 border-2 border-rose-400 inline-block shrink-0';
-        if (banner) banner.className = 'flex items-center gap-2 px-3 py-1 rounded-xl bg-slate-900 border border-rose-500/55 text-xs font-extrabold shadow-sm';
-        ind.className = 'text-rose-300';
+        if (dot) dot.className = 'w-3 h-3 rounded-full bg-stone-800 border-2 border-pink-400 inline-block shrink-0';
+        if (banner) banner.className = 'flex items-center gap-2 px-3.5 py-1 rounded-full bg-pink-50 border-2 border-pink-200 text-xs shadow-sm';
+        ind.className = 'text-pink-800';
         if (chess3D.gameMode === 'local') {
-          ind.textContent = inCheck ? '2P 흑(Black) 차례 (체크 방어!)' : '2P 흑(Black) 차례';
+          ind.textContent = inCheck ? '2P 검은 말 차례! (왕을 지켜주세요!)' : '2P 검은 말 차례예요!';
         } else {
-          ind.textContent = 'AI 생각 중... (흑)';
+          ind.textContent = '컴퓨터가 생각 중이에요... (검은 말)';
         }
       }
     }
@@ -2582,8 +2041,8 @@
       }
       showToast(
         nextMode === 'local'
-          ? '👥 2인용 로컬 대전 모드! 1P(백)와 2P(흑)가 번갈아 플레이합니다.'
-          : '🤖 1인용 AI 대전 모드! 백(플레이어)으로 시작합니다.',
+          ? '👯 둘이 놀기 모드예요! 1P와 2P가 번갈아 가며 둘 수 있어요.'
+          : '🤖 혼자 놀기 모드예요! 하얀 말로 먼저 시작해 보아요.',
         'info'
       );
     }
@@ -2596,7 +2055,7 @@
       if (chess3D.gameMode === 'local' && chess3D.autoRotate) {
         animateChessCameraToTurn(chess3D.turn);
       }
-      showToast(chess3D.autoRotate ? '🔄 턴 전환 시 보드 자동 회전 ON' : '⏸️ 보드 자동 회전 OFF', 'info');
+      showToast(chess3D.autoRotate ? '🔄 차례가 바뀔 때마다 화면이 빙그르르 돌아가요!' : '⏸️ 화면 자동 돌리기를 껐어요!', 'info');
     }
     window.toggleChessAutoRotate = toggleChessAutoRotate;
 
@@ -3172,27 +2631,28 @@
         const whiteWon = target === 'k';
         if (whiteWon) {
           if (!isLocal) recordGameWin('chess');
-          if (turnIndEl) turnIndEl.textContent = isLocal ? '🏆 체크메이트! 1P 백 승리!' : '🏆 체크메이트! 당신(백)의 승리!';
+          else AudioEngine.fanfare();
+          if (turnIndEl) turnIndEl.textContent = isLocal ? '🏆 1P 하얀 말이 이겼어요!' : '🏆 와~ 우리가 이겼어요!';
         } else {
           if (!isLocal) AudioEngine.gameover();
-          else AudioEngine.win();
-          if (turnIndEl) turnIndEl.textContent = isLocal ? '🏆 체크메이트! 2P 흑 승리!' : '💀 체크메이트! AI(흑)의 승리!';
+          else AudioEngine.fanfare();
+          if (turnIndEl) turnIndEl.textContent = isLocal ? '🏆 2P 검은 말이 이겼어요!' : '😢 컴퓨터가 이겼어요!';
         }
         if (checkAlertEl) {
-          checkAlertEl.innerHTML = '<i class="fa-solid fa-crown mr-1"></i>체크메이트!';
+          checkAlertEl.innerHTML = '<i class="fa-solid fa-crown mr-1"></i>승부 결정!';
           checkAlertEl.classList.remove('hidden');
         }
         if (bannerEl && bannerTitleEl && bannerDescEl) {
           bannerTitleEl.textContent = whiteWon
-            ? (isLocal ? '🏆 체크메이트! 1P 백(White) 승리' : '🏆 체크메이트! 백(플레이어) 승리')
-            : (isLocal ? '🏆 체크메이트! 2P 흑(Black) 승리' : '💀 체크메이트! 흑(AI) 승리');
-          bannerDescEl.textContent = '자동으로 새 게임을 시작하지 않습니다. 현재 체스판 상태를 그대로 확인하실 수 있습니다.';
+            ? (isLocal ? '🏆 1P 하얀 말 승리!' : '🏆 와~ 하얀 말이 이겼어요!')
+            : (isLocal ? '🏆 2P 검은 말 승리!' : '😢 컴퓨터(검은 말) 승리!');
+          bannerDescEl.textContent = '체스판 모습을 그대로 구경하다가, 원할 때 새 판을 짤 수 있어요.';
           bannerEl.classList.remove('hidden');
         }
         showToast(
           whiteWon
-            ? (isLocal ? '♟️ 체크메이트! 1P 백(White) 승리!' : '♟️ 체크메이트! 당신의 승리입니다!')
-            : (isLocal ? '♟️ 체크메이트! 2P 흑(Black) 승리!' : '💀 체크메이트! AI의 승리입니다.'),
+            ? (isLocal ? '♟️ 1P 하얀 말이 이겼어요!' : '♟️ 축하해요! 우리가 이겼어요!')
+            : (isLocal ? '♟️ 2P 검은 말이 이겼어요!' : '😢 아쉽지만 컴퓨터가 이겼어요!'),
           whiteWon || isLocal ? 'win' : 'info'
         );
         return;
@@ -3209,46 +2669,46 @@
           const whiteWon = !nextIsWhite;
           if (whiteWon) {
             if (!isLocal) recordGameWin('chess');
-            else AudioEngine.win();
-            if (turnIndEl) turnIndEl.textContent = isLocal ? '🏆 체크메이트! 1P 백 승리!' : '🏆 체크메이트! 당신(백)의 승리!';
+            else AudioEngine.fanfare();
+            if (turnIndEl) turnIndEl.textContent = isLocal ? '🏆 1P 하얀 말이 이겼어요!' : '🏆 와~ 우리가 이겼어요!';
           } else {
             if (!isLocal) AudioEngine.gameover();
-            else AudioEngine.win();
-            if (turnIndEl) turnIndEl.textContent = isLocal ? '🏆 체크메이트! 2P 흑 승리!' : '💀 체크메이트! AI(흑)의 승리!';
+            else AudioEngine.fanfare();
+            if (turnIndEl) turnIndEl.textContent = isLocal ? '🏆 2P 검은 말이 이겼어요!' : '😢 컴퓨터가 이겼어요!';
           }
           if (checkAlertEl) {
-            checkAlertEl.innerHTML = '<i class="fa-solid fa-crown mr-1"></i>체크메이트!';
+            checkAlertEl.innerHTML = '<i class="fa-solid fa-crown mr-1"></i>승부 결정!';
             checkAlertEl.classList.remove('hidden');
           }
           if (bannerEl && bannerTitleEl && bannerDescEl) {
             bannerTitleEl.textContent = whiteWon
-              ? (isLocal ? '🏆 체크메이트! 1P 백(White) 승리' : '🏆 체크메이트! 백(플레이어) 승리')
-              : (isLocal ? '🏆 체크메이트! 2P 흑(Black) 승리' : '💀 체크메이트! 흑(AI) 승리');
-            bannerDescEl.textContent = '체크메이트가 성립했습니다. 현재 체스판을 그대로 확인한 뒤 원할 때 초기화하거나 무르기를 누르세요.';
+              ? (isLocal ? '🏆 1P 하얀 말 승리!' : '🏆 와~ 하얀 말이 이겼어요!')
+              : (isLocal ? '🏆 2P 검은 말 승리!' : '😢 컴퓨터(검은 말) 승리!');
+            bannerDescEl.textContent = '멋진 승부였어요! 체스판을 확인한 뒤 원할 때 새 판을 짜거나 한 수 물러 보세요.';
             bannerEl.classList.remove('hidden');
           }
           showToast(
             whiteWon
-              ? (isLocal ? '♟️ 체크메이트! 1P 백(White) 승리!' : '♟️ 체크메이트! 당신의 승리입니다!')
-              : (isLocal ? '♟️ 체크메이트! 2P 흑(Black) 승리!' : '💀 체크메이트! AI의 승리입니다.'),
+              ? (isLocal ? '♟️ 1P 하얀 말이 이겼어요!' : '♟️ 축하해요! 우리가 이겼어요!')
+              : (isLocal ? '♟️ 2P 검은 말이 이겼어요!' : '😢 아쉽지만 컴퓨터가 이겼어요!'),
             whiteWon || isLocal ? 'win' : 'info'
           );
         } else {
-          if (turnIndEl) turnIndEl.textContent = '🤝 스테일메이트 (무승부)';
+          if (turnIndEl) turnIndEl.textContent = '🤝 사이좋게 비겼어요!';
           if (checkAlertEl) checkAlertEl.classList.add('hidden');
           if (bannerEl && bannerTitleEl && bannerDescEl) {
-            bannerTitleEl.textContent = '🤝 스테일메이트 (무승부)';
-            bannerDescEl.textContent = '더 이상 합법적인 수가 없어 무승부로 종료되었습니다.';
+            bannerTitleEl.textContent = '🤝 사이좋게 비겼어요!';
+            bannerDescEl.textContent = '더 움직일 수 있는 말이 없어서 무승부가 되었어요.';
             bannerEl.classList.remove('hidden');
           }
-          showToast('🤝 스테일메이트! 무승부입니다.', 'info');
+          showToast('🤝 더 움직일 곳이 없어서 무승부가 되었어요!', 'info');
         }
         return;
       }
 
       if (inCheck) {
         if (checkAlertEl) {
-          checkAlertEl.innerHTML = '<i class="fa-solid fa-triangle-exclamation mr-1"></i>체크 상태!';
+          checkAlertEl.innerHTML = '<i class="fa-solid fa-triangle-exclamation mr-1"></i>앗, 왕이 위험해요 (체크)!';
           checkAlertEl.classList.remove('hidden');
         }
       } else {
@@ -5438,12 +4898,12 @@
         if (!btn) return;
         if (lv === level) {
           btn.className = lv === 'hard'
-            ? 'px-2 py-0.5 rounded-lg bg-rose-600 text-white font-bold cursor-pointer transition-all shadow-sm'
+            ? 'px-2.5 py-0.5 rounded-full bg-rose-400 text-white cursor-pointer transition-all shadow-sm'
             : lv === 'easy'
-              ? 'px-2 py-0.5 rounded-lg bg-emerald-600 text-white font-bold cursor-pointer transition-all shadow-sm'
-              : 'px-2 py-0.5 rounded-lg bg-amber-600 text-white font-bold cursor-pointer transition-all shadow-sm';
+              ? 'px-2.5 py-0.5 rounded-full bg-emerald-400 text-white cursor-pointer transition-all shadow-sm'
+              : 'px-2.5 py-0.5 rounded-full bg-amber-400 text-white cursor-pointer transition-all shadow-sm';
         } else {
-          btn.className = 'px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold cursor-pointer transition-all';
+          btn.className = 'px-2.5 py-0.5 rounded-full bg-white hover:bg-pink-50 text-[#594A6E] cursor-pointer transition-all';
         }
       });
     }
@@ -5454,7 +4914,7 @@
       TapgolGrandpaNPC.onDifficultyChange('gomoku', gomokuDifficulty);
       AudioEngine.click();
       const meta = TapgolGrandpaNPC.difficultyMeta[gomokuDifficulty];
-      showToast(`오목 할아버지 난이도 [${meta.label}] · ${meta.title.replace(/ \[.*\]$/, '')}`, 'info');
+      showToast(`오목 할아버지 실력 [${meta.label}] · ${meta.title.replace(/ \[.*\]$/, '')}`, 'info');
     }
     window.setGomokuDifficulty = setGomokuDifficulty;
 
@@ -5629,11 +5089,11 @@
         gomokuWinner = player;
         if (player === 1) {
           recordGameWin('gomoku');
-          document.getElementById('gomoku-status-txt').textContent = '🏆 흑돌 승리!';
+          document.getElementById('gomoku-status-txt').textContent = '🏆 와~ 내가 이겼어요!';
           TapgolGrandpaNPC.onGameEnd('gomoku', true);
         } else {
           AudioEngine.gameover();
-          document.getElementById('gomoku-status-txt').textContent = '💀 백돌(AI) 승리!';
+          document.getElementById('gomoku-status-txt').textContent = '👴🏻 할아버지가 이겼어요!';
           TapgolGrandpaNPC.onGameEnd('gomoku', false);
         }
         return;
@@ -5656,13 +5116,13 @@
 
       if (gomokuTurn === 2) {
         TapgolGrandpaNPC.resetLongThink('gomoku', true);
-        statusTxt.textContent = '할아버지 수읽기 중... (백돌)';
-        badge.className = 'w-3.5 h-3.5 rounded-full bg-white border border-slate-300 inline-block';
+        statusTxt.textContent = '할아버지가 생각 중이에요... (하얀 돌)';
+        badge.className = 'w-3.5 h-3.5 rounded-full bg-white border border-stone-400 inline-block';
         gomokuAiThinking = true;
         gomokuAiTimer = setTimeout(doGomokuAi, 360);
       } else {
-        statusTxt.textContent = '흑돌 플레이어 턴';
-        badge.className = 'w-3.5 h-3.5 rounded-full bg-black border border-slate-600 inline-block';
+        statusTxt.textContent = '내 차례예요! (검은 돌)';
+        badge.className = 'w-3.5 h-3.5 rounded-full bg-stone-800 border border-stone-400 inline-block';
         TapgolGrandpaNPC.resetLongThink('gomoku', false);
       }
     }
@@ -5948,8 +5408,8 @@
       if (m1) gomokuBoard[m1[0]][m1[1]] = 0;
       if (m2) gomokuBoard[m2[0]][m2[1]] = 0;
       gomokuTurn = 1;
-      document.getElementById('gomoku-status-txt').textContent = '흑돌 플레이어 턴';
-      document.getElementById('gomoku-stone-badge').className = 'w-3.5 h-3.5 rounded-full bg-black border border-slate-600 inline-block';
+      document.getElementById('gomoku-status-txt').textContent = '내 차례예요! (검은 돌)';
+      document.getElementById('gomoku-stone-badge').className = 'w-3.5 h-3.5 rounded-full bg-stone-800 border border-stone-400 inline-block';
       AudioEngine.click();
       renderGomoku();
       TapgolGrandpaNPC.resetLongThink('gomoku', false);
@@ -5965,8 +5425,8 @@
       gomokuWinner = null;
       gomokuTurn = 1;
       gomokuAiThinking = false;
-      document.getElementById('gomoku-status-txt').textContent = '흑돌 플레이어 턴';
-      document.getElementById('gomoku-stone-badge').className = 'w-3.5 h-3.5 rounded-full bg-black border border-slate-600 inline-block';
+      document.getElementById('gomoku-status-txt').textContent = '내 차례예요! (검은 돌)';
+      document.getElementById('gomoku-stone-badge').className = 'w-3.5 h-3.5 rounded-full bg-stone-800 border border-stone-400 inline-block';
       if (!silent) AudioEngine.click();
       renderGomoku();
       TapgolGrandpaNPC.onGameStart('gomoku');
@@ -5994,7 +5454,7 @@
       TapgolGrandpaNPC.onDifficultyChange('baduk', badukDifficulty);
       AudioEngine.click();
       const meta = TapgolGrandpaNPC.difficultyMeta[badukDifficulty];
-      showToast(`바둑 할아버지 난이도 [${meta.label}] · ${meta.title.replace(/ \[.*\]$/, '')}`, 'info');
+      showToast(`바둑 할아버지 실력 [${meta.label}] · ${meta.title.replace(/ \[.*\]$/, '')}`, 'info');
     }
     window.setBadukDifficulty = setBadukDifficulty;
 
@@ -6281,13 +5741,13 @@
 
       if (badukTurn === 2) {
         TapgolGrandpaNPC.resetLongThink('baduk', true);
-        statusTxt.textContent = '할아버지 수읽기 중... (백돌)';
-        badge.className = 'w-3.5 h-3.5 rounded-full bg-white border border-slate-300 inline-block';
+        statusTxt.textContent = '할아버지가 생각 중이에요... (하얀 돌)';
+        badge.className = 'w-3.5 h-3.5 rounded-full bg-white border border-stone-400 inline-block';
         badukAiThinking = true;
         badukAiTimer = setTimeout(doBadukAi, 360);
       } else {
-        statusTxt.textContent = '흑돌 플레이어 턴';
-        badge.className = 'w-3.5 h-3.5 rounded-full bg-black border border-slate-600 inline-block';
+        statusTxt.textContent = '내 차례예요! (검은 돌)';
+        badge.className = 'w-3.5 h-3.5 rounded-full bg-stone-800 border border-stone-400 inline-block';
         TapgolGrandpaNPC.resetLongThink('baduk', false);
       }
     }
@@ -6569,8 +6029,8 @@
           return;
         }
         badukTurn = 1;
-        document.getElementById('baduk-status-txt').textContent = 'AI 패스 · 흑돌 플레이어 턴';
-        showToast('백돌(AI)이 턴을 패스했습니다.', 'info');
+        document.getElementById('baduk-status-txt').textContent = '할아버지가 한 번 쉬었어요 · 내 차례예요!';
+        showToast('할아버지가 이번 차례를 쉬었어요.', 'info');
         TapgolGrandpaNPC.resetLongThink('baduk', false);
         return;
       }
@@ -6591,11 +6051,11 @@
 
       if (playerWon) {
         recordGameWin('baduk');
-        if (statusTxt) statusTxt.textContent = `🏆 흑 ${diff}집 승!`;
+        if (statusTxt) statusTxt.textContent = `🏆 와~ 검은 돌이 ${diff}집 이겼어요!`;
       } else {
         AudioEngine.gameover();
-        if (statusTxt) statusTxt.textContent = `💀 백 ${diff}집 승 (덤 6.5집)`;
-        showToast(`계가 결과: 흑 ${blackScore} vs 백 ${whiteScore} (백 ${diff}집 승)`, 'info');
+        if (statusTxt) statusTxt.textContent = `👴🏻 하얀 돌이 ${diff}집 이겼어요!`;
+        showToast(`집 세기 결과: 검은 돌 ${blackScore} vs 하얀 돌 ${whiteScore} (하얀 돌 ${diff}집 승)`, 'info');
       }
       TapgolGrandpaNPC.onGameEnd('baduk', playerWon);
     }
@@ -6646,10 +6106,10 @@
         finishBadukGame();
         return;
       }
-      showToast('플레이어가 턴을 패스했습니다. (연속 2회 패스 시 계가)', 'info');
+      showToast('이번 차례를 한 번 쉬었어요! (둘 다 두 번 쉬면 집을 세어요)', 'info');
       badukTurn = 2;
-      document.getElementById('baduk-status-txt').textContent = 'AI 생각 중... (백돌)';
-      document.getElementById('baduk-stone-badge').className = 'w-3.5 h-3.5 rounded-full bg-white border border-slate-300 inline-block';
+      document.getElementById('baduk-status-txt').textContent = '할아버지가 생각 중이에요... (하얀 돌)';
+      document.getElementById('baduk-stone-badge').className = 'w-3.5 h-3.5 rounded-full bg-white border border-stone-400 inline-block';
       badukAiThinking = true;
       badukAiTimer = setTimeout(doBadukAi, 420);
     }
@@ -6659,12 +6119,12 @@
       const btn = document.getElementById('btn-baduk-territory');
       if (btn) {
         btn.className = badukShowTerritory
-          ? 'px-2.5 py-0.5 rounded bg-purple-600 text-[10px] text-white border border-purple-400 shrink-0 cursor-pointer font-bold'
-          : 'px-2.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] text-slate-200 border border-slate-700 shrink-0 cursor-pointer';
+          ? 'px-3 py-1 rounded-full bg-violet-400 text-xs text-white border border-violet-500 shrink-0 cursor-pointer whitespace-nowrap shadow-sm'
+          : 'px-3 py-1 rounded-full bg-violet-100 hover:bg-violet-200 text-xs text-violet-800 border border-violet-300 shrink-0 cursor-pointer whitespace-nowrap';
       }
       const { blackScore, whiteScore } = computeBadukTerritoryMap();
       renderBaduk();
-      showToast(badukShowTerritory ? `형세 판단 ON (흑 ${blackScore} vs 백 ${whiteScore})` : '형세 판단 OFF', 'info');
+      showToast(badukShowTerritory ? `집 미리 보기 켜짐! (검은 돌 ${blackScore} vs 하얀 돌 ${whiteScore})` : '집 미리 보기를 껐어요.', 'info');
     }
 
     function resetBadukGame(silent = false) {
@@ -6683,10 +6143,10 @@
       badukShowTerritory = false;
       const terrBtn = document.getElementById('btn-baduk-territory');
       if (terrBtn) {
-        terrBtn.className = 'px-2.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] text-slate-200 border border-slate-700 shrink-0 cursor-pointer';
+        terrBtn.className = 'px-3 py-1 rounded-full bg-violet-100 hover:bg-violet-200 text-xs text-violet-800 border border-violet-300 shrink-0 cursor-pointer whitespace-nowrap';
       }
-      document.getElementById('baduk-status-txt').textContent = '흑돌 플레이어 턴';
-      document.getElementById('baduk-stone-badge').className = 'w-3.5 h-3.5 rounded-full bg-black border border-slate-600 inline-block';
+      document.getElementById('baduk-status-txt').textContent = '내 차례예요! (검은 돌)';
+      document.getElementById('baduk-stone-badge').className = 'w-3.5 h-3.5 rounded-full bg-stone-800 border border-stone-400 inline-block';
       document.getElementById('baduk-black-caps').textContent = '0';
       document.getElementById('baduk-white-caps').textContent = '0';
       if (!silent) AudioEngine.click();
@@ -6856,7 +6316,7 @@
       b.lastTick = performance.now();
 
       const pauseBtn = document.getElementById('btn-bomb-pause');
-      if (pauseBtn) pauseBtn.innerHTML = '<i class="fa-solid fa-pause mr-1"></i>일시정지(P)';
+      if (pauseBtn) pauseBtn.innerHTML = '<i class="fa-solid fa-pause mr-1"></i>잠깐 멈춤(P)';
 
       updateBombHUD();
       if (!silent) AudioEngine.click();
@@ -6867,7 +6327,7 @@
       bombDodge.isPaused = !bombDodge.isPaused;
       bombDodge.lastTick = performance.now();
       const btn = document.getElementById('btn-bomb-pause');
-      if (btn) btn.innerHTML = bombDodge.isPaused ? '<i class="fa-solid fa-play mr-1"></i>재개(P)' : '<i class="fa-solid fa-pause mr-1"></i>일시정지(P)';
+      if (btn) btn.innerHTML = bombDodge.isPaused ? '<i class="fa-solid fa-play mr-1"></i>계속 하기(P)' : '<i class="fa-solid fa-pause mr-1"></i>잠깐 멈춤(P)';
     }
 
     function updateBombHUD() {
@@ -6876,19 +6336,17 @@
       const tmEl = document.getElementById('bomb-timer-txt');
       const hpEl = document.getElementById('bomb-hp-txt');
       const nmEl = document.getElementById('bomb-nearmiss-txt');
-      const bestEl = document.getElementById('bomb-best-txt');
       if (stEl) stEl.textContent = b.stage;
       if (tmEl) tmEl.textContent = Math.max(0, Math.ceil(b.timer));
-      if (hpEl) hpEl.textContent = '❤️'.repeat(Math.max(0, b.hp)) || '💀';
+      if (hpEl) hpEl.textContent = '❤️'.repeat(Math.max(0, b.hp)) || '💔';
       if (nmEl) nmEl.textContent = b.nearMissCount;
-      if (bestEl) bestEl.textContent = isGuestMode() ? '미저장' : getBombBestStage();
 
       const shieldBadge = document.getElementById('bomb-shield-badge');
       if (shieldBadge) {
-        shieldBadge.textContent = b.player.hasShield ? '🛡️ 보호막 활성' : '🛡️ 없음';
+        shieldBadge.textContent = b.player.hasShield ? '🛡️ 방패 켜짐!' : '🛡️ 없음';
         shieldBadge.className = b.player.hasShield
-          ? 'text-xs px-2 py-0.5 rounded bg-sky-500/25 border border-sky-400 text-sky-200 font-bold shadow-sm'
-          : 'text-xs px-2 py-0.5 rounded bg-sky-950/80 border border-sky-500/40 text-sky-300';
+          ? 'text-xs px-2.5 py-0.5 rounded-full bg-sky-200 border-2 border-sky-400 text-sky-900 shadow-sm'
+          : 'text-xs px-2.5 py-0.5 rounded-full bg-sky-50 border-2 border-sky-200 text-sky-700';
       }
     }
 
@@ -6946,7 +6404,6 @@
           if (b.stage >= 20) {
             b.isGameOver = true;
             b.isVictory = true;
-            saveBombBestStage(20);
             AudioEngine.fanfare();
             if (typeof confetti === 'function') {
               confetti({ particleCount: 200, spread: 100, origin: { y: 0.5 } });
@@ -7090,7 +6547,6 @@
               updateBombHUD();
               if (b.hp <= 0) {
                 b.isGameOver = true;
-                saveBombBestStage(b.stage);
                 AudioEngine.gameover();
                 showToast(`💥 게임 오버! STAGE ${b.stage}까지 도달하셨습니다.`, 'info');
               }
@@ -7426,7 +6882,7 @@
 
         ctx.fillStyle = '#f1f5f9';
         ctx.font = 'bold 16px monospace';
-        ctx.fillText(isGuestMode() ? `STAGE ${b.stage}  |  게스트 모드: 기록 미저장` : `STAGE ${b.stage}  |  BEST: STAGE ${getBombBestStage()}`, canvas.width * 0.5, cardY + 94);
+        ctx.fillText(`STAGE ${b.stage} / 20`, canvas.width * 0.5, cardY + 94);
 
         ctx.fillStyle = '#fbbf24';
         ctx.font = 'bold 13px sans-serif';
@@ -7443,8 +6899,6 @@
     /* =========================================================================
        Section M: Game 5 - NEON DASH (High-Speed Cyberpunk Side-Scrolling Runner)
        ========================================================================= */
-    const NEONDASH_STORAGE_KEY = 'portal_neondash_best';
-
     const neonDash = {
       active: false,
       rafId: null,
@@ -7460,8 +6914,6 @@
       score: 0,
       bonusScore: 0,
       coinsCollected: 0,
-      bestScore: 0,
-      isNewRecord: false,
       isGameOver: false,
       feverGauge: 0,      // 0..100
       feverTimer: 0,      // 5.0 -> 0
@@ -7506,32 +6958,8 @@
       pillars: []
     };
 
-    function getNeonDashBest() {
-      if (isGuestMode()) return 0;
-      const userVal = Number(getCurrentUser()?.bestNeonDashScore || 0);
-      return Number.isFinite(userVal) && userVal > 0 ? userVal : 0;
-    }
-
-    function saveNeonDashBest(score) {
-      if (isGuestMode()) return false;
-      const prev = getNeonDashBest();
-      if (score > prev) {
-        updateUserProfile(u => {
-          if (score > (u.bestNeonDashScore || 0)) {
-            u.bestNeonDashScore = score;
-          }
-        });
-        const lobbyNd = document.getElementById('lobby-neondash-best');
-        const cardNd = document.getElementById('card-neondash-best');
-        if (lobbyNd) lobbyNd.textContent = score.toLocaleString();
-        if (cardNd) cardNd.textContent = score.toLocaleString();
-        return true;
-      }
-      return false;
-    }
-
     function isAnyModalOpen() {
-      return ['auth-modal', 'help-modal'].some(id => {
+      return ['help-modal'].some(id => {
         const el = document.getElementById(id);
         return el && !el.classList.contains('hidden');
       });
@@ -7691,8 +7119,6 @@
       nd.score = 0;
       nd.bonusScore = 0;
       nd.coinsCollected = 0;
-      nd.bestScore = getNeonDashBest();
-      nd.isNewRecord = false;
       nd.isGameOver = false;
       nd.feverGauge = 0;
       nd.feverTimer = 0;
@@ -7977,32 +7403,18 @@
       AudioEngine.gameover();
       spawnNeonParticles(nd.player.x + nd.player.w * 0.5, nd.player.y + nd.player.h * 0.5, '#f43f5e', 30, 260);
 
-      const finalScore = Math.floor(nd.score);
-      if (isGuestMode()) {
-        nd.isNewRecord = false;
-        nd.bestScore = 0;
-      } else {
-        nd.isNewRecord = saveNeonDashBest(finalScore);
-        nd.bestScore = getNeonDashBest();
-        if (nd.isNewRecord) {
-          confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
-          showToast(`⚡ NEON DASH 신기록 달성! ${finalScore.toLocaleString()}점`, 'win');
-        }
-      }
       updateNeonDashHUD();
     }
 
     function updateNeonDashHUD() {
       const nd = neonDash;
       const scoreEl = document.getElementById('neondash-score-txt');
-      const bestEl = document.getElementById('neondash-best-txt');
       const speedEl = document.getElementById('neondash-speed-txt');
       const feverBar = document.getElementById('neondash-fever-bar');
       const feverPct = document.getElementById('neondash-fever-pct');
       const feverLabel = document.getElementById('neondash-fever-label');
 
       if (scoreEl) scoreEl.textContent = Math.floor(nd.score).toLocaleString();
-      if (bestEl) bestEl.textContent = isGuestMode() ? '미저장' : Math.max(nd.bestScore, Math.floor(nd.score)).toLocaleString();
       if (speedEl) speedEl.textContent = nd.speedMult.toFixed(1) + 'x';
 
       const isFever = nd.feverTimer > 0;
@@ -8011,17 +7423,17 @@
       if (feverBar) {
         feverBar.style.width = `${Math.max(0, Math.min(100, pct))}%`;
         feverBar.className = isFeverWarning
-          ? 'h-full bg-gradient-to-r from-rose-500 via-amber-400 to-rose-400 animate-pulse'
+          ? 'h-full bg-gradient-to-r from-rose-400 via-amber-400 to-rose-400 animate-pulse rounded-full'
           : (isFever
-            ? 'h-full bg-gradient-to-r from-amber-300 via-pink-400 to-cyan-300 animate-pulse'
-            : 'h-full bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 transition-all duration-100');
+            ? 'h-full bg-gradient-to-r from-amber-300 via-pink-400 to-sky-300 animate-pulse rounded-full'
+            : 'h-full bg-gradient-to-r from-sky-400 via-purple-400 to-pink-400 transition-all duration-100 rounded-full');
       }
-      if (feverPct) feverPct.textContent = isFever ? `${nd.feverTimer.toFixed(1)}s` : `${Math.floor(nd.feverGauge)}%`;
+      if (feverPct) feverPct.textContent = isFever ? `${nd.feverTimer.toFixed(1)}초` : `${Math.floor(nd.feverGauge)}%`;
       if (feverLabel) {
-        feverLabel.textContent = isFeverWarning ? 'ENDING!' : (isFever ? 'FEVER!' : 'FEVER');
+        feverLabel.textContent = isFeverWarning ? '곧 끝나요!' : (isFever ? '무적 피버!' : '피버 게이지');
         feverLabel.className = isFeverWarning
-          ? 'font-extrabold text-[11px] text-rose-400 animate-pulse'
-          : (isFever ? 'font-extrabold text-[11px] text-pink-400 animate-pulse' : 'font-extrabold text-[11px] text-amber-400 tracking-wide');
+          ? 'text-xs text-rose-600 animate-pulse'
+          : (isFever ? 'text-xs text-pink-600 animate-pulse' : 'text-xs text-amber-600');
       }
     }
 
@@ -8142,11 +7554,6 @@
       const worldSpeed = nd.baseSpeed * nd.speedMult + (isFever ? 240 : 0);
       nd.distance += worldSpeed * dt * 0.05;
       nd.score = Math.floor(nd.distance * 4 + nd.bonusScore);
-
-      // Live best score check (disabled in guest mode)
-      if (!isGuestMode() && nd.score > nd.bestScore) {
-        nd.bestScore = nd.score;
-      }
 
       // Parallax scroll offsets
       nd.scrollFar = (nd.scrollFar + worldSpeed * 0.18 * dt) % 1200;
@@ -8700,20 +8107,13 @@
         ctx.font = '900 30px sans-serif';
         ctx.fillText('GAME OVER', W * 0.5, H * 0.5 - 62);
 
-        if (nd.isNewRecord) {
-          ctx.fillStyle = '#fbbf24';
-          ctx.font = 'bold 14px monospace';
-          ctx.fillText('★ NEW HIGH SCORE RECORD! ★', W * 0.5, H * 0.5 - 32);
-        }
-
         ctx.fillStyle = '#e2e8f0';
         ctx.font = 'bold 20px monospace';
         ctx.fillText(`SCORE: ${Math.floor(nd.score).toLocaleString()}`, W * 0.5, H * 0.5 + 8);
 
         ctx.fillStyle = '#94a3b8';
         ctx.font = '14px monospace';
-        const bestText = isGuestMode() ? '미저장(게스트)' : nd.bestScore.toLocaleString();
-        ctx.fillText(`BEST: ${bestText}  |  COINS: ${nd.coinsCollected}  |  MAX: ${nd.speedMult.toFixed(1)}x`, W * 0.5, H * 0.5 + 38);
+        ctx.fillText(`COINS: ${nd.coinsCollected}  |  MAX: ${nd.speedMult.toFixed(1)}x`, W * 0.5, H * 0.5 + 38);
 
         ctx.fillStyle = '#22d3ee';
         ctx.font = 'bold 14px sans-serif';
@@ -8728,11 +8128,9 @@
        Section L: App Initialization & Startup Flow
        ========================================================================= */
     window.addEventListener('DOMContentLoaded', () => {
-      initStorage();
       refreshGlobalUI();
       applyThemeToActiveGame();
     });
   </script>
-  <script type="module" src="/src/firebasePortal.ts"></script>
 </body>
 </html>
