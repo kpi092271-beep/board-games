@@ -181,7 +181,7 @@ async function ensureAndLoadUserProfile(fbUser: User): Promise<PortalUserProfile
 
   if (!snap.exists()) {
     const chosenNickname = sanitizeNickname(
-      pendingCustomNickname || fbUser.displayName || fbUser.email?.split('@')[0],
+      pendingCustomNickname || fbUser.displayName,
       '네온플레이어'
     );
     pendingCustomNickname = null;
@@ -269,8 +269,8 @@ onAuthStateChanged(auth, async (fbUser) => {
     currentProfile = profile;
     authReady = true;
     window.__onFirebaseUserChanged?.(profile, true);
-  } catch (err) {
-    console.error('Failed to load user profile from Firestore:', err);
+  } catch {
+    console.error('Failed to load user profile from Firestore.');
     currentProfile = null;
     authReady = true;
     window.__onFirebaseUserChanged?.(null, true);

@@ -1281,28 +1281,28 @@
       if (window.FirebasePortal) {
         const uid = activeFirebaseUser.uid;
         if (activeFirebaseUser.nickname !== prev.nickname) {
-          window.FirebasePortal.saveFieldPatch(uid, 'nickname', activeFirebaseUser.nickname).catch(err => {
-            console.error('Failed to save nickname to Firestore:', err);
+          window.FirebasePortal.saveFieldPatch(uid, 'nickname', activeFirebaseUser.nickname).catch(() => {
+            console.error('Failed to save nickname to Firestore.');
           });
         }
         if (JSON.stringify(activeFirebaseUser.equipped) !== JSON.stringify(prev.equipped)) {
-          window.FirebasePortal.saveFieldPatch(uid, 'equipped', activeFirebaseUser.equipped).catch(err => {
-            console.error('Failed to save equipped themes to Firestore:', err);
+          window.FirebasePortal.saveFieldPatch(uid, 'equipped', activeFirebaseUser.equipped).catch(() => {
+            console.error('Failed to save equipped themes to Firestore.');
           });
         }
         if (JSON.stringify(activeFirebaseUser.wins) !== JSON.stringify(prev.wins)) {
-          window.FirebasePortal.saveFieldPatch(uid, 'wins', activeFirebaseUser.wins).catch(err => {
-            console.error('Failed to save wins to Firestore:', err);
+          window.FirebasePortal.saveFieldPatch(uid, 'wins', activeFirebaseUser.wins).catch(() => {
+            console.error('Failed to save wins to Firestore.');
           });
         }
         if (activeFirebaseUser.bestBombStage !== prev.bestBombStage) {
-          window.FirebasePortal.saveFieldPatch(uid, 'bestBombStage', activeFirebaseUser.bestBombStage).catch(err => {
-            console.error('Failed to save bestBombStage to Firestore:', err);
+          window.FirebasePortal.saveFieldPatch(uid, 'bestBombStage', activeFirebaseUser.bestBombStage).catch(() => {
+            console.error('Failed to save bestBombStage to Firestore.');
           });
         }
         if (activeFirebaseUser.bestNeonDashScore !== prev.bestNeonDashScore) {
-          window.FirebasePortal.saveFieldPatch(uid, 'bestNeonDashScore', activeFirebaseUser.bestNeonDashScore).catch(err => {
-            console.error('Failed to save bestNeonDashScore to Firestore:', err);
+          window.FirebasePortal.saveFieldPatch(uid, 'bestNeonDashScore', activeFirebaseUser.bestNeonDashScore).catch(() => {
+            console.error('Failed to save bestNeonDashScore to Firestore.');
           });
         }
       }

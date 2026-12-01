@@ -16,7 +16,8 @@
           "type": "string",
           "description": "Player display nickname shown in the portal.",
           "minLength": 1,
-          "maxLength": 40
+          "maxLength": 40,
+          "pattern": ".*\\S.*"
         },
         "role": {
           "type": "string",

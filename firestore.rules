@@ -76,7 +76,7 @@ service cloud.firestore {
         ])
         && isValidId(data.uid)
         && data.uid == request.auth.uid
-        && data.nickname is string && data.nickname.size() >= 1 && data.nickname.size() <= 40
+        && data.nickname is string && data.nickname.size() >= 1 && data.nickname.size() <= 40 && data.nickname.matches('.*\\S.*')
         && data.role is string && data.role.size() <= 16 && data.role == 'user'
         && isValidWinsMap(data.wins)
         && data.bestBombStage is int && data.bestBombStage >= 1 && data.bestBombStage <= 20
@@ -117,10 +117,16 @@ service cloud.firestore {
             && incoming().wins.chess >= existing().wins.chess
             && incoming().wins.gomoku >= existing().wins.gomoku
             && incoming().wins.baduk >= existing().wins.baduk
+            && (
+              (incoming().wins.chess - existing().wins.chess)
+              + (incoming().wins.gomoku - existing().wins.gomoku)
+              + (incoming().wins.baduk - existing().wins.baduk)
+            ) <= 1
           )
           || (
             incoming().diff(existing()).affectedKeys().hasOnly(['bestBombStage', 'updatedAt'])
             && incoming().bestBombStage >= existing().bestBombStage
+            && incoming().bestBombStage <= existing().bestBombStage + 1
           )
           || (
             incoming().diff(existing()).affectedKeys().hasOnly(['bestNeonDashScore', 'updatedAt'])
