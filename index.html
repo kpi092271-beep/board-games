@@ -234,10 +234,10 @@
       </button>
     </nav>
 
-    <!-- Controls: Sound Mute Toggle -->
+    <!-- Controls: BGM Toggle -->
     <div id="user-nav" class="flex items-center space-x-2 shrink-0">
-      <button onclick="toggleAudioMute()" id="btn-sound-toggle" class="w-10 h-10 rounded-full bg-white/95 border-2 border-pink-200 hover:border-pink-400 text-pink-500 flex items-center justify-center text-sm shadow-pastel-sm cursor-pointer" title="소리 켜기/끄기">
-        <i class="fa-solid fa-volume-high"></i>
+      <button onclick="toggleAudioMute()" id="btn-sound-toggle" class="w-10 h-10 rounded-full bg-white/95 border-2 border-pink-200 hover:border-pink-400 text-pink-500 flex items-center justify-center text-sm shadow-pastel-sm cursor-pointer" title="배경음악 켜기/끄기" aria-label="배경음악 켜기/끄기">
+        <i class="fa-solid fa-volume-xmark text-rose-400"></i>
       </button>
     </div>
   </header>
@@ -1042,16 +1042,103 @@
         this.play(155, 'triangle', 0.08, 0.22);
         setTimeout(() => this.play(195, 'triangle', 0.11, 0.24), 115);
       },
-      toggleMute() {
-        this.muted = !this.muted;
+      bgmAudio: null,
+      bgmPlaying: false,
+      getBgmUrl() {
+        const base = (typeof window.__APP_BASE_URL__ === 'string' && window.__APP_BASE_URL__)
+          ? window.__APP_BASE_URL__
+          : './';
+        try {
+          return new URL('bgm.mp3', new URL(base, window.location.href)).href;
+        } catch (e) {
+          return base.endsWith('/') ? `${base}bgm.mp3` : `${base}/bgm.mp3`;
+        }
+      },
+      ensureBgmAudio() {
+        const bgmUrl = this.getBgmUrl();
+        if (this.bgmAudio && this.bgmAudio.error) {
+          this.bgmAudio = null;
+        }
+        if (!this.bgmAudio) {
+          const audio = new Audio();
+          audio.preload = 'auto';
+          audio.loop = true;
+          audio.volume = 0.45;
+          audio.src = bgmUrl;
+          audio.addEventListener('play', () => {
+            this.bgmPlaying = true;
+            this.updateSoundButtonIcon();
+          });
+          audio.addEventListener('pause', () => {
+            this.bgmPlaying = false;
+            this.updateSoundButtonIcon();
+          });
+          audio.addEventListener('error', (err) => {
+            const mediaErr = audio.error;
+            console.error('BGM 파일 로드/재생 오류:', {
+              src: audio.src,
+              code: mediaErr ? mediaErr.code : null,
+              message: mediaErr ? mediaErr.message : null,
+              event: err
+            });
+            this.bgmPlaying = false;
+            this.updateSoundButtonIcon();
+          });
+          this.bgmAudio = audio;
+        } else if (this.bgmAudio.src !== bgmUrl) {
+          this.bgmAudio.src = bgmUrl;
+        }
+        return this.bgmAudio;
+      },
+      updateSoundButtonIcon() {
         const btn = document.getElementById('btn-sound-toggle');
         if (btn) {
-          btn.innerHTML = this.muted ? '<i class="fa-solid fa-volume-xmark text-rose-400"></i>' : '<i class="fa-solid fa-volume-high"></i>';
+          btn.innerHTML = this.bgmPlaying
+            ? '<i class="fa-solid fa-volume-high"></i>'
+            : '<i class="fa-solid fa-volume-xmark text-rose-400"></i>';
         }
-        return this.muted;
+      },
+      toggleBgm() {
+        const hadError = Boolean(this.bgmAudio && this.bgmAudio.error);
+        const audio = this.ensureBgmAudio();
+        if (hadError) {
+          audio.load();
+        }
+
+        if (!audio.paused) {
+          audio.pause();
+          this.bgmPlaying = false;
+          this.updateSoundButtonIcon();
+          return false;
+        }
+
+        this.bgmPlaying = true;
+        this.updateSoundButtonIcon();
+        try {
+          const playPromise = audio.play();
+          if (playPromise && typeof playPromise.then === 'function') {
+            playPromise.then(() => {
+              this.bgmPlaying = !audio.paused;
+              this.updateSoundButtonIcon();
+            }).catch((err) => {
+              console.error('BGM 재생 실패:', err, '경로:', audio.src);
+              this.bgmPlaying = false;
+              this.updateSoundButtonIcon();
+            });
+          }
+        } catch (err) {
+          console.error('BGM 재생 예외:', err, '경로:', audio.src);
+          this.bgmPlaying = false;
+          this.updateSoundButtonIcon();
+          return false;
+        }
+        return true;
+      },
+      toggleMute() {
+        return this.toggleBgm();
       }
     };
-    function toggleAudioMute() { AudioEngine.toggleMute(); }
+    function toggleAudioMute() { AudioEngine.toggleBgm(); }
 
     /* =========================================================================
        Section B: Theme Preferences & Session State
@@ -8130,7 +8217,11 @@
     window.addEventListener('DOMContentLoaded', () => {
       refreshGlobalUI();
       applyThemeToActiveGame();
+      AudioEngine.ensureBgmAudio();
     });
+  </script>
+  <script type="module">
+    window.__APP_BASE_URL__ = import.meta.env.BASE_URL;
   </script>
 </body>
 </html>
