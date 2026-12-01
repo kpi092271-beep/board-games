@@ -209,61 +209,41 @@
        ========================================================================= -->
   <main class="flex-1 flex flex-col w-full relative">
 
-    <!-- VIEW: AUTH (Login / Signup) -->
+    <!-- VIEW: AUTH (Firebase Cloud Login) -->
     <section id="view-auth" class="w-full flex-1 hidden flex-col items-center justify-center py-10 px-4 animate-fade-in">
       <div class="glass p-8 rounded-2xl w-full max-w-md shadow-2xl border border-cyan-500/40">
-        <div class="flex border-b border-slate-700 mb-6">
-          <button id="tab-login" onclick="switchAuthTab('login')" class="flex-1 py-3 text-center font-bold text-cyan-400 border-b-2 border-cyan-400 transition-all cursor-pointer">
-            <i class="fa-solid fa-right-to-bracket mr-1.5"></i>로그인
-          </button>
-          <button id="tab-signup" onclick="switchAuthTab('signup')" class="flex-1 py-3 text-center font-semibold text-slate-400 hover:text-slate-200 transition-all cursor-pointer">
-            <i class="fa-solid fa-user-plus mr-1.5"></i>회원가입
-          </button>
+        <div class="text-center mb-6">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-cyan-500 to-purple-600 flex items-center justify-center text-white mx-auto mb-3 shadow-neon-cyan">
+            <i class="fa-solid fa-cloud-arrow-up text-xl"></i>
+          </div>
+          <h2 class="text-xl font-black text-white">Firebase 클라우드 로그인</h2>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+            Google 계정으로 로그인하면 계정 정보, 전적(승수), 최고 기록, 테마가 <strong class="text-cyan-300">Firebase DB</strong>에 영구 저장됩니다.
+          </p>
         </div>
 
-        <form onsubmit="handleInlineAuthSubmit(event)" class="space-y-4">
+        <div class="space-y-4">
           <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1">아이디 (Username)</label>
-            <div class="relative">
-              <i class="fa-solid fa-user text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 text-xs"></i>
-              <input type="text" id="inline-auth-username" required placeholder="아이디 입력" class="w-full bg-slate-950 border border-slate-700 rounded-xl pl-9 pr-3 py-2.5 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition-colors">
-            </div>
-          </div>
-
-          <div id="inline-auth-nick-field" class="hidden">
             <label class="block text-xs font-medium text-slate-300 mb-1">
-              닉네임 <span class="text-[10px] text-cyan-400">(게임 내 표시 이름)</span>
+              닉네임 <span class="text-[10px] text-cyan-400">(선택 · 첫 로그인 시 적용)</span>
             </label>
             <div class="relative">
               <i class="fa-solid fa-signature text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 text-xs"></i>
-              <input type="text" id="inline-auth-nickname" placeholder="닉네임 입력 (예: 네온마스터)" class="w-full bg-slate-950 border border-slate-700 rounded-xl pl-9 pr-3 py-2.5 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition-colors">
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1">
-              비밀번호 <span id="inline-auth-pw-hint" class="text-[10px] text-slate-400"></span>
-            </label>
-            <div class="relative">
-              <i class="fa-solid fa-lock text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 text-xs"></i>
-              <input type="password" id="inline-auth-password" required placeholder="비밀번호 입력" class="w-full bg-slate-950 border border-slate-700 rounded-xl pl-9 pr-3 py-2.5 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition-colors">
+              <input type="text" id="inline-auth-nickname" maxlength="40" placeholder="미입력 시 Google 프로필 이름 사용" class="w-full bg-slate-950 border border-slate-700 rounded-xl pl-9 pr-3 py-2.5 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition-colors">
             </div>
           </div>
 
           <div id="inline-auth-msg-box" class="hidden p-2.5 rounded-xl text-xs font-semibold"></div>
 
-          <button type="submit" id="inline-auth-submit-btn" class="w-full py-2.5 rounded-xl text-white font-bold text-xs sm:text-sm bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 shadow-neon-cyan transition-all cursor-pointer">
-            로그인하기
+          <button type="button" id="inline-auth-google-btn" onclick="handleGoogleLogin(true)" class="w-full py-2.5 px-4 rounded-xl text-white font-bold text-xs sm:text-sm bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 shadow-neon-cyan flex items-center justify-center gap-2 transition-all cursor-pointer">
+            <i class="fa-brands fa-google"></i>
+            <span>Google 계정으로 로그인 / 회원가입</span>
           </button>
-        </form>
+        </div>
 
         <div class="mt-5 pt-4 border-t border-slate-800 flex flex-col gap-2">
-          <button type="button" onclick="quickDemoLogin('player1', 'pass1234')" class="w-full py-2 px-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
-            <i class="fa-solid fa-gamepad text-cyan-400"></i>
-            <span>데모 유저로 시작 (player1)</span>
-          </button>
           <button type="button" onclick="loginAsGuest()" class="w-full py-2 rounded-xl bg-slate-950/60 hover:bg-slate-900 text-slate-400 text-xs text-center cursor-pointer">
-            로그인 없이 게스트로 계속하기
+            로그인 없이 게스트로 계속하기 (기록 미저장)
           </button>
         </div>
       </div>
@@ -291,13 +271,21 @@
               <i class="fa-solid fa-user-astronaut text-xl"></i>
             </div>
             <div>
-              <div class="flex items-center gap-2">
+              <div class="flex flex-wrap items-center gap-2">
                 <span class="text-base font-bold text-white">
                   <strong id="lobby-greeting-nick" class="text-cyan-400">게스트</strong> 님, 환영합니다!
                 </span>
                 <span id="lobby-role-tag" class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">
                   GUEST
                 </span>
+                <button type="button" id="lobby-edit-nick-btn" onclick="toggleLobbyNickEdit(true)" class="hidden text-[11px] px-2 py-0.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer transition-colors" title="닉네임 변경">
+                  <i class="fa-solid fa-pen-to-square mr-1 text-cyan-400"></i>닉네임 변경
+                </button>
+              </div>
+              <div id="lobby-nick-edit-box" class="hidden mt-2 flex flex-wrap items-center gap-1.5">
+                <input type="text" id="lobby-nick-input" maxlength="40" placeholder="새 닉네임 (최대 40자)" class="bg-slate-950 border border-cyan-500/50 rounded-lg px-2.5 py-1 text-xs text-slate-100 focus:outline-none focus:border-cyan-400">
+                <button type="button" onclick="saveLobbyNickname()" class="px-2.5 py-1 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold cursor-pointer">저장</button>
+                <button type="button" onclick="toggleLobbyNickEdit(false)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs cursor-pointer">취소</button>
               </div>
               <div class="flex flex-wrap items-center gap-2 sm:gap-3 mt-1.5 text-xs text-slate-300">
                 <span class="flex items-center gap-1 text-sky-400 font-semibold">
@@ -900,7 +888,7 @@
        3. Modals: Auth & Help
        ========================================================================= -->
 
-  <!-- AUTH MODAL (Login / Signup) -->
+  <!-- AUTH MODAL (Firebase Cloud Login) -->
   <div id="auth-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 z-50 hidden">
     <div class="glass-panel w-full max-w-md rounded-2xl p-6 sm:p-7 shadow-2xl border border-cyan-500/40 relative animate-fade-in">
       <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white p-1 rounded-lg cursor-pointer">
@@ -909,68 +897,38 @@
 
       <div class="text-center mb-6">
         <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-cyan-500 to-purple-600 flex items-center justify-center text-white mx-auto mb-3 shadow-neon-cyan">
-          <i class="fa-solid fa-user-lock text-xl"></i>
+          <i class="fa-solid fa-cloud-arrow-up text-xl"></i>
         </div>
-        <h2 id="auth-modal-title" class="text-xl font-black text-white">미니게임 포털 로그인</h2>
-        <p class="text-xs text-slate-400 mt-1">로그인하면 게임 승수 및 최고 기록이 브라우저에 보관됩니다.</p>
+        <h2 id="auth-modal-title" class="text-xl font-black text-white">Firebase 클라우드 로그인</h2>
+        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+          Google 계정으로 로그인하면 계정과 승수·최고 기록·테마가 <strong class="text-cyan-300">Firebase 클라우드 DB</strong>에 영구 저장됩니다.
+        </p>
       </div>
 
-      <!-- Mode Toggle -->
-      <div class="grid grid-cols-2 gap-1 bg-slate-950 p-1 rounded-xl mb-4 border border-slate-800">
-        <button type="button" onclick="setAuthTab('login')" id="tab-login-btn" class="py-2 text-xs font-bold rounded-lg transition-all bg-slate-800 text-cyan-300 border border-cyan-500/30 cursor-pointer">
-          <i class="fa-solid fa-right-to-bracket mr-1"></i>로그인
-        </button>
-        <button type="button" onclick="setAuthTab('signup')" id="tab-signup-btn" class="py-2 text-xs font-bold rounded-lg transition-all text-slate-400 hover:text-slate-200 cursor-pointer">
-          <i class="fa-solid fa-user-plus mr-1"></i>회원가입
-        </button>
-      </div>
-
-      <!-- Form -->
-      <form onsubmit="handleAuthSubmit(event)" class="space-y-3.5">
+      <div class="space-y-3.5">
         <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1">아이디 (Username)</label>
-          <div class="relative">
-            <i class="fa-solid fa-user text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 text-xs"></i>
-            <input type="text" id="auth-username" required placeholder="아이디 입력" class="w-full bg-slate-950 border border-slate-700 rounded-xl pl-9 pr-3 py-2.5 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition-colors">
-          </div>
-        </div>
-
-        <div id="auth-nick-field" class="hidden">
           <label class="block text-xs font-medium text-slate-300 mb-1">
-            닉네임 <span class="text-[10px] text-cyan-400">(게임 내 표시 이름)</span>
+            닉네임 <span class="text-[10px] text-cyan-400">(선택 · 첫 로그인 시 적용)</span>
           </label>
           <div class="relative">
             <i class="fa-solid fa-signature text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 text-xs"></i>
-            <input type="text" id="auth-nickname-input" placeholder="닉네임 입력 (예: 네온마스터)" class="w-full bg-slate-950 border border-slate-700 rounded-xl pl-9 pr-3 py-2.5 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition-colors">
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1">
-            비밀번호 <span id="auth-pw-hint" class="text-[10px] text-slate-400"></span>
-          </label>
-          <div class="relative">
-            <i class="fa-solid fa-lock text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 text-xs"></i>
-            <input type="password" id="auth-password" required placeholder="비밀번호 입력" class="w-full bg-slate-950 border border-slate-700 rounded-xl pl-9 pr-3 py-2.5 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition-colors">
+            <input type="text" id="auth-nickname-input" maxlength="40" placeholder="미입력 시 Google 프로필 이름 사용" class="w-full bg-slate-950 border border-slate-700 rounded-xl pl-9 pr-3 py-2.5 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition-colors">
           </div>
         </div>
 
         <!-- Error / Success Alert -->
         <div id="auth-msg-box" class="hidden p-2.5 rounded-xl text-xs font-semibold"></div>
 
-        <button type="submit" id="auth-submit-btn" class="w-full py-2.5 rounded-xl text-white font-bold text-xs sm:text-sm bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 shadow-neon-cyan transition-all cursor-pointer">
-          로그인하기
+        <button type="button" id="auth-google-btn" onclick="handleGoogleLogin(false)" class="w-full py-2.5 px-4 rounded-xl text-white font-bold text-xs sm:text-sm bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 shadow-neon-cyan flex items-center justify-center gap-2 transition-all cursor-pointer">
+          <i class="fa-brands fa-google"></i>
+          <span>Google 계정으로 로그인 / 회원가입</span>
         </button>
-      </form>
+      </div>
 
-      <!-- Quick Action Options -->
+      <!-- Guest Option -->
       <div class="mt-4 pt-4 border-t border-slate-800 flex flex-col gap-2">
-        <button type="button" onclick="quickDemoLogin('player1', 'pass1234')" class="w-full py-2 px-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
-          <i class="fa-solid fa-gamepad text-cyan-400"></i>
-          <span>데모 유저로 시작 (player1)</span>
-        </button>
         <button type="button" onclick="loginAsGuest()" class="w-full py-2 rounded-xl bg-slate-950/60 hover:bg-slate-900 text-slate-400 text-xs cursor-pointer">
-          로그인 없이 게스트로 계속하기
+          로그인 없이 게스트로 계속하기 (기록 미저장)
         </button>
       </div>
     </div>
@@ -1210,15 +1168,8 @@
     function toggleAudioMute() { AudioEngine.toggleMute(); }
 
     /* =========================================================================
-       Section B: Authentication, Theme Preferences & LocalStorage State
+       Section B: Authentication, Theme Preferences & Firebase Firestore State
        ========================================================================= */
-    const STORAGE_KEY_USERS = 'portal_users';
-    const STORAGE_KEY_CURRENT = 'portal_current_user';
-    const LEGACY_KEY_USERS = 'users';
-    const LEGACY_KEY_CURRENT = 'currentUser';
-    const STORAGE_KEY_THEMES = 'portal_themes';
-    const STORAGE_KEY_BOMB_BEST = 'portal_bomb_best';
-
     const DEFAULT_THEMES = {
       chess: 'default',
       gomoku: 'tapgol_park',
@@ -1245,152 +1196,122 @@
       return allowed.includes(resolved) ? resolved : DEFAULT_THEMES[game];
     }
 
-    let memoryUsersFallback = null;
-    let memoryCurrentUserFallback = null;
-    let memoryThemesFallback = null;
+    let memoryThemesFallback = { ...DEFAULT_THEMES };
+    let activeFirebaseUser = null;
     let isGuest = true;
 
     function isGuestMode() {
-      return isGuest || !getCurrentUser();
+      return isGuest || !activeFirebaseUser;
     }
 
-    function createDefaultUsers() {
-      return [
-        {
-          username: 'player1',
-          password: 'pass1234',
-          nickname: '네온마스터',
-          role: 'user',
-          equipped: { ...DEFAULT_THEMES },
-          wins: { chess: 2, gomoku: 3, baduk: 1 },
-          bestBombStage: 7,
-          bestNeonDashScore: 0,
-          createdAt: new Date().toISOString()
+    function normalizeUserProfile(profile) {
+      if (!profile || !profile.uid) return null;
+      return {
+        uid: profile.uid,
+        nickname: String(profile.nickname || '네온플레이어').trim().slice(0, 40) || '네온플레이어',
+        role: 'user',
+        wins: {
+          chess: Number(profile.wins?.chess || 0),
+          gomoku: Number(profile.wins?.gomoku || 0),
+          baduk: Number(profile.wins?.baduk || 0)
+        },
+        bestBombStage: Math.max(1, Math.min(20, Number(profile.bestBombStage || 1))),
+        bestNeonDashScore: Math.max(0, Number(profile.bestNeonDashScore || 0)),
+        equipped: {
+          chess: normalizeThemeId('chess', profile.equipped?.chess || DEFAULT_THEMES.chess),
+          gomoku: normalizeThemeId('gomoku', profile.equipped?.gomoku || DEFAULT_THEMES.gomoku),
+          baduk: normalizeThemeId('baduk', profile.equipped?.baduk || DEFAULT_THEMES.baduk),
+          bomb: normalizeThemeId('bomb', profile.equipped?.bomb || DEFAULT_THEMES.bomb)
         }
-      ];
+      };
     }
 
-    function safeReadUsersFromKey(key) {
-      try {
-        const raw = localStorage.getItem(key);
-        if (!raw) return null;
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) ? parsed.filter(u => u && typeof u.username === 'string') : null;
-      } catch (e) {
-        return null;
+    window.__onFirebaseUserChanged = function (profile) {
+      const prevUid = activeFirebaseUser ? activeFirebaseUser.uid : null;
+      const normalized = normalizeUserProfile(profile);
+      const nextUid = normalized ? normalized.uid : null;
+
+      activeFirebaseUser = normalized;
+      isGuest = !activeFirebaseUser;
+      if (activeFirebaseUser) {
+        memoryThemesFallback = { ...activeFirebaseUser.equipped };
       }
-    }
+
+      if (prevUid !== nextUid) {
+        resetSessionGameStates();
+      }
+      refreshGlobalUI();
+      if (typeof applyThemeToActiveGame === 'function') {
+        applyThemeToActiveGame();
+      }
+    };
 
     function initStorage() {
-      const storedPortalUsers = safeReadUsersFromKey(STORAGE_KEY_USERS);
-
-      if (Array.isArray(storedPortalUsers)) {
-        memoryUsersFallback = storedPortalUsers;
-      } else if (Array.isArray(memoryUsersFallback) && memoryUsersFallback.length > 0) {
-        // Never overwrite in-memory accounts if localStorage was temporarily empty/unavailable
-        saveAllUsers(memoryUsersFallback);
+      const cached = window.FirebasePortal?.getCachedProfile?.();
+      if (cached) {
+        activeFirebaseUser = normalizeUserProfile(cached);
+        isGuest = !activeFirebaseUser;
+        if (activeFirebaseUser) {
+          memoryThemesFallback = { ...activeFirebaseUser.equipped };
+        }
       } else {
-        const legacyUsers = safeReadUsersFromKey(LEGACY_KEY_USERS);
-        const seed = createDefaultUsers();
-        const merged = Array.isArray(legacyUsers) ? [...legacyUsers] : [];
-        seed.forEach(defUser => {
-          const exists = merged.some(u => String(u.username || '').trim().toLowerCase() === defUser.username.toLowerCase());
-          if (!exists) merged.push(defUser);
-        });
-        saveAllUsers(merged);
-      }
-
-      try {
-        if (!localStorage.getItem(STORAGE_KEY_CURRENT)) {
-          const legacyCurrent = localStorage.getItem(LEGACY_KEY_CURRENT);
-          if (legacyCurrent) {
-            localStorage.setItem(STORAGE_KEY_CURRENT, legacyCurrent);
-          }
-        }
-      } catch (e) {}
-
-      try {
-        const rawThemes = localStorage.getItem(STORAGE_KEY_THEMES);
-        if (!rawThemes) {
-          localStorage.setItem(STORAGE_KEY_THEMES, JSON.stringify(DEFAULT_THEMES));
-        }
-      } catch (e) {}
-
-      isGuest = !getCurrentUser();
-    }
-
-    function getAllUsers() {
-      const stored = safeReadUsersFromKey(STORAGE_KEY_USERS);
-      if (Array.isArray(stored)) {
-        memoryUsersFallback = stored;
-        return [...stored];
-      }
-      if (Array.isArray(memoryUsersFallback)) {
-        return [...memoryUsersFallback];
-      }
-      return [];
-    }
-
-    function saveAllUsers(users) {
-      memoryUsersFallback = Array.isArray(users) ? users.map(u => ({ ...u })) : [];
-      try {
-        localStorage.setItem(STORAGE_KEY_USERS, JSON.stringify(memoryUsersFallback));
-        return true;
-      } catch (e) {
-        return false;
+        activeFirebaseUser = null;
+        isGuest = true;
       }
     }
 
     function getCurrentUser() {
-      let uname = memoryCurrentUserFallback;
-      try {
-        const fromStorage = localStorage.getItem(STORAGE_KEY_CURRENT);
-        uname = fromStorage !== null ? fromStorage : memoryCurrentUserFallback;
-      } catch (e) {}
-      if (!uname) return null;
-      const normalizedUname = String(uname).trim().toLowerCase();
-      if (!normalizedUname) return null;
-      const users = getAllUsers();
-      return users.find(u => String(u.username || '').trim().toLowerCase() === normalizedUname) || null;
-    }
-
-    function setCurrentUser(user) {
-      isGuest = !user;
-      const uname = user ? String(user.username || '').trim() : null;
-      memoryCurrentUserFallback = uname || null;
-      try {
-        if (uname) {
-          localStorage.setItem(STORAGE_KEY_CURRENT, uname);
-        } else {
-          localStorage.removeItem(STORAGE_KEY_CURRENT);
-          localStorage.removeItem(LEGACY_KEY_CURRENT);
-        }
-      } catch (e) {}
-      refreshGlobalUI();
+      return isGuest ? null : activeFirebaseUser;
     }
 
     function updateUserProfile(updaterFn) {
-      if (isGuestMode()) return null;
-      const current = getCurrentUser();
-      if (!current) return null;
-      const targetName = String(current.username || '').trim().toLowerCase();
-      const users = getAllUsers();
-      const idx = users.findIndex(u => String(u.username || '').trim().toLowerCase() === targetName);
-      if (idx === -1) return null;
-      updaterFn(users[idx]);
-      saveAllUsers(users);
+      if (isGuestMode() || !activeFirebaseUser) return null;
+
+      const prev = {
+        nickname: activeFirebaseUser.nickname,
+        bestBombStage: activeFirebaseUser.bestBombStage,
+        bestNeonDashScore: activeFirebaseUser.bestNeonDashScore,
+        wins: { ...(activeFirebaseUser.wins || { chess: 0, gomoku: 0, baduk: 0 }) },
+        equipped: { ...DEFAULT_THEMES, ...(activeFirebaseUser.equipped || {}) }
+      };
+
+      updaterFn(activeFirebaseUser);
       refreshGlobalUI();
-      return users[idx];
+
+      if (window.FirebasePortal) {
+        const uid = activeFirebaseUser.uid;
+        if (activeFirebaseUser.nickname !== prev.nickname) {
+          window.FirebasePortal.saveFieldPatch(uid, 'nickname', activeFirebaseUser.nickname).catch(err => {
+            console.error('Failed to save nickname to Firestore:', err);
+          });
+        }
+        if (JSON.stringify(activeFirebaseUser.equipped) !== JSON.stringify(prev.equipped)) {
+          window.FirebasePortal.saveFieldPatch(uid, 'equipped', activeFirebaseUser.equipped).catch(err => {
+            console.error('Failed to save equipped themes to Firestore:', err);
+          });
+        }
+        if (JSON.stringify(activeFirebaseUser.wins) !== JSON.stringify(prev.wins)) {
+          window.FirebasePortal.saveFieldPatch(uid, 'wins', activeFirebaseUser.wins).catch(err => {
+            console.error('Failed to save wins to Firestore:', err);
+          });
+        }
+        if (activeFirebaseUser.bestBombStage !== prev.bestBombStage) {
+          window.FirebasePortal.saveFieldPatch(uid, 'bestBombStage', activeFirebaseUser.bestBombStage).catch(err => {
+            console.error('Failed to save bestBombStage to Firestore:', err);
+          });
+        }
+        if (activeFirebaseUser.bestNeonDashScore !== prev.bestNeonDashScore) {
+          window.FirebasePortal.saveFieldPatch(uid, 'bestNeonDashScore', activeFirebaseUser.bestNeonDashScore).catch(err => {
+            console.error('Failed to save bestNeonDashScore to Firestore:', err);
+          });
+        }
+      }
+
+      return activeFirebaseUser;
     }
 
     function getEquippedThemes() {
-      let stored = {};
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY_THEMES);
-        stored = raw ? JSON.parse(raw) : (memoryThemesFallback || {});
-      } catch (e) {
-        stored = memoryThemesFallback || {};
-      }
+      const stored = memoryThemesFallback || {};
       const user = getCurrentUser();
       const userEq = user?.equipped || {};
       return {
@@ -1400,6 +1321,7 @@
         bomb: normalizeThemeId('bomb', userEq.bomb || stored.bomb || DEFAULT_THEMES.bomb)
       };
     }
+    window.getEquippedThemes = getEquippedThemes;
 
     function getEquippedTheme(game) {
       return getEquippedThemes()[game] || DEFAULT_THEMES[game] || 'default';
@@ -1409,9 +1331,6 @@
       const normalized = normalizeThemeId(game, themeId);
       const nextThemes = { ...getEquippedThemes(), [game]: normalized };
       memoryThemesFallback = nextThemes;
-      try {
-        localStorage.setItem(STORAGE_KEY_THEMES, JSON.stringify(nextThemes));
-      } catch (e) {}
 
       if (getCurrentUser()) {
         updateUserProfile(u => {
@@ -1621,8 +1540,13 @@
       const lobbyNd = document.getElementById('lobby-neondash-best');
       const cardNd = document.getElementById('card-neondash-best');
 
+      const lobbyEditNickBtn = document.getElementById('lobby-edit-nick-btn');
+      const lobbyNickEditBox = document.getElementById('lobby-nick-edit-box');
+
       if (navGuestTag) navGuestTag.classList.toggle('hidden', !guest);
       if (lobbyGuestNotice) lobbyGuestNotice.classList.toggle('hidden', !guest);
+      if (lobbyEditNickBtn) lobbyEditNickBtn.classList.toggle('hidden', guest);
+      if (guest && lobbyNickEditBox) lobbyNickEditBox.classList.add('hidden');
       document.querySelectorAll('.guest-mode-notice').forEach(el => {
         el.classList.toggle('hidden', !guest);
       });
@@ -1632,7 +1556,7 @@
         if (lobbyBomb) lobbyBomb.textContent = `${bestBombStage}단계`;
         if (bombBestDisplay) bombBestDisplay.innerHTML = `최고 기록: STAGE <span id="bomb-best-txt">${bestBombStage}</span>`;
 
-        if (navNick) navNick.textContent = user.nickname || user.username;
+        if (navNick) navNick.textContent = user.nickname || '플레이어';
         if (navAuthBtn) {
           navAuthBtn.innerHTML = '<i class="fa-solid fa-right-from-bracket mr-1 text-red-400"></i>로그아웃';
           navAuthBtn.onclick = handleLogout;
@@ -1640,7 +1564,7 @@
 
         if (lobbyNick) lobbyNick.textContent = user.nickname;
         if (lobbyRole) {
-          lobbyRole.textContent = 'MEMBER';
+          lobbyRole.textContent = 'FIREBASE';
           lobbyRole.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded bg-cyan-950 border border-cyan-500/40 text-cyan-300';
         }
         if (lobbyWChess) lobbyWChess.textContent = user.wins?.chess || 0;
@@ -1746,16 +1670,12 @@
     }
 
     /* =========================================================================
-       Section D: Authentication Modal & Strict Validation
+       Section D: Firebase Authentication Modal & Profile Nickname Editor
        ========================================================================= */
-    let authTabMode = 'login'; // 'login' | 'signup'
-
     function openAuthModal() {
+      clearAuthMessages();
       const modal = document.getElementById('auth-modal');
       if (modal) modal.classList.remove('hidden');
-      const pwInput = document.getElementById('auth-password');
-      if (pwInput) pwInput.value = '';
-      switchAuthTab('login');
     }
 
     function closeAuthModal() {
@@ -1771,180 +1691,6 @@
           el.classList.add('hidden');
         }
       });
-    }
-
-    function switchAuthTab(mode) {
-      authTabMode = mode === 'signup' ? 'signup' : 'login';
-      // 1. Modal tab elements
-      const tabLoginBtn = document.getElementById('tab-login-btn');
-      const tabSignupBtn = document.getElementById('tab-signup-btn');
-      const nickField = document.getElementById('auth-nick-field');
-      const title = document.getElementById('auth-modal-title');
-      const submitBtn = document.getElementById('auth-submit-btn');
-
-      // 2. Inline view-auth elements
-      const tabLogin = document.getElementById('tab-login');
-      const tabSignup = document.getElementById('tab-signup');
-      const inlineNickField = document.getElementById('inline-auth-nick-field');
-      const inlineSubmit = document.getElementById('inline-auth-submit-btn');
-      const inlineHint = document.getElementById('inline-auth-pw-hint');
-
-      clearAuthMessages();
-
-      if (authTabMode === 'login') {
-        if (tabLoginBtn) tabLoginBtn.className = 'py-2 text-xs font-bold rounded-lg transition-all bg-slate-800 text-cyan-300 border border-cyan-500/30';
-        if (tabSignupBtn) tabSignupBtn.className = 'py-2 text-xs font-bold rounded-lg transition-all text-slate-400 hover:text-slate-200';
-        if (nickField) nickField.classList.add('hidden');
-        if (title) title.textContent = '미니게임 포털 로그인';
-        if (submitBtn) {
-          submitBtn.textContent = '로그인하기';
-          submitBtn.className = 'w-full py-2.5 rounded-xl text-white font-bold text-xs sm:text-sm bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 shadow-neon-cyan transition-all cursor-pointer';
-        }
-
-        if (tabLogin) tabLogin.className = 'flex-1 py-3 text-center font-bold text-cyan-400 border-b-2 border-cyan-400 transition-all cursor-pointer';
-        if (tabSignup) tabSignup.className = 'flex-1 py-3 text-center font-semibold text-slate-400 hover:text-slate-200 transition-all cursor-pointer';
-        if (inlineNickField) inlineNickField.classList.add('hidden');
-        if (inlineSubmit) inlineSubmit.textContent = '로그인하기';
-        if (inlineHint) inlineHint.textContent = '';
-      } else {
-        if (tabSignupBtn) tabSignupBtn.className = 'py-2 text-xs font-bold rounded-lg transition-all bg-slate-800 text-purple-300 border border-purple-500/30';
-        if (tabLoginBtn) tabLoginBtn.className = 'py-2 text-xs font-bold rounded-lg transition-all text-slate-400 hover:text-slate-200';
-        if (nickField) nickField.classList.remove('hidden');
-        if (title) title.textContent = '신규 회원가입';
-        if (submitBtn) {
-          submitBtn.textContent = '회원가입 완료 및 시작';
-          submitBtn.className = 'w-full py-2.5 rounded-xl text-white font-bold text-xs sm:text-sm bg-gradient-to-r from-purple-500 to-pink-600 hover:from-purple-400 hover:to-pink-500 shadow-neon-purple transition-all cursor-pointer';
-        }
-
-        if (tabLogin) tabLogin.className = 'flex-1 py-3 text-center font-semibold text-slate-400 hover:text-slate-200 transition-all cursor-pointer';
-        if (tabSignup) tabSignup.className = 'flex-1 py-3 text-center font-bold text-cyan-400 border-b-2 border-cyan-400 transition-all cursor-pointer';
-        if (inlineNickField) inlineNickField.classList.remove('hidden');
-        if (inlineSubmit) inlineSubmit.textContent = '회원가입 완료 및 시작';
-        if (inlineHint) inlineHint.textContent = '';
-      }
-    }
-    window.switchAuthTab = switchAuthTab;
-    window.setAuthTab = switchAuthTab;
-
-    function handleAuthSubmit(e) {
-      if (e) e.preventDefault();
-      const uname = String(document.getElementById('auth-username')?.value || '').trim();
-      const pw = String(document.getElementById('auth-password')?.value || '').trim();
-      const nick = String(document.getElementById('auth-nickname-input')?.value || '').trim();
-      processAuth(uname, pw, nick, false);
-    }
-
-    function handleInlineAuthSubmit(e) {
-      if (e) e.preventDefault();
-      const uname = String(document.getElementById('inline-auth-username')?.value || '').trim();
-      const pw = String(document.getElementById('inline-auth-password')?.value || '').trim();
-      const nick = String(document.getElementById('inline-auth-nickname')?.value || '').trim();
-      processAuth(uname, pw, nick, true);
-    }
-
-    function processAuth(rawUname, rawPw, rawNick, isInline) {
-      initStorage();
-      clearAuthMessages();
-
-      const uname = String(rawUname || '').trim();
-      const pw = String(rawPw || '').trim();
-      const nick = String(rawNick || '').trim();
-      const users = getAllUsers();
-      const nickFieldEl = document.getElementById(isInline ? 'inline-auth-nick-field' : 'auth-nick-field');
-      const isSignup = authTabMode === 'signup' || (nickFieldEl && !nickFieldEl.classList.contains('hidden'));
-      const reportError = (msg) => {
-        if (isInline) showInlineAuthError(msg);
-        else showAuthError(msg);
-      };
-
-      if (!isSignup) {
-        if (!uname) {
-          reportError('아이디를 입력해 주세요.');
-          return;
-        }
-        if (!pw) {
-          reportError('비밀번호를 입력해 주세요.');
-          return;
-        }
-
-        const normalizedUname = uname.toLowerCase();
-        const found = users.find(u =>
-          String(u.username || '').trim().toLowerCase() === normalizedUname &&
-          String(u.password ?? '').trim() === pw
-        );
-        if (!found) {
-          const userExists = users.some(u => String(u.username || '').trim().toLowerCase() === normalizedUname);
-          reportError(
-            userExists
-              ? '비밀번호가 일치하지 않습니다.'
-              : '일치하는 계정이 없습니다. 아이디를 확인하거나 회원가입을 진행해 주세요.'
-          );
-          return;
-        }
-
-        setCurrentUser(found);
-        resetSessionGameStates();
-        refreshGlobalUI();
-        ['auth-password', 'inline-auth-password'].forEach(id => {
-          const el = document.getElementById(id);
-          if (el) el.value = '';
-        });
-        try { AudioEngine.click(); } catch (e) {}
-        closeAuthModal();
-        returnToPortal();
-        showToast(`${found.nickname || found.username} 님, 로그인되었습니다!`, 'info');
-      } else {
-        if (!uname) {
-          reportError('아이디를 입력해 주세요.');
-          return;
-        }
-        if (!nick) {
-          reportError('닉네임을 입력해 주세요.');
-          return;
-        }
-        if (!pw) {
-          reportError('비밀번호를 입력해 주세요.');
-          return;
-        }
-
-        const normalizedUname = uname.toLowerCase();
-        if (users.some(u => String(u.username || '').trim().toLowerCase() === normalizedUname)) {
-          reportError('이미 존재하는 아이디입니다.');
-          return;
-        }
-
-        const newUser = {
-          username: uname,
-          password: pw,
-          nickname: nick,
-          role: 'user',
-          equipped: getEquippedThemes(),
-          wins: { chess: 0, gomoku: 0, baduk: 0 },
-          bestBombStage: 1,
-          bestNeonDashScore: 0,
-          createdAt: new Date().toISOString()
-        };
-
-        const nextUsers = [...users, newUser];
-        saveAllUsers(nextUsers);
-        setCurrentUser(newUser);
-        resetSessionGameStates();
-        refreshGlobalUI();
-        ['auth-password', 'inline-auth-password'].forEach(id => {
-          const el = document.getElementById(id);
-          if (el) el.value = '';
-        });
-
-        closeAuthModal();
-        returnToPortal();
-        try {
-          AudioEngine.fanfare();
-          if (typeof window.confetti === 'function') {
-            window.confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 } });
-          }
-        } catch (err) {}
-        showToast(`🎉 ${nick}님 회원가입이 완료되었습니다!`, 'win');
-      }
     }
 
     function showAuthError(msg) {
@@ -1965,27 +1711,96 @@
       try { AudioEngine.gameover(); } catch (e) {}
     }
 
-    function quickDemoLogin(username, password) {
-      initStorage();
-      const target = String(username || '').trim().toLowerCase();
-      const users = getAllUsers();
-      const user = users.find(u => String(u.username || '').trim().toLowerCase() === target);
-      if (user) {
-        setCurrentUser(user);
+    async function handleGoogleLogin(isInline) {
+      clearAuthMessages();
+      const reportError = (msg) => {
+        if (isInline) showInlineAuthError(msg);
+        else showAuthError(msg);
+      };
+
+      if (!window.FirebasePortal) {
+        reportError('Firebase 연결 모듈을 불러오는 중입니다. 잠시 후 다시 시도해 주세요.');
+        return;
+      }
+
+      const nickEl = document.getElementById(isInline ? 'inline-auth-nickname' : 'auth-nickname-input');
+      const btnEl = document.getElementById(isInline ? 'inline-auth-google-btn' : 'auth-google-btn');
+      const preferredNick = String(nickEl?.value || '').trim();
+      const origHtml = btnEl ? btnEl.innerHTML : '';
+
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Google 로그인 진행 중...</span>';
+      }
+
+      try {
+        const res = await window.FirebasePortal.loginWithGoogle(preferredNick);
+        if (!res || !res.ok || !res.profile) {
+          reportError(res?.message || 'Google 로그인에 실패했습니다.');
+          return;
+        }
+        activeFirebaseUser = normalizeUserProfile(res.profile);
+        isGuest = !activeFirebaseUser;
+        if (activeFirebaseUser) {
+          memoryThemesFallback = { ...activeFirebaseUser.equipped };
+        }
         resetSessionGameStates();
         refreshGlobalUI();
+        applyThemeToActiveGame();
         closeAuthModal();
         returnToPortal();
-        try { AudioEngine.click(); } catch (e) {}
-        showToast(`${user.nickname} 님으로 로그인되었습니다.`, 'info');
-      } else {
-        showToast('데모 계정을 찾을 수 없습니다.', 'info');
+        try {
+          AudioEngine.fanfare();
+        } catch (e) {}
+        showToast(`${activeFirebaseUser?.nickname || '플레이어'} 님, Firebase 클라우드 계정으로 로그인되었습니다!`, 'win');
+      } finally {
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.innerHTML = origHtml;
+        }
       }
     }
 
-    function loginAsGuest() {
+    function toggleLobbyNickEdit(show) {
+      if (isGuestMode()) return;
+      const box = document.getElementById('lobby-nick-edit-box');
+      const input = document.getElementById('lobby-nick-input');
+      if (!box) return;
+      if (show) {
+        if (input) {
+          input.value = getCurrentUser()?.nickname || '';
+          setTimeout(() => input.focus(), 20);
+        }
+        box.classList.remove('hidden');
+      } else {
+        box.classList.add('hidden');
+      }
+    }
+
+    function saveLobbyNickname() {
+      if (isGuestMode()) return;
+      const input = document.getElementById('lobby-nick-input');
+      const nextNick = String(input?.value || '').trim().slice(0, 40);
+      if (!nextNick) {
+        showToast('닉네임을 1자 이상 입력해 주세요.', 'info');
+        return;
+      }
+      updateUserProfile(u => {
+        u.nickname = nextNick;
+      });
+      toggleLobbyNickEdit(false);
+      AudioEngine.click();
+      showToast(`닉네임이 "${nextNick}"(으)로 저장되었습니다!`, 'info');
+    }
+
+    async function loginAsGuest() {
+      if (window.FirebasePortal && activeFirebaseUser) {
+        try {
+          await window.FirebasePortal.logout();
+        } catch (e) {}
+      }
       isGuest = true;
-      setCurrentUser(null);
+      activeFirebaseUser = null;
       resetSessionGameStates();
       refreshGlobalUI();
       closeAuthModal();
@@ -1993,9 +1808,14 @@
       showToast('게스트 모드로 진행합니다. (기록 미저장)', 'info');
     }
 
-    function handleLogout() {
+    async function handleLogout() {
+      if (window.FirebasePortal) {
+        try {
+          await window.FirebasePortal.logout();
+        } catch (e) {}
+      }
       isGuest = true;
-      setCurrentUser(null);
+      activeFirebaseUser = null;
       resetSessionGameStates();
       refreshGlobalUI();
       AudioEngine.click();
@@ -2005,9 +1825,9 @@
 
     window.openAuthModal = openAuthModal;
     window.closeAuthModal = closeAuthModal;
-    window.handleAuthSubmit = handleAuthSubmit;
-    window.handleInlineAuthSubmit = handleInlineAuthSubmit;
-    window.quickDemoLogin = quickDemoLogin;
+    window.handleGoogleLogin = handleGoogleLogin;
+    window.toggleLobbyNickEdit = toggleLobbyNickEdit;
+    window.saveLobbyNickname = saveLobbyNickname;
     window.loginAsGuest = loginAsGuest;
     window.handleLogout = handleLogout;
 
@@ -2088,7 +1908,7 @@
           <p>• <strong>🌳 탑골공원 대국 (오목 &amp; 바둑 기본)</strong>: 빛바랜 나무판, 김이 오르는 자판기 믹스커피 종이컵, 요구르트 병, 부채와 함께 박 노인 할아버지 NPC의 실시간 훈수 및 표정 연출을 즐길 수 있습니다.</p>
           <p>• <strong>💣 폭탄 피하기 (20단계)</strong>: WASD / 방향키로 기체를 조종하며 낙하 경고 라인과 폭탄을 피해 아슬아슬 회피와 쉴드 액션을 즐기세요.</p>
           <p>• <strong>⚡ NEON DASH</strong>: Space/↑/클릭으로 1·2단 점프, ↓/S로 슬라이딩 &amp; 급강하! 에너지 코인을 모아 5초 무적 피버 모드를 발동하세요.</p>
-          <p>• <strong>기록 저장</strong>: 로그인한 계정의 전적과 최고 기록은 계정별로 <code>portal_users</code>에 저장되며, <strong>게스트 모드에서는 기록이 저장되지 않습니다</strong>.</p>
+          <p>• <strong>기록 저장</strong>: Google 계정으로 로그인하면 계정 정보·전적·최고 기록·테마가 <strong>Firebase 클라우드 DB(Firestore)</strong>에 영구 저장되며, <strong>게스트 모드에서는 기록이 저장되지 않습니다</strong>.</p>
         `
       }
     };
@@ -8913,5 +8733,6 @@
       applyThemeToActiveGame();
     });
   </script>
+  <script type="module" src="/src/firebasePortal.ts"></script>
 </body>
 </html>

@@ -1,0 +1,134 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerified() && request.auth.uid == userId;
+    }
+
+    function isValidEquippedThemes(eq) {
+      return eq is map
+        && eq.keys().hasAll(['chess', 'gomoku', 'baduk', 'bomb'])
+        && eq.keys().hasOnly(['chess', 'gomoku', 'baduk', 'bomb'])
+        && eq.chess is string && eq.chess.size() <= 32 && eq.chess in ['default', 'medieval_castle']
+        && eq.gomoku is string && eq.gomoku.size() <= 32 && eq.gomoku in ['tapgol_park', 'bamboo_forest', 'default']
+        && eq.baduk is string && eq.baduk.size() <= 32 && eq.baduk in ['tapgol_park', 'sky_temple', 'default']
+        && eq.bomb is string && eq.bomb.size() <= 32 && eq.bomb in ['cyber_space', 'default'];
+    }
+
+    function isValidWinsMap(w) {
+      return w is map
+        && w.keys().hasAll(['chess', 'gomoku', 'baduk'])
+        && w.keys().hasOnly(['chess', 'gomoku', 'baduk'])
+        && w.chess is int && w.chess >= 0 && w.chess <= 1000000
+        && w.gomoku is int && w.gomoku >= 0 && w.gomoku <= 1000000
+        && w.baduk is int && w.baduk >= 0 && w.baduk <= 1000000;
+    }
+
+    function isValidUserProfile(data) {
+      return data is map
+        && data.keys().hasAll([
+          'uid',
+          'nickname',
+          'role',
+          'wins',
+          'bestBombStage',
+          'bestNeonDashScore',
+          'equipped',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid',
+          'nickname',
+          'role',
+          'wins',
+          'bestBombStage',
+          'bestNeonDashScore',
+          'equipped',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && data.nickname is string && data.nickname.size() >= 1 && data.nickname.size() <= 40
+        && data.role is string && data.role.size() <= 16 && data.role == 'user'
+        && isValidWinsMap(data.wins)
+        && data.bestBombStage is int && data.bestBombStage >= 1 && data.bestBombStage <= 20
+        && data.bestNeonDashScore is int && data.bestNeonDashScore >= 0 && data.bestNeonDashScore <= 100000000
+        && isValidEquippedThemes(data.equipped)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == userId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && incoming().wins.chess == 0
+        && incoming().wins.gomoku == 0
+        && incoming().wins.baduk == 0
+        && incoming().bestBombStage == 1
+        && incoming().bestNeonDashScore == 0;
+
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().role == existing().role
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['nickname', 'updatedAt'])
+          || incoming().diff(existing()).affectedKeys().hasOnly(['equipped', 'updatedAt'])
+          || (
+            incoming().diff(existing()).affectedKeys().hasOnly(['wins', 'updatedAt'])
+            && incoming().wins.chess >= existing().wins.chess
+            && incoming().wins.gomoku >= existing().wins.gomoku
+            && incoming().wins.baduk >= existing().wins.baduk
+          )
+          || (
+            incoming().diff(existing()).affectedKeys().hasOnly(['bestBombStage', 'updatedAt'])
+            && incoming().bestBombStage >= existing().bestBombStage
+          )
+          || (
+            incoming().diff(existing()).affectedKeys().hasOnly(['bestNeonDashScore', 'updatedAt'])
+            && incoming().bestNeonDashScore >= existing().bestNeonDashScore
+          )
+        );
+
+      allow delete: if false;
+    }
+  }
+}
