@@ -224,6 +224,46 @@
       border-color: #F472B6;
       box-shadow: 0 4px 12px -4px rgba(244, 114, 182, 0.35);
     }
+    @media (max-width: 767px) {
+      #gomoku-3d-wrap:not(.hidden),
+      #baduk-3d-wrap:not(.hidden) {
+        display: flex;
+        flex-direction: column;
+      }
+      #gomoku-3d-container,
+      #baduk-3d-container {
+        flex: 1 1 0%;
+        min-height: 0;
+        height: auto;
+      }
+      #view-gomoku .tapgol-cam-toolbar,
+      #view-baduk .tapgol-cam-toolbar {
+        position: static;
+        inset: auto;
+        transform: none;
+        width: 100%;
+        border-radius: 0;
+        border-width: 1px 0 0 0;
+        padding: 5px 6px;
+        gap: 4px;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        box-shadow: none;
+      }
+      #view-gomoku .tapgol-cam-btn,
+      #view-baduk .tapgol-cam-btn {
+        flex: 1 1 auto;
+        padding: 4px clamp(4px, 1.5vw, 8px);
+        font-size: clamp(10px, 2.8vw, 11.5px);
+        line-height: 1.25;
+        white-space: nowrap;
+        text-align: center;
+      }
+      #view-gomoku .tapgol-cam-btn i,
+      #view-baduk .tapgol-cam-btn i {
+        font-size: 9px;
+      }
+    }
   </style>
 </head>
 <body class="flex flex-col min-h-screen">
@@ -611,11 +651,11 @@
         <div id="gomoku-3d-wrap" class="hidden relative w-[min(94vw,860px)] h-[54vh] sm:h-[60vh] min-h-[390px] rounded-2xl overflow-hidden bg-stone-900 tapgol-table-shadow">
           <div id="gomoku-3d-container" class="w-full h-full cursor-pointer"></div>
           <span class="pointer-events-none absolute top-2.5 right-2.5 z-10 px-2.5 py-0.5 rounded-full bg-white/90 border border-amber-300 text-[10px] text-amber-900">AI로 만든 이미지</span>
-          <div class="absolute bottom-3 left-1/2 -translate-x-1/2 px-3.5 py-2 rounded-full flex flex-wrap items-center justify-center gap-1.5 z-10 bg-white/95 border-2 border-amber-200 shadow-pastel">
-            <button type="button" onclick="nudgeTapgolLook('gomoku', 0.58, 0.12)" class="px-3 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs transition-colors cursor-pointer"><i class="fa-solid fa-chevron-left mr-1"></i>왼쪽</button>
-            <button type="button" onclick="setTapgolCameraPreset('gomoku', 'front')" class="px-3 py-1 rounded-full bg-amber-400 hover:bg-amber-500 text-white text-xs transition-colors cursor-pointer"><i class="fa-solid fa-chess-board mr-1"></i>오목판 보기</button>
-            <button type="button" onclick="setTapgolCameraPreset('gomoku', 'top')" class="px-3 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs transition-colors cursor-pointer"><i class="fa-solid fa-eye mr-1"></i>위에서 보기</button>
-            <button type="button" onclick="nudgeTapgolLook('gomoku', -0.58, 0.12)" class="px-3 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs transition-colors cursor-pointer">오른쪽<i class="fa-solid fa-chevron-right ml-1"></i></button>
+          <div class="tapgol-cam-toolbar absolute bottom-3 left-1/2 -translate-x-1/2 px-3.5 py-2 rounded-full flex flex-wrap items-center justify-center gap-1.5 z-10 bg-white/95 border-2 border-amber-200 shadow-pastel">
+            <button type="button" onclick="nudgeTapgolLook('gomoku', 0.58, 0.12)" class="tapgol-cam-btn px-3 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs transition-colors cursor-pointer"><i class="fa-solid fa-chevron-left mr-1"></i>왼쪽</button>
+            <button type="button" onclick="setTapgolCameraPreset('gomoku', 'front')" class="tapgol-cam-btn px-3 py-1 rounded-full bg-amber-400 hover:bg-amber-500 text-white text-xs transition-colors cursor-pointer"><i class="fa-solid fa-chess-board mr-1"></i>오목판 보기</button>
+            <button type="button" onclick="setTapgolCameraPreset('gomoku', 'top')" class="tapgol-cam-btn px-3 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs transition-colors cursor-pointer"><i class="fa-solid fa-eye mr-1"></i>위에서 보기</button>
+            <button type="button" onclick="nudgeTapgolLook('gomoku', -0.58, 0.12)" class="tapgol-cam-btn px-3 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs transition-colors cursor-pointer">오른쪽<i class="fa-solid fa-chevron-right ml-1"></i></button>
           </div>
         </div>
       </div>
@@ -700,11 +740,11 @@
         <div id="baduk-3d-wrap" class="hidden relative w-[min(94vw,860px)] h-[52vh] sm:h-[58vh] min-h-[380px] rounded-2xl overflow-hidden bg-stone-900 tapgol-table-shadow">
           <div id="baduk-3d-container" class="w-full h-full cursor-pointer"></div>
           <span class="pointer-events-none absolute top-2.5 right-2.5 z-10 px-2.5 py-0.5 rounded-full bg-white/90 border border-amber-300 text-[10px] text-amber-900">AI로 만든 이미지</span>
-          <div class="absolute bottom-3 left-1/2 -translate-x-1/2 px-3.5 py-2 rounded-full flex flex-wrap items-center justify-center gap-1.5 z-10 bg-white/95 border-2 border-amber-200 shadow-pastel">
-            <button type="button" onclick="nudgeTapgolLook('baduk', 0.58, 0.12)" class="px-3 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs transition-colors cursor-pointer"><i class="fa-solid fa-chevron-left mr-1"></i>왼쪽</button>
-            <button type="button" onclick="setTapgolCameraPreset('baduk', 'front')" class="px-3 py-1 rounded-full bg-amber-400 hover:bg-amber-500 text-white text-xs transition-colors cursor-pointer"><i class="fa-solid fa-chess-board mr-1"></i>바둑판 보기</button>
-            <button type="button" onclick="setTapgolCameraPreset('baduk', 'top')" class="px-3 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs transition-colors cursor-pointer"><i class="fa-solid fa-eye mr-1"></i>위에서 보기</button>
-            <button type="button" onclick="nudgeTapgolLook('baduk', -0.58, 0.12)" class="px-3 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs transition-colors cursor-pointer">오른쪽<i class="fa-solid fa-chevron-right ml-1"></i></button>
+          <div class="tapgol-cam-toolbar absolute bottom-3 left-1/2 -translate-x-1/2 px-3.5 py-2 rounded-full flex flex-wrap items-center justify-center gap-1.5 z-10 bg-white/95 border-2 border-amber-200 shadow-pastel">
+            <button type="button" onclick="nudgeTapgolLook('baduk', 0.58, 0.12)" class="tapgol-cam-btn px-3 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs transition-colors cursor-pointer"><i class="fa-solid fa-chevron-left mr-1"></i>왼쪽</button>
+            <button type="button" onclick="setTapgolCameraPreset('baduk', 'front')" class="tapgol-cam-btn px-3 py-1 rounded-full bg-amber-400 hover:bg-amber-500 text-white text-xs transition-colors cursor-pointer"><i class="fa-solid fa-chess-board mr-1"></i>바둑판 보기</button>
+            <button type="button" onclick="setTapgolCameraPreset('baduk', 'top')" class="tapgol-cam-btn px-3 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs transition-colors cursor-pointer"><i class="fa-solid fa-eye mr-1"></i>위에서 보기</button>
+            <button type="button" onclick="nudgeTapgolLook('baduk', -0.58, 0.12)" class="tapgol-cam-btn px-3 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs transition-colors cursor-pointer">오른쪽<i class="fa-solid fa-chevron-right ml-1"></i></button>
           </div>
         </div>
       </div>
@@ -758,12 +798,12 @@
       <!-- Mobile Touch Controls (Left / Right) -->
       <div id="bomb-mobile-controls" class="bomb-touch-controls w-full max-w-[min(92vw,30rem)] items-center justify-between gap-3 sm:gap-4 mt-3 px-1" role="group" aria-label="모바일 좌우 이동 버튼">
         <button id="btn-bomb-left" type="button" aria-label="왼쪽으로 이동" class="bomb-touch-btn flex-1 py-2.5 px-4 rounded-2xl bg-white/95 border-2 border-sky-200 text-[#443360] shadow-pastel-sm flex items-center justify-center gap-2 font-bold cursor-pointer">
-          <i class="fa-solid fa-chevron-left text-sky-500"></i>
+          <span aria-hidden="true" class="text-sky-500">◀</span>
           <span>왼쪽</span>
         </button>
         <button id="btn-bomb-right" type="button" aria-label="오른쪽으로 이동" class="bomb-touch-btn flex-1 py-2.5 px-4 rounded-2xl bg-white/95 border-2 border-pink-200 text-[#443360] shadow-pastel-sm flex items-center justify-center gap-2 font-bold cursor-pointer">
           <span>오른쪽</span>
-          <i class="fa-solid fa-chevron-right text-pink-500"></i>
+          <span aria-hidden="true" class="text-pink-500">▶</span>
         </button>
       </div>
 
@@ -6408,26 +6448,41 @@
 
         const bindBombTouchBtn = (btn, dir) => {
           if (!btn) return;
-          const releasePointer = (e) => {
-            if (e && e.pointerId !== undefined) {
-              bombTouchPointers[dir].delete(e.pointerId);
-            } else {
-              bombTouchPointers[dir].clear();
-            }
-            syncBombTouchButtonsUI();
-          };
-          btn.addEventListener('pointerdown', (e) => {
-            if (currentView !== 'bomb' || isAnyModalOpen()) return;
-            e.preventDefault();
-            if (typeof btn.setPointerCapture === 'function' && e.pointerId !== undefined) {
-              try { btn.setPointerCapture(e.pointerId); } catch (err) {}
-            }
-            bombTouchPointers[dir].add(e.pointerId !== undefined ? e.pointerId : 'pointer');
-            syncBombTouchButtonsUI();
-          });
-          btn.addEventListener('pointerup', releasePointer);
-          btn.addEventListener('pointercancel', releasePointer);
-          btn.addEventListener('lostpointercapture', releasePointer);
+          if (window.PointerEvent) {
+            const releasePointer = (e) => {
+              if (e && e.pointerId !== undefined) {
+                bombTouchPointers[dir].delete(e.pointerId);
+              } else {
+                bombTouchPointers[dir].clear();
+              }
+              syncBombTouchButtonsUI();
+            };
+            btn.addEventListener('pointerdown', (e) => {
+              if (currentView !== 'bomb' || isAnyModalOpen()) return;
+              e.preventDefault();
+              if (typeof btn.setPointerCapture === 'function' && e.pointerId !== undefined) {
+                try { btn.setPointerCapture(e.pointerId); } catch (err) {}
+              }
+              bombTouchPointers[dir].add(e.pointerId !== undefined ? e.pointerId : 'pointer');
+              syncBombTouchButtonsUI();
+            });
+            btn.addEventListener('pointerup', releasePointer);
+            btn.addEventListener('pointercancel', releasePointer);
+            btn.addEventListener('lostpointercapture', releasePointer);
+          } else {
+            btn.addEventListener('touchstart', (e) => {
+              if (currentView !== 'bomb' || isAnyModalOpen()) return;
+              e.preventDefault();
+              for (const t of e.changedTouches) bombTouchPointers[dir].add(t.identifier);
+              syncBombTouchButtonsUI();
+            }, { passive: false });
+            const releaseTouch = (e) => {
+              for (const t of e.changedTouches) bombTouchPointers[dir].delete(t.identifier);
+              syncBombTouchButtonsUI();
+            };
+            btn.addEventListener('touchend', releaseTouch);
+            btn.addEventListener('touchcancel', releaseTouch);
+          }
           btn.addEventListener('contextmenu', (e) => e.preventDefault());
         };
         bindBombTouchBtn(document.getElementById('btn-bomb-left'), 'left');
