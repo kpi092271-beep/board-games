@@ -196,6 +196,34 @@
       outline: 3px solid #F472B6;
       outline-offset: 2px;
     }
+    .bomb-touch-controls {
+      display: none;
+    }
+    @media (max-width: 767px), (hover: none) and (pointer: coarse) {
+      .bomb-touch-controls {
+        display: flex;
+      }
+    }
+    .bomb-touch-btn {
+      min-height: clamp(50px, 7.2vh, 64px);
+      font-size: clamp(0.95rem, 3.6vw, 1.1rem);
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    @media (hover: none) {
+      .bomb-touch-btn:hover {
+        transform: none;
+      }
+    }
+    .bomb-touch-btn.is-pressed {
+      transform: translateY(1px) scale(0.96) !important;
+      background-color: #FFF1F7;
+      border-color: #F472B6;
+      box-shadow: 0 4px 12px -4px rgba(244, 114, 182, 0.35);
+    }
   </style>
 </head>
 <body class="flex flex-col min-h-screen">
@@ -725,6 +753,18 @@
       <!-- Canvas -->
       <div id="bomb-canvas-wrapper" class="relative rounded-3xl p-1.5 bg-gradient-to-br from-amber-200 via-pink-200 to-sky-200 shadow-pastel">
         <canvas id="bomb-canvas" width="640" height="480" class="rounded-2xl max-w-[92vw] max-h-[70vh] aspect-[4/3] object-contain game-canvas-shadow block cursor-pointer"></canvas>
+      </div>
+
+      <!-- Mobile Touch Controls (Left / Right) -->
+      <div id="bomb-mobile-controls" class="bomb-touch-controls w-full max-w-[min(92vw,30rem)] items-center justify-between gap-3 sm:gap-4 mt-3 px-1" role="group" aria-label="모바일 좌우 이동 버튼">
+        <button id="btn-bomb-left" type="button" aria-label="왼쪽으로 이동" class="bomb-touch-btn flex-1 py-2.5 px-4 rounded-2xl bg-white/95 border-2 border-sky-200 text-[#443360] shadow-pastel-sm flex items-center justify-center gap-2 font-bold cursor-pointer">
+          <i class="fa-solid fa-chevron-left text-sky-500"></i>
+          <span>왼쪽</span>
+        </button>
+        <button id="btn-bomb-right" type="button" aria-label="오른쪽으로 이동" class="bomb-touch-btn flex-1 py-2.5 px-4 rounded-2xl bg-white/95 border-2 border-pink-200 text-[#443360] shadow-pastel-sm flex items-center justify-center gap-2 font-bold cursor-pointer">
+          <span>오른쪽</span>
+          <i class="fa-solid fa-chevron-right text-pink-500"></i>
+        </button>
       </div>
 
       <div class="w-full max-w-2xl flex flex-wrap items-center justify-between gap-2 text-xs text-[#6E6384] mt-3 px-2">
@@ -1259,6 +1299,7 @@
       }
       if (viewName !== 'bomb' && typeof bombDodge !== 'undefined') {
         bombDodge.keys = { w: false, a: false, s: false, d: false };
+        if (typeof clearBombTouchControls === 'function') clearBombTouchControls();
       }
 
       currentView = viewName;
@@ -6249,6 +6290,7 @@
       ctx: null,
       player: { x: 320, y: 380, r: 15, spd: 5.4, hasShield: false, invuln: 0, tilt: 0, trail: [] },
       keys: { w: false, a: false, s: false, d: false },
+      touch: { left: false, right: false },
       bombs: [],
       warnings: [],
       shields: [],
@@ -6361,6 +6403,47 @@
 
         window.addEventListener('blur', () => {
           bombDodge.keys = { w: false, a: false, s: false, d: false };
+          clearBombTouchControls();
+        });
+
+        const bindBombTouchBtn = (btn, dir) => {
+          if (!btn) return;
+          const releasePointer = (e) => {
+            if (e && e.pointerId !== undefined) {
+              bombTouchPointers[dir].delete(e.pointerId);
+            } else {
+              bombTouchPointers[dir].clear();
+            }
+            syncBombTouchButtonsUI();
+          };
+          btn.addEventListener('pointerdown', (e) => {
+            if (currentView !== 'bomb' || isAnyModalOpen()) return;
+            e.preventDefault();
+            if (typeof btn.setPointerCapture === 'function' && e.pointerId !== undefined) {
+              try { btn.setPointerCapture(e.pointerId); } catch (err) {}
+            }
+            bombTouchPointers[dir].add(e.pointerId !== undefined ? e.pointerId : 'pointer');
+            syncBombTouchButtonsUI();
+          });
+          btn.addEventListener('pointerup', releasePointer);
+          btn.addEventListener('pointercancel', releasePointer);
+          btn.addEventListener('lostpointercapture', releasePointer);
+          btn.addEventListener('contextmenu', (e) => e.preventDefault());
+        };
+        bindBombTouchBtn(document.getElementById('btn-bomb-left'), 'left');
+        bindBombTouchBtn(document.getElementById('btn-bomb-right'), 'right');
+
+        const releaseBombWindowPointer = (e) => {
+          const pid = e && e.pointerId !== undefined ? e.pointerId : null;
+          if (pid === null) return;
+          const removedLeft = bombTouchPointers.left.delete(pid);
+          const removedRight = bombTouchPointers.right.delete(pid);
+          if (removedLeft || removedRight) syncBombTouchButtonsUI();
+        };
+        window.addEventListener('pointerup', releaseBombWindowPointer);
+        window.addEventListener('pointercancel', releaseBombWindowPointer);
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) clearBombTouchControls();
         });
 
         canvas.addEventListener('click', () => {
@@ -6379,7 +6462,35 @@
       }
     }
 
+    const bombTouchPointers = {
+      left: new Set(),
+      right: new Set()
+    };
+
+    function syncBombTouchButtonsUI() {
+      const btnLeft = document.getElementById('btn-bomb-left');
+      const btnRight = document.getElementById('btn-bomb-right');
+      bombDodge.touch.left = bombTouchPointers.left.size > 0;
+      bombDodge.touch.right = bombTouchPointers.right.size > 0;
+      if (btnLeft) btnLeft.classList.toggle('is-pressed', bombDodge.touch.left);
+      if (btnRight) btnRight.classList.toggle('is-pressed', bombDodge.touch.right);
+    }
+
+    function clearBombTouchControls() {
+      bombTouchPointers.left.clear();
+      bombTouchPointers.right.clear();
+      if (typeof bombDodge !== 'undefined' && bombDodge.touch) {
+        bombDodge.touch.left = false;
+        bombDodge.touch.right = false;
+      }
+      const btnLeft = document.getElementById('btn-bomb-left');
+      const btnRight = document.getElementById('btn-bomb-right');
+      if (btnLeft) btnLeft.classList.remove('is-pressed');
+      if (btnRight) btnRight.classList.remove('is-pressed');
+    }
+
     function resetBombGame(silent = false) {
+      clearBombTouchControls();
       const b = bombDodge;
       b.player = { x: 320, y: 390, r: 15, spd: 5.4, hasShield: false, invuln: 0, tilt: 0, trail: [] };
       b.bombs = [];
@@ -6508,13 +6619,13 @@
         }
         updateBombHUD();
 
-        // Player WASD / Arrow Movement with Craft Banking & Trail
+        // Player WASD / Arrow / Mobile Touch Movement with Craft Banking & Trail
         const p = b.player;
         let dx = 0, dy = 0;
         if (b.keys.w) dy -= 1;
         if (b.keys.s) dy += 1;
-        if (b.keys.a) dx -= 1;
-        if (b.keys.d) dx += 1;
+        if (b.keys.a || b.touch.left) dx -= 1;
+        if (b.keys.d || b.touch.right) dx += 1;
         if (dx !== 0 && dy !== 0) { dx *= 0.7071; dy *= 0.7071; }
 
         p.x = Math.max(p.r + 4, Math.min(canvas.width - p.r - 4, p.x + dx * p.spd * dt60));
